@@ -1,0 +1,368 @@
+/* 1. CSS Variables: Define RIVOSHIELD's color palette once, reuse everywhere */
+:root {
+  --bg-dark: #0d0f12;        /* Anodized matte black */
+  --bg-surface: #161a20;     /* Brushed dark steel */
+  --border-steel: #2a303c;   /* Machined edge highlight */
+  --text-primary: #f1f5f9;   /* Crisp off-white */
+  --text-muted: #94a3b8;     /* Technical gray */
+  --accent: #e11d48;         /* Industrial crimson/amber accent */
+}
+
+/* 2. Global Reset & Box Model */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* 3. Flexbox Navigation Bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 5%;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-steel);
+}
+
+header h1 {
+  letter-spacing: 0.15em;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--text-primary);
+}
+
+/* 4. Hero Section */
+#hero {
+  padding: 5rem 5%;
+  border-bottom: 1px solid var(--border-steel);
+  background: linear-gradient(135deg, #161a20 0%, #0d0f12 100%);
+}
+
+#hero h2 {
+  font-size: 2.5rem;
+  max-width: 700px;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+#hero p {
+  color: var(--text-muted);
+  max-width: 600px;
+  font-size: 1.1rem;
+}
+
+/* 5. Featured Interactive Render Viewer */
+#featured {
+  padding: 4rem 5%;
+  border-bottom: 1px solid var(--border-steel);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.badge-live {
+  background-color: rgba(225, 29, 72, 0.15);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.main-viewer {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background-color: #090b0d;
+  border: 1px solid var(--border-steel);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+
+.viewer-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(13, 15, 18, 0.85);
+  border-top: 1px solid var(--border-steel);
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.thumbnail-strip {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.thumb {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  border: 2px solid var(--border-steel);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.thumb:hover {
+  opacity: 0.9;
+}
+
+.thumb.active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.featured-desc {
+  color: var(--text-muted);
+  max-width: 750px;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .main-viewer { height: 280px; }
+  .thumbnail-strip { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 6. Product Roadmap Grid */
+#products {
+  padding: 4rem 5%;
+}
+
+#products h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+article {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-steel);
+  border-top: 3px solid var(--accent);
+  padding: 1.75rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  border-color: var(--text-muted);
+}
+
+.status-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--border-steel);
+  color: var(--text-muted);
+}
+
+.status-tag.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+article h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+article p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 7. Technical Specifications Table */
+#specs {
+  padding: 4rem 5%;
+  border-top: 1px solid var(--border-steel);
+}
+
+#specs h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-steel);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-surface);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+th, td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-steel);
+}
+
+th {
+  background-color: #111419;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* 8. Request a Quote Form */
+#quote {
+  padding: 4rem 5%;
+  border-top: 1px solid var(--border-steel);
+}
+
+#quote h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.quote-form {
+  max-width: 750px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-steel);
+  padding: 2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-steel);
+  color: var(--text-primary);
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 0.85rem 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.form-feedback {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+/* 9. Footer */
+footer {
+  text-align: center;
+  padding: 2rem 5%;
+  border-top: 1px solid var(--border-steel);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
