@@ -82,16 +82,6 @@ export function header(t, page) {
   ];
   const mobileNav = [...nav, ['contact', t.url('/contact.html'), t('nav.contact')]];
   return `<a class="skip-link" href="#main">Skip to content</a>
-<div class="topbar">
-  <div class="container topbar__inner">
-    <p class="topbar__made"><span class="topbar__plus" aria-hidden="true">+</span>${esc(t('top.quote'))}</p>
-    <a class="topbar__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}<span>${esc(CONFIG.whatsappDisplay)}</span></a>
-    <span class="topbar__reply">${esc(t('top.reply'))}</span>
-    <a class="topbar__link" href="${t.url('/contact.html')}">${esc(t('nav.contact'))}</a>
-    ${langSwitch(t, page)}
-    <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('top.theme'))}">${icon('sun')}${icon('moon')}</button>
-  </div>
-</div>
 <header class="site-header" data-header>
   <div class="container hdr">
     <button type="button" class="icon-btn hdr__burger" data-menu-open aria-label="${esc(t('header.menu'))}" aria-controls="mobile-menu" aria-expanded="false">${icon('menu')}</button>
@@ -105,34 +95,24 @@ export function header(t, page) {
     <div class="hdr__actions">
       <button type="button" class="garage-chip" data-garage-chip aria-label="${esc(t('header.myTruck'))}">
         <span class="garage-chip__truck" data-garage-truck aria-hidden="true"></span>
-        <span class="garage-chip__text"><small>${esc(t('header.myTruck'))}</small><strong data-garage-name>${esc(t('header.chooseTruck'))}</strong></span>
-        ${icon('edit')}
+        <span class="garage-chip__text"><strong data-garage-name>${esc(t('header.chooseTruck'))}</strong></span>
       </button>
       <a class="icon-btn" href="${t.url('/account.html')}" data-account-btn aria-label="${esc(t('header.account'))}">${icon('user')}<span class="icon-btn__dot" data-account-dot hidden></span></a>
       <button type="button" class="icon-btn" data-setup-open aria-label="${esc(t('header.setup'))}">${icon('bag')}<span class="badge" data-setup-count hidden>0</span></button>
-      ${btn(`+ ${t('header.quote')}`, t.url('/contact.html#quote'), { variant: 'blue', size: 'sm', attrs: 'data-quote-btn' })}
+      <span class="hdr__sep" aria-hidden="true"></span>
+      ${langSwitch(t, page, 'hdr__lang')}
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('top.theme'))}">${icon('sun')}${icon('moon')}</button>
+      ${btn(t('header.quote'), t.url('/contact.html#quote'), { variant: 'blue', size: 'sm', attrs: 'data-quote-btn' })}
     </div>
   </div>
   ${megaMenu(t)}
-  <div class="rail" data-rail>
-    <div class="container rail__inner">
-      <span class="rail__title">${esc(t('rail.title'))}</span>
-      <ol class="rail__steps">
-        <li data-rail-step="truck"><span class="rail__num">1</span><span class="rail__lbl">${esc(t('rail.truck'))}</span><strong data-rail-truck>${esc(t('rail.none'))}</strong></li>
-        <li data-rail-step="parts"><span class="rail__num">2</span><span class="rail__lbl">${esc(t('rail.parts'))}</span><strong data-rail-parts>0</strong></li>
-        <li data-rail-step="quote"><span class="rail__num">3</span><span class="rail__lbl">${esc(t('rail.quote'))}</span></li>
-      </ol>
-      <a class="rail__go" href="${t.url('/builder.html')}" data-rail-go>${esc(t('rail.go'))} ${icon('arrow')}</a>
-      <span class="rail__progress" aria-hidden="true"><span data-rail-bar></span></span>
-    </div>
-  </div>
 </header>
 <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
   <div class="mobile-menu__panel">
     <div class="mobile-menu__top">${logo(t, 32)}<button type="button" class="icon-btn" data-menu-close aria-label="${esc(t('header.close'))}">${icon('close')}</button></div>
     <nav aria-label="Mobile"><ul>${mobileNav.map(([id, href, label]) => `<li><a href="${href}"${page.nav === id ? ' aria-current="page"' : ''}>${esc(label)}${icon('chevron')}</a></li>`).join('')}
       <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}${icon('chevron')}</a></li></ul></nav>
-    <div class="mobile-menu__foot">${langSwitch(t, page)}<a class="topbar__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></div>
+    <div class="mobile-menu__foot">${langSwitch(t, page)}<button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('top.theme'))}">${icon('sun')}${icon('moon')}</button><a class="topbar__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></div>
   </div>
 </div>`;
 }

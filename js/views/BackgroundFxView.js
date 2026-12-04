@@ -1,22 +1,25 @@
 /**
- * Dark theme background, three layers:
- *  1. an animated black → grey gradient: two large grey "clouds" orbit slowly and get pushed
- *     by the swipe of the mouse / finger (spring physics), plus a light that follows the pointer;
+ * Interactive background, light and dark theme, three layers:
+ *  1. an animated gradient: a grey and a blue "cloud" orbit slowly and get pushed by the swipe
+ *     of the mouse / finger (spring physics), plus a light that follows the pointer;
  *  2. a 3D wireframe scene on a canvas (own tiny perspective projection, no library):
- *     a dune landscape with a track in the valley that rolls toward you, and a floating
- *     off-road wheel. The camera turns with the pointer (parallax), a swipe or a scroll
- *     pushes the landscape forward / sideways;
+ *     a dune landscape with a blue-edged track that rolls toward you, and floating RIVOSHIELD
+ *     objects (off-road wheel, luggage rack, hex bolt + nut, laser-cut plate). The camera and the
+ *     objects turn with the pointer (parallax); a swipe or a scroll pushes the landscape;
  *  3. a fine grain (CSS) so the gradient never bands.
  *
  * Performance: one requestAnimationFrame loop; terrain heights are computed once per row and
- * cached; lines are drawn in ~40 batched strokes; the canvas resolution is capped. Nothing runs
- * in the light theme or in a hidden tab. With "reduce motion" a single still frame is drawn.
+ * cached; lines are drawn in batched strokes; the canvas resolution is capped. Nothing runs in a
+ * hidden tab. With "reduce motion" a single still frame is drawn.
  */
 const TAU = Math.PI * 2;
 const ROWS = 42, COLS = 58, DZ = 1.6, Z0 = 1.6, XS = 1.55;
 const ZMAX = Z0 + (ROWS - 1) * DZ;
-const LINE = '215,215,215';
-const BLUE = '40,140,215';
+const BLUE = '0,112,187';          // RIVOSHIELD blue #0070BB
+const PALETTE = {
+  dark: { line: '215,215,215', a: 1, blue: 1.15 },
+  light: { line: '52,44,38', a: 0.9, blue: 0.95 },
+};
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -56,6 +59,70 @@ function wheelLines(spin, R) {
   lines.push({ pts: ring(R * 0.6, -w * 0.36) });
   return lines;
 }
+
+
+/** Luggage rack: tube frame, top cross bars and perforated side panels (centred on the origin). */
+function rackLines() {
+  const L = 1.25, D = 0.7, B = -0.45, T = 0.45, out = [];
+  const loop = (y, blue) => out.push({ pts: [[-L, y, -D], [L, y, -D], [L, y, D], [-L, y, D], [-L, y, -D]], blue });
+  loop(B); loop(T, true);
+  for (const x of [-L, 0, L]) for (const z of [-D, D]) out.push({ pts: [[x, B, z], [x, T, z]] });
+  for (const x of [-L, -L / 3, L / 3, L]) out.push({ pts: [[x, T, -D], [x, T, D]] });
+  // cab-side hoop, a bit taller (light bar mount)
+  out.push({ pts: [[L, T, -D], [L + 0.12, T + 0.22, -D * 0.9], [L + 0.12, T + 0.22, D * 0.9], [L, T, D]], blue: true });
+  for (const z of [-D, D]) {
+    out.push({ pts: [[-L, -0.22, z], [L, -0.22, z], [L, 0.18, z], [-L, 0.18, z], [-L, -0.22, z]] });
+    for (let x = -L + 0.18; x < L; x += 0.18) out.push({ pts: [[x, -0.22, z], [x, 0.18, z]] });
+    out.push({ pts: [[-L, -0.02, z], [L, -0.02, z]] });
+  }
+  return out;
+}
+
+const ring = (r, y, n = 20, phase = 0) => {
+  const pts = [];
+  for (let k = 0; k <= n; k++) { const a = (k / n) * TAU + phase; pts.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  return pts;
+};
+/** Hex bolt with washer, threaded shank (helix) and nut. */
+function boltLines() {
+  const out = [], hex = (y) => ring(0.42, y, 6, Math.PI / 6);
+  const prism = (y1, y2) => {
+    out.push({ pts: hex(y1) }, { pts: hex(y2) });
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * TAU + Math.PI / 6; out.push({ pts: [[Math.cos(a) * 0.42, y1, Math.sin(a) * 0.42], [Math.cos(a) * 0.42, y2, Math.sin(a) * 0.42]] }); }
+  };
+  prism(0.95, 0.68);
+  out.push({ pts: ring(0.55, 0.66, 24) }, { pts: ring(0.55, 0.62, 24) });
+  out.push({ pts: ring(0.22, 0.62, 16) }, { pts: ring(0.22, -1.05, 16) });
+  for (let k = 0; k < 4; k++) { const a = (k / 4) * TAU; out.push({ pts: [[Math.cos(a) * 0.22, 0.62, Math.sin(a) * 0.22], [Math.cos(a) * 0.22, -1.05, Math.sin(a) * 0.22]] }); }
+  const helix = [];
+  for (let k = 0; k <= 7 * 20; k++) { const a = (k / 20) * TAU, y = 0.4 - (k / (7 * 20)) * 1.42; helix.push([Math.cos(a) * 0.25, y, Math.sin(a) * 0.25]); }
+  out.push({ pts: helix, blue: true });
+  prism(-0.3, -0.56);
+  out.push({ pts: ring(0.26, -0.3, 16), blue: true });
+  return out;
+}
+
+/** Laser-cut steel plate: chamfered outline, thickness, four bolt holes and a slot. */
+function plateLines() {
+  const w = 0.95, h = 0.6, c = 0.18, t = 0.045, out = [];
+  const outline = [[-w + c, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c], [-w, -h + c], [-w + c, -h]];
+  for (const z of [-t, t]) out.push({ pts: outline.map(([x, y]) => [x, y, z]) });
+  for (const [x, y] of outline.slice(0, 8)) out.push({ pts: [[x, y, -t], [x, y, t]] });
+  for (const [x, y] of [[-0.72, -0.37], [0.72, -0.37], [-0.72, 0.37], [0.72, 0.37]]) {
+    const pts = [];
+    for (let k = 0; k <= 14; k++) { const a = (k / 14) * TAU; pts.push([x + Math.cos(a) * 0.08, y + Math.sin(a) * 0.08, -t]); }
+    out.push({ pts, blue: true });
+  }
+  const slot = [];
+  for (let k = 0; k <= 12; k++) { const a = -Math.PI / 2 + (k / 12) * Math.PI; slot.push([0.38 + Math.cos(a) * 0.1, Math.sin(a) * 0.1, -t]); }
+  for (let k = 0; k <= 12; k++) { const a = Math.PI / 2 + (k / 12) * Math.PI; slot.push([-0.38 + Math.cos(a) * 0.1, Math.sin(a) * 0.1, -t]); }
+  slot.push(slot[0]);
+  out.push({ pts: slot });
+  // bend line (folded flange)
+  out.push({ pts: [[-w + c, h - 0.16, -t], [w - c, h - 0.16, -t]] });
+  return out;
+}
+const RACK = rackLines(), BOLT = boltLines(), PLATE = plateLines();
 
 export class BackgroundFxView {
   constructor(prefs) {
@@ -113,7 +180,7 @@ export class BackgroundFxView {
   }
 
   get active() {
-    return document.documentElement.dataset.theme !== 'light' && !document.hidden;
+    return !document.hidden;
   }
 
   resize() {
@@ -130,6 +197,7 @@ export class BackgroundFxView {
 
   kick(force) {
     if (!this.active) return;
+    this.pal = PALETTE[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
     if (this.reduced.matches) { if (force || !this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.still(); }); return; }
     if (!this.frame) { this.prev = 0; this.frame = requestAnimationFrame((t) => this.tick(t)); }
   }
@@ -154,6 +222,7 @@ export class BackgroundFxView {
     const dt = this.prev ? Math.min(0.05, (now - this.prev) / 1000) : 1 / 60;
     this.prev = now;
     const W = window.innerWidth, H = window.innerHeight, s = now / 1000;
+    this.time = s;
 
     // ---- pointer light (quick) + trail (slow); slow drift when nobody touches anything
     const idle = now - this.lastInput > 4000;
@@ -256,7 +325,9 @@ export class BackgroundFxView {
         if (P(x, hr[c] * near, z, tmp)) { pts[id * 2] = tmp[0]; pts[id * 2 + 1] = tmp[1]; ok[id] = 1; }
       }
     }
-    const amax = phone ? 0.12 : 0.15;
+    const pal = this.pal || PALETTE.dark, LINE = pal.line;
+    const amax = (phone ? 0.12 : 0.15) * pal.a;
+    const trackL = Math.round((COLS - 1) / 2 - 2.5), trackR = Math.round((COLS - 1) / 2 + 2.5);
     for (let i = 0; i < ROWS - 1; i++) {
       const z = zs[i];
       const a = amax * smooth(Z0 - DZ * 0.5, Z0 + DZ * 2.5, z) * (1 - smooth(ZMAX * 0.5, ZMAX - DZ, z));
@@ -271,32 +342,65 @@ export class BackgroundFxView {
         if (ok[nx]) { ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); ctx.moveTo(x, y); }
       }
       ctx.stroke();
+      // blue: the two edges of the track, and every 7th contour line (they roll toward you)
+      ctx.strokeStyle = `rgba(${BLUE},${Math.min(phone ? 0.28 : 0.4, a * (phone ? 1.6 : 2.3) * pal.blue).toFixed(3)})`;
+      ctx.beginPath();
+      for (const c of [trackL, trackR]) {
+        const id = i * COLS + c, nx = id + COLS;
+        if (ok[id] && ok[nx]) { ctx.moveTo(pts[id * 2], pts[id * 2 + 1]); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
+      }
+      if ((base + i) % 7 === 0) {
+        for (let c = 0; c < COLS; c++) {
+          const id = i * COLS + c;
+          if (!ok[id]) continue;
+          if (c > 0 && ok[id - 1]) ctx.lineTo(pts[id * 2], pts[id * 2 + 1]); else ctx.moveTo(pts[id * 2], pts[id * 2 + 1]);
+        }
+      }
+      ctx.stroke();
     }
     // horizon line
-    ctx.strokeStyle = `rgba(${LINE},0.07)`;
+    ctx.strokeStyle = `rgba(${LINE},${(0.07 * pal.a).toFixed(3)})`;
     ctx.beginPath(); ctx.moveTo(0, hy + 0.5); ctx.lineTo(W, hy + 0.5); ctx.stroke();
 
-    // ---- floating off-road wheel, turns with the pointer and rolls with the landscape
-    const R = phone ? 0.8 : 1.12, zW = 9;
-    const wx = camX + ((W * (phone ? 0.8 : 0.79) - W / 2) / fl) * zW;
-    const wy = camY - ((H * (phone ? 0.46 : 0.4) - hy) / fl) * zW + Math.sin(this.travel * 0.4) * 0.12;
-    const ry = 1.08 + this.look.x * 0.4, rx = 0.12 - this.look.y * 0.2;   // outer face toward the viewer, turned ~28°
-    const cry = Math.cos(ry), sry = Math.sin(ry), crx = Math.cos(rx), srx = Math.sin(rx);
-    const strokes = { grey: new Path2D(), blue: new Path2D() };
-    for (const ln of wheelLines(this.spin, R)) {
-      const path = ln.blue ? strokes.blue : strokes.grey;
-      let first = true;
-      for (const [lx, ly, lz] of ln.pts) {
-        const x1 = lx * cry + lz * sry, z1 = -lx * sry + lz * cry;
-        const y2 = ly * crx - z1 * srx, z2 = ly * srx + z1 * crx;
-        if (!P(wx + x1, wy + y2, zW + z2, tmp)) { first = true; continue; }
-        if (first) path.moveTo(tmp[0], tmp[1]); else path.lineTo(tmp[0], tmp[1]);
-        first = false;
+    // ---- floating RIVOSHIELD objects: each one turns with the pointer (parallax) and on its own
+    const s = this.time || 0, lx = this.look.x, ly = this.look.y;
+    const place = (fx, fy, z) => [camX + ((W * fx - W / 2) / fl) * z, camY - ((H * fy - hy) / fl) * z];
+    const objects = [
+      // off-road wheel, rolls with the landscape
+      { lines: wheelLines(this.spin, 1), at: phone ? [0.8, 0.46] : [0.79, 0.4], z: 9, k: phone ? 0.8 : 1.12,
+        ry: 1.08 + lx * 0.4, rx: 0.12 - ly * 0.2, rz: 0, bob: 0.4, alpha: phone ? 0.12 : 0.17 },
+      // luggage rack
+      { lines: RACK, at: phone ? [0.24, 0.86] : [0.12, 0.8], z: 10, k: phone ? 0.6 : 1,
+        ry: 0.6 + s * 0.12 + lx * 0.5, rx: 0.32 + ly * 0.15, rz: 0, bob: 0.3, alpha: 0.15 },
+      // hex bolt + nut
+      { lines: BOLT, at: phone ? [0.9, 0.9] : [0.94, 0.8], z: 9, k: phone ? 0.5 : 0.8,
+        ry: s * 0.5, rx: 0.25 + ly * 0.2, rz: 0.35 + lx * 0.3, bob: 0.5, alpha: 0.16 },
+    ];
+    if (!phone) objects.push(
+      // laser-cut plate with bolt holes
+      { lines: PLATE, at: [0.58, 0.2], z: 11, k: 0.8,
+        ry: 0.5 * Math.sin(s * 0.25) + lx * 0.6, rx: 0.25 + ly * 0.3 + 0.2 * Math.sin(s * 0.17), rz: 0.1, bob: 0.35, alpha: 0.15 });
+    for (const o of objects) {
+      const [ox, oy0] = place(o.at[0], o.at[1], o.z);
+      const oy = oy0 + Math.sin(s * o.bob + o.z) * 0.12;
+      const cyy = Math.cos(o.ry), syy = Math.sin(o.ry), cxx = Math.cos(o.rx), sxx = Math.sin(o.rx), czz = Math.cos(o.rz), szz = Math.sin(o.rz);
+      const path = new Path2D(), bpath = new Path2D();
+      for (const ln of o.lines) {
+        const target = ln.blue ? bpath : path;
+        let first = true;
+        for (const [px, py, pz] of ln.pts) {
+          const x0 = (px * czz - py * szz) * o.k, y0 = (px * szz + py * czz) * o.k, z0 = pz * o.k;
+          const x1 = x0 * cyy + z0 * syy, z1 = -x0 * syy + z0 * cyy;
+          const y2 = y0 * cxx - z1 * sxx, z2 = y0 * sxx + z1 * cxx;
+          if (!P(ox + x1, oy + y2, o.z + z2, tmp)) { first = true; continue; }
+          if (first) target.moveTo(tmp[0], tmp[1]); else target.lineTo(tmp[0], tmp[1]);
+          first = false;
+        }
       }
+      ctx.strokeStyle = `rgba(${LINE},${(o.alpha * (phone ? 0.8 : 1) * pal.a).toFixed(3)})`;
+      ctx.stroke(path);
+      ctx.strokeStyle = `rgba(${BLUE},${((phone ? 0.26 : 0.45) * pal.blue).toFixed(3)})`;
+      ctx.stroke(bpath);
     }
-    ctx.strokeStyle = `rgba(${LINE},${phone ? 0.13 : 0.17})`;
-    ctx.stroke(strokes.grey);
-    ctx.strokeStyle = `rgba(${BLUE},${phone ? 0.3 : 0.38})`;
-    ctx.stroke(strokes.blue);
   }
 }

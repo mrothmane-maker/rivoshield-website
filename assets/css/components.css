@@ -30,11 +30,24 @@
   min-height: var(--control-height); padding: 0 var(--space-5);
   font-family: var(--font-tech); font-size: 15px; line-height: 20px; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-  border: 0; cursor: pointer; color: var(--on-brand); background: var(--brown-ui);
-  transition: background-color .15s ease, transform .15s ease;
+  border: 0; cursor: pointer; color: var(--on-brand); background: var(--brand-blue);
+  overflow: hidden; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease, transform .35s cubic-bezier(.34,1.56,.64,1), filter .2s ease;
 }
-.rs-btn:hover { background: var(--brown-ui-hover); }
-.rs-btn:active { transform: translateY(1px); }
+.rs-btn:hover { background: var(--brand-blue-hover); }
+/* press: the plate sinks a little, then springs back (transition above) */
+.rs-btn:active { transform: scale(.955); transition-duration: .08s; filter: brightness(1.08); }
+/* light sweep on hover */
+.rs-btn:not(.rs-btn--outline):not(.is-added)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; background-position: 130% 0; transition: background-position .7s ease; }
+.rs-btn:not(.rs-btn--outline):not(.is-added):hover::before { background-position: -30% 0; }
+/* ripple from the press point (js/views/ButtonFxView.js) */
+.rs-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,255,255,.18) 45%, transparent 70%);
+  animation: rsRipple .65s cubic-bezier(.2,.7,.2,1) forwards; }
+.rs-btn--outline .rs-ripple { background: radial-gradient(circle, rgba(0,112,187,.4), rgba(0,112,187,.12) 45%, transparent 70%); }
+@keyframes rsRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(var(--rs, 30)); opacity: 0; } }
 .rs-btn:focus-visible { outline: 3px solid var(--blue-text); outline-offset: 3px; }
 .rs-btn--blue { background: var(--brand-blue); }
 .rs-btn--blue:hover { background: var(--brand-blue-hover); }
@@ -82,7 +95,7 @@
   color: var(--accent-text); margin: 0 0 var(--space-2); }
 .rs-label::before { content: "+"; color: var(--brand-blue); font-size: 18px; margin-right: 8px; font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card { transition: none; } .rs-ripple { display: none; } .rs-btn:active { transform: none; } }
 
 /* ---------- Chamfer outline ----------
    Plates with an inset outline (box-shadow) lose it where clip-path cuts the corners.

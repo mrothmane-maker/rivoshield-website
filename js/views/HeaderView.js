@@ -2,7 +2,7 @@ import { qs, qsa, on, trapFocus } from '../core/dom.js';
 import { renderTruck } from './templates/truck.js';
 import { vehicleName } from '../data/vehicles.js';
 
-/** Top bar, sticky header, mega menu, mobile menu, garage chip and the setup rail. */
+/** Sticky header, mega menu, mobile menu and garage chip. */
 export class HeaderView {
   constructor(t, { prefs, garage, setup, user }) {
     Object.assign(this, { t, prefs, garage, setup, user });
@@ -13,10 +13,10 @@ export class HeaderView {
     this.bindMobile();
     qsa('[data-lang]').forEach((a) => on(a, 'click', () => prefs.rememberLang(a.dataset.lang)));
     qs('[data-garage-chip]')?.addEventListener('click', () => this.onGarageClick?.());
-    garage.subscribe((_, d) => { this.renderGarage(d?.changed); this.renderRail(); });
-    setup.subscribe((_, d) => { this.renderCount(d?.type === 'add'); this.renderRail(); });
+    garage.subscribe((_, d) => { this.renderGarage(d?.changed); });
+    setup.subscribe((_, d) => { this.renderCount(d?.type === 'add'); });
     user.subscribe(() => this.renderUser());
-    this.renderGarage(); this.renderCount(); this.renderRail(); this.renderUser();
+    this.renderGarage(); this.renderCount(); this.renderUser();
   }
 
   bindTheme() {
@@ -89,27 +89,6 @@ export class HeaderView {
     badge.hidden = this.setup.count === 0;
     if (bump) { badge.classList.remove('is-bump'); void badge.offsetWidth; badge.classList.add('is-bump'); }
     this.renderGarage();
-  }
-
-  renderRail() {
-    const v = this.garage.vehicle;
-    const n = this.setup.count;
-    const steps = { truck: !!v, parts: n > 0, quote: false };
-    const truckEl = qs('[data-rail-truck]');
-    const partsEl = qs('[data-rail-parts]');
-    if (!truckEl) return;
-    truckEl.textContent = v ? vehicleName(v) : this.t('rail.none');
-    partsEl.textContent = this.t('rail.parts_n', { n });
-    const next = !steps.truck ? 'truck' : !steps.parts ? 'parts' : 'quote';
-    qsa('[data-rail-step]').forEach((li) => {
-      li.classList.toggle('is-done', !!steps[li.dataset.railStep]);
-      li.classList.toggle('is-next', li.dataset.railStep === next);
-    });
-    const pct = (Number(steps.truck) + Number(steps.parts)) / 3 * 100;
-    const bar = qs('[data-rail-bar]');
-    if (bar) bar.style.width = `${pct}%`;
-    const go = qs('[data-rail-go]');
-    if (go) go.href = this.t.url('/builder.html') + (next === 'quote' ? '#send' : next === 'parts' ? '#parts' : '');
   }
 
   renderUser() {

@@ -28,7 +28,13 @@ export function truckGeometry(shape = {}) {
     roofY: 62, wsX: 470, hoodY: 124, noseX: 592, nose: 'round',
     ...shape,
   };
-  g.wr += 4;                       // off-road tyres: taller sidewall than stock
+  // Off-road proportions: shorter overhangs, slightly shorter wheelbase and bed, bigger tyres.
+  const cx = 330, k = 0.95;
+  const rearOH = (g.rearX - g.bedRear) * 0.78, frontOH = (g.noseX - g.frontX) * 0.8;
+  for (const key of ['rearX', 'frontX', 'cabBack', 'wsX']) g[key] = Math.round(cx + (g[key] - cx) * k);
+  g.bedRear = Math.round(g.rearX - rearOH);
+  g.noseX = Math.round(g.frontX + frontOH);
+  g.wr += 6;                       // off-road tyres: taller sidewall than stock
   g.axleY = g.groundY - g.wr;
   g.bottom = g.axleY - 6;          // sill line (lifted stance)
   g.arch = g.wr + 7;               // wheel arch radius
