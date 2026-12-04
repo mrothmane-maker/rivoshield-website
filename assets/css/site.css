@@ -74,7 +74,10 @@ button { font: inherit; color: inherit; }
 [data-theme="light"] .theme-toggle .ico:last-child { display: block; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--surface) 62%, transparent); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent); transition: background-color .3s; }
+.site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent); }
+/* the glass lives on a pseudo layer: a blur on the header itself would stop the mega menu from blurring the page */
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--surface) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
 .hdr { display: flex; align-items: center; gap: var(--space-4); height: 72px; }
 /* compact language switch + theme toggle inside the header (the old top bar is gone) */
 .hdr__sep { width: 1px; height: 24px; background: var(--border); margin: 0 2px; }
@@ -113,7 +116,7 @@ button { font: inherit; color: inherit; }
 @keyframes chipPulse { 30% { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--accent-text); } }
 
 /* Mega menu */
-.mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-card); max-height: calc(100vh - 140px); overflow: auto; animation: megaIn .28s cubic-bezier(.2,.7,.2,1); }
+.mega { position: absolute; left: 0; right: 0; top: 100%; background: color-mix(in srgb, var(--surface) 55%, transparent); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); box-shadow: var(--shadow-card); max-height: calc(100vh - 140px); overflow: auto; animation: megaIn .28s cubic-bezier(.2,.7,.2,1); }
 @keyframes megaIn { from { opacity: 0; transform: translateY(-10px); } }
 .mega__inner { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-5); padding-top: var(--space-5); padding-bottom: var(--space-5); }
 .mega__tabs { display: grid; align-content: start; gap: 2px; }
@@ -121,8 +124,8 @@ button { font: inherit; color: inherit; }
 .mega__tab span { font: 600 15px/20px var(--font-tech); letter-spacing: .1em; text-transform: uppercase; }
 .mega__tab small { grid-column: 1; color: var(--ink-muted); font-size: 13px; }
 .mega__tab .ico { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 16px; height: 16px; color: var(--ink-muted); }
-.mega__tab[aria-selected="true"], .mega__tab:hover { background: var(--surface-raised); border-inline-start-color: var(--brand-brown); }
-.mega__help { margin-top: var(--space-4); padding: var(--space-4); }
+.mega__tab[aria-selected="true"], .mega__tab:hover { background: color-mix(in srgb, var(--surface-raised) 55%, transparent); border-inline-start-color: var(--brand-brown); }
+.mega__help { margin-top: var(--space-4); padding: var(--space-4); background: color-mix(in srgb, var(--surface-raised) 45%, transparent); }
 .mega__help p { color: var(--ink-muted); font-size: 15px; line-height: 21px; }
 .mega__help-title { color: var(--ink) !important; font-size: 17px !important; margin-bottom: 4px !important; }
 .mega__panel header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-3); }
@@ -137,11 +140,11 @@ button { font: inherit; color: inherit; }
 .mega-vehicle__name { font: 700 13px/16px var(--font-tech); letter-spacing: .1em; text-transform: uppercase; }
 @keyframes tileIn { from { opacity: 0; transform: translateY(8px); } }
 .mega-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2); }
-.mega-tile { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--surface-raised); border: 1px solid var(--border); text-decoration: none; transition: border-color .2s, transform .2s; animation: tileIn .4s both; }
+.mega-tile { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--surface-raised) 45%, transparent); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); text-decoration: none; transition: border-color .2s, transform .2s; animation: tileIn .4s both; }
 .mega-tile .ico { grid-row: span 2; width: 40px; height: 40px; color: var(--accent-text); }
 .mega-tile span { font: 600 15px/20px var(--font-tech); letter-spacing: .06em; text-transform: uppercase; }
 .mega-tile small { color: var(--ink-muted); font-size: 13px; }
-.mega-tile:hover { border-color: var(--brand-brown); transform: translateY(-2px); }
+.mega-tile:hover { border-color: var(--brand-brown); background: color-mix(in srgb, var(--surface-raised) 75%, transparent); transform: translateY(-2px); }
 
   clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); transition: background-color .3s; }
 @keyframes nextPulse { 50% { transform: scale(1.12); } }
