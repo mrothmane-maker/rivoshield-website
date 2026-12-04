@@ -28,7 +28,8 @@ export class HeroView {
     const v = document.createElement('video');
     Object.assign(v, { muted: true, autoplay: true, loop: true, playsInline: true, poster: CONFIG.heroPoster });
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.src = CONFIG.heroVideo;
+    const small = CONFIG.heroVideoSmall && window.matchMedia('(max-width: 760px)').matches;
+    v.src = small ? CONFIG.heroVideoSmall : CONFIG.heroVideo;
     v.addEventListener('playing', () => this.media.classList.add('is-playing'), { once: true });
     this.media.appendChild(v);
     this.video = v;

@@ -1,7 +1,7 @@
 /** Page bodies (pure string templates). Rendered by tools/build.mjs, enhanced by controllers. */
 import { CONFIG } from '../../config.js';
 import { VEHICLES, vehicleName, photoCreditUrl } from '../../data/vehicles.js';
-import { PRODUCTS, CATEGORIES, INTERESTS, categoryById } from '../../data/products.js';
+import { PRODUCTS, CATEGORIES, INTERESTS, categoryById, formatPrice } from '../../data/products.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
@@ -145,7 +145,7 @@ ${crumbs(t, [[t('collections.title'), t.url('/collections.html')], [t.pick(cat.n
     <div class="product-layout__info" data-reveal>
       <p class="rs-label">${esc(t.pick(cat.name))}</p>
       <h1 class="page-title">${esc(t.pick(p.name))}</h1>
-      <div class="product-meta">${statusChip(p, t)}<span class="price">${esc(t('price.onQuote'))}</span></div>
+      <div class="product-meta">${statusChip(p, t)}<span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span></div>
       <p class="lead">${esc(t.pick(p.short))}</p>
       <p>${esc(t.pick(p.desc))}</p>
       ${p.requires?.length ? `<p class="note">${icon('rack')} ${esc(t('fit.requires'))}</p>` : ''}

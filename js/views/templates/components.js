@@ -1,7 +1,7 @@
 /** Reusable content views (pure string templates). */
 import { CONFIG } from '../../config.js';
 import { VEHICLES, PAINTS, vehicleName } from '../../data/vehicles.js';
-import { PRODUCTS, categoryById, productById } from '../../data/products.js';
+import { PRODUCTS, categoryById, productById, formatPrice } from '../../data/products.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
@@ -52,7 +52,7 @@ export function productCard(p, t, { lazy = true } = {}) {
     <p class="product-card__short">${esc(t.pick(p.short))}</p>
     ${firstSpec ? `<p class="spec-line">${esc(t.pick(firstSpec[1]))}</p>` : ''}
     <footer class="product-card__foot">
-      <span class="price">${esc(t('price.onQuote'))}</span>
+      <span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span>
       <span class="product-card__btns">
         <button type="button" class="icon-btn icon-btn--sm fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="${esc(t('btn.save'))}">${icon('heart')}</button>
         ${btn(t('btn.add'), '', { size: 'sm', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"` })}

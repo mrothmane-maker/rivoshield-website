@@ -1,6 +1,6 @@
 import { qs, on, trapFocus } from '../core/dom.js';
 import { mountTruck } from './TruckStage.js';
-import { categoryById } from '../data/products.js';
+import { categoryById, formatPrice } from '../data/products.js';
 import { vehicleName } from '../data/vehicles.js';
 import { icon } from './templates/icons.js';
 import { esc } from './templates/layout.js';
@@ -32,7 +32,7 @@ export class SetupDrawerView {
     if (!setup.count) { body.innerHTML = `${head}<p class="empty-state">${esc(t('builder.empty'))}</p>`; return; }
     body.innerHTML = head + setup.products.map((p, i) => `<div class="setup-line" style="animation-delay:${i * 50}ms">
       <span class="setup-line__thumb">${p.images?.[0] ? `<img src="/assets/img/products/${p.images[0]}-sm.jpg" alt="">` : icon(categoryById(p.cat).icon)}</span>
-      <span><strong>${esc(t.pick(p.name))}</strong><small>${esc(t(`status.${p.status}`))} · ${esc(t('price.onQuote'))}</small></span>
+      <span><strong>${esc(t.pick(p.name))}</strong><small>${esc(t(`status.${p.status}`))} · ${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</small></span>
       <button type="button" class="icon-btn icon-btn--sm" data-remove="${p.id}" aria-label="${esc(t('btn.remove'))}">${icon('close')}</button></div>`).join('');
   }
 }

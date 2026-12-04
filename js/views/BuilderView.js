@@ -1,7 +1,7 @@
 import { qs, qsa, on } from '../core/dom.js';
 import { mountTruck } from './TruckStage.js';
 import { VEHICLES, vehicleName, PAINTS } from '../data/vehicles.js';
-import { PRODUCTS, CATEGORIES, productById } from '../data/products.js';
+import { PRODUCTS, CATEGORIES, productById, formatPrice } from '../data/products.js';
 import { icon } from './templates/icons.js';
 import { esc, btn } from './templates/layout.js';
 import { vehicleCard, paintSwatches, partsFor, quoteForm } from './templates/components.js';
@@ -92,7 +92,7 @@ export class BuilderView {
           <ul class="summary">
             <li><span>${esc(t('quote.truck'))}</span><span>${esc(v ? `${vehicleName(v)} (${v.years})` : '')}</span></li>
             <li><span>${esc(t('picker.color'))}</span><span>${esc(t.pick(PAINTS[this.garage.currentPaint]?.label))}</span></li>
-            ${this.setup.products.map((p) => `<li><span>${esc(t.pick(p.name))}</span><span>${esc(t('price.onQuote'))}</span></li>`).join('') || `<li><span class="muted">${esc(t('builder.empty'))}</span></li>`}
+            ${this.setup.products.map((p) => `<li><span>${esc(t.pick(p.name))}</span><span>${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span></li>`).join('') || `<li><span class="muted">${esc(t('builder.empty'))}</span></li>`}
           </ul>
           <div class="builder__nav" style="margin-top:0">
             <button type="button" class="link-arrow" data-share>${icon('copy')} ${esc(t('btn.share'))}</button>

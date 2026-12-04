@@ -84,7 +84,7 @@ export function header(t, page) {
   return `<a class="skip-link" href="#main">Skip to content</a>
 <div class="topbar">
   <div class="container topbar__inner">
-    <p class="topbar__made"><span class="topbar__plus" aria-hidden="true">+</span>${esc(t('top.made'))}</p>
+    <p class="topbar__made"><span class="topbar__plus" aria-hidden="true">+</span>${esc(t('top.quote'))}</p>
     <a class="topbar__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}<span>${esc(CONFIG.whatsappDisplay)}</span></a>
     <span class="topbar__reply">${esc(t('top.reply'))}</span>
     <a class="topbar__link" href="${t.url('/contact.html')}">${esc(t('nav.contact'))}</a>
@@ -97,7 +97,7 @@ export function header(t, page) {
     <button type="button" class="icon-btn hdr__burger" data-menu-open aria-label="${esc(t('header.menu'))}" aria-controls="mobile-menu" aria-expanded="false">${icon('menu')}</button>
     ${logo(t)}
     <button type="button" class="hdr__search" data-search-open aria-label="${esc(t('header.searchHint'))}">
-      <span>${esc(t('header.search'))}</span>${icon('search')}<kbd>Ctrl K</kbd>
+      <span aria-hidden="true"></span>${icon('search')}
     </button>
     <nav class="hdr__nav" aria-label="Main">
       <ul>${nav.map(([id, href, label, mega]) => `<li><a href="${href}" class="hdr__link${page.nav === id ? ' is-active' : ''}"${page.nav === id ? ' aria-current="page"' : ''}${mega ? ` data-mega-open="${mega}" aria-haspopup="true" aria-expanded="false" aria-controls="mega"` : ''}>${esc(label)}</a></li>`).join('')}</ul>

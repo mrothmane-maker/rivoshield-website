@@ -3,7 +3,8 @@
  * status: 'available' | 'soon' | 'request'
  * acc: which part of the truck illustration this product draws (see views/templates/truck.js)
  * requires: products that must be fitted first (the builder adds them automatically)
- * Prices are never shown: every order is quoted on WhatsApp.
+ * price: fixed price in MAD (dirhams), shown on the site; without it the product is "price on quote".
+ * excludes: products that cannot be fitted at the same time (adding one removes the other).
  * A spec value of null is displayed as "to confirm" (TODO-VERIFY in README).
  */
 const P = (fr, en, ar) => ({ fr, en, ar });
@@ -29,7 +30,7 @@ const ZINC = P('Primaire zinc + peinture poudre', 'Zinc primer + powder coat', '
 
 export const PRODUCTS = [
   {
-    id: 'luggage-rack', cat: 'racks', status: 'available', acc: 'rack', featured: true,
+    id: 'luggage-rack', cat: 'racks', status: 'available', acc: 'rack', featured: true, price: 6740, excludes: ['hard-top-canopy'],
     interests: ['overland', 'desert', 'work', 'fishing'],
     images: ['rack-1', 'rack-2', 'rack-8', 'rack-9', 'rack-3', 'rack-4', 'rack-5', 'rack-6', 'rack-7'],
     name: P('Galerie de benne modulaire', 'Modular luggage rack', 'حمالة أمتعة معيارية'),
@@ -84,7 +85,7 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: 'hard-top-canopy', cat: 'canopies', status: 'soon', acc: 'canopy', featured: true,
+    id: 'hard-top-canopy', cat: 'canopies', status: 'soon', acc: 'canopy', featured: true, excludes: ['luggage-rack'],
     interests: ['overland', 'work', 'fishing'],
     name: P('Hard-top canopy acier', 'Steel hard-top canopy', 'غطاء صلب للصندوق'),
     short: P('Benne fermée, étanche, avec portes latérales et barres de toit.', 'Sealed, lockable bed with side doors and roof bars.', 'صندوق مغلق ومحكم مع أبواب جانبية وقضبان سقف.'),
@@ -160,4 +161,11 @@ export const PRODUCTS = [
 ];
 
 export const productById = (id) => PRODUCTS.find((p) => p.id === id);
+
+/** "6 740 DH" style label, or '' when the product is quoted. */
+export const formatPrice = (p, lang = 'fr') => {
+  if (!p?.price) return '';
+  const num = String(p.price).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+  return lang === 'ar' ? `${num} درهم` : `${num} DH`;
+};
 export const categoryById = (id) => CATEGORIES.find((c) => c.id === id);

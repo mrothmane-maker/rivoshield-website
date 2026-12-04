@@ -15,10 +15,13 @@ export const CONFIG = {
   facebook: '',
 
   // Hero background.
-  // 1) If `heroVideo` points to a local mp4 (made with tools/extract-shots.sh), it is used.
+  // 1) If `heroVideo` points to a local mp4, it is used (heroVideoSmall on phones).
+  //    The current montage (2 min 13 s, 18 different shots, no repeat) is cut from Mixkit
+  //    stock footage (Mixkit Free License: free for commercial use, no attribution needed).
   // 2) Otherwise the YouTube video below plays muted in the background.
-  heroVideo: '',              // e.g. '/assets/video/hero.mp4'
-  heroPoster: '/assets/img/products/rack-8.jpg',
+  heroVideo: '/assets/video/hero.mp4',
+  heroVideoSmall: '/assets/video/hero-sm.mp4',
+  heroPoster: '/assets/img/shots/hero-poster.jpg',
   youtubeId: 'VuXT27Czr2M',
   youtubeStart: 0,            // seconds: start on the off-road part of the clip
 

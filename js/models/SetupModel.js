@@ -17,9 +17,15 @@ export class SetupModel extends Observable {
     const p = productById(id);
     if (!p || this.has(id)) return [];
     const auto = (p.requires || []).filter((r) => !this.has(r));
+    // Parts that cannot share the truck with what is being added (e.g. rack vs canopy)
+    const excluded = new Set([id, ...auto].flatMap((x) => productById(x)?.excludes || []).filter((x) => this.has(x)));
+    const dependents = PRODUCTS.filter((q) => q.requires?.some((r) => excluded.has(r))).map((q) => q.id);
+    const replaced = this.items.filter((x) => excluded.has(x) || dependents.includes(x));
+    this.items = this.items.filter((x) => !replaced.includes(x));
     this.items.push(...auto, id);
     this.#save();
-    this.emit({ type: 'add', id, auto });
+    this.emit({ type: 'add', id, auto, replaced });
+    this.lastReplaced = replaced;
     return auto;
   }
   /** Removes a product and the parts that need it. */

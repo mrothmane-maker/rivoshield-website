@@ -72,18 +72,15 @@ A brand name like "rivoshield" usually ranks within days of step 1. Generic term
 
 The current photos are freely licensed photos from Wikimedia Commons (background removed, some mirrored so every truck faces the same way). Each source file is listed in `js/data/vehicles.js` (`credit`), and each vehicle page links to its Commons page, which names the author and licence. To replace one with your own studio photo, export a PNG with a transparent background and run the same staging (crop, scale, reflection) or just save a 1200×720 WebP with the truck on a transparent background. With no photo (`photo: false`, e.g. Fiat Titano) the SVG illustration is used.
 
-## Video shots from YouTube
+## Hero background video
 
-The hero plays https://youtu.be/VuXT27Czr2M muted in the background (if the clip cannot be embedded, the rack photo stays). To use your own cut instead (faster, no YouTube branding), on a computer with `yt-dlp` and `ffmpeg`:
+`assets/video/hero.mp4` (1280×720, about 13 MB) and `assets/video/hero-sm.mp4` (640 px, for phones) are a 2 min 13 s montage of 18 different off-road shots (pickups in the mountains, dunes, mud, rocks, desert, fields, jungle), so a visitor never sees the same shot twice in a row. The clips come from Mixkit (https://mixkit.co, Mixkit Free License: free for commercial use, no attribution required). The poster shown while it loads is `assets/img/shots/hero-poster.jpg`.
 
-```bash
-tools/extract-shots.sh candidates
-```
-Look at `tools/shots-candidates/` (file names are timestamps) and pick the off-road pickup moments, then:
-```bash
-tools/extract-shots.sh build "12-18 41-47 63-70" "14 44 66 92 120"
-```
-Set `heroVideo: '/assets/video/hero.mp4'` and `heroPoster: '/assets/img/shots/hero-poster.jpg'` in `js/config.js`, run `node tools/build.mjs`, push. Only use footage you own or have permission to use.
+To use your own footage instead, cut it with `ffmpeg` to 1280×720 without sound, replace the two files and the poster, run `node tools/build.mjs`, push. To go back to the YouTube clip, set `heroVideo: ''` in `js/config.js`. `tools/extract-shots.sh` can still cut shots from a YouTube video you own (it needs `yt-dlp` and `ffmpeg` on your computer).
+
+## Prices
+
+A product with `price` in `js/data/products.js` (in dirhams) shows it everywhere (cards, product page, builder, setup drawer, and the Google product data); the others show "Price on quote". The luggage rack is 6 740 DH. `excludes` marks parts that cannot be fitted together: adding the luggage rack removes the hard-top canopy (and the rack accessories with it), and adding the canopy removes the rack.
 
 ## Values to verify (TODO-VERIFY)
 

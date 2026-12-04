@@ -85,6 +85,8 @@ export class AppController {
     const p = productById(id);
     if (p) this.toast.show(this.t('toast.added', { name: this.t.pick(p.name) }), 'plus');
     if (auto.length) setTimeout(() => this.toast.show(this.t('builder.autoAdded'), 'rack'), 350);
+    const out = (this.setup.lastReplaced || []).map(productById).filter((q) => q && q.excludes?.length);
+    if (out.length) setTimeout(() => this.toast.show(this.t('builder.replaced', { name: this.t.pick(out[0].name) }), 'minus'), auto.length ? 900 : 450);
   }
   removePart(id) {
     const p = productById(id);

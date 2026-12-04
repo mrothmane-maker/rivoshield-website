@@ -18,7 +18,7 @@ export default {
     keywords: 'rivoshield, luggage rack, bed rack, pickup rack, bumpers, steel bumper, canopy, hard top, pickup truck accessories, 4x4 accessories, Morocco, Toyota Hilux, Ford Ranger, Isuzu D-Max',
   },
   nav: { builder: 'Builder', products: 'Products', vehicles: 'Vehicles', workshop: 'Workshop', contact: 'Contact', home: 'Home' },
-  top: { made: 'Designed in SolidWorks · Built in Morocco', reply: 'Reply within the day on WhatsApp', theme: 'Switch dark / light theme', lang: 'Language' },
+  top: { quote: 'Where the road ends, the adventure begins', made: 'Designed in SolidWorks · Built in Morocco', reply: 'Reply within the day on WhatsApp', theme: 'Switch dark / light theme', lang: 'Language' },
   header: {
     search: 'I am looking for', searchHint: 'Search a part, a truck…', noResults: 'Nothing found. Ask us on WhatsApp.',
     myTruck: 'My truck', chooseTruck: 'Choose my truck', account: 'Account', setup: 'My setup', quote: 'Quote', menu: 'Menu', close: 'Close',
@@ -37,10 +37,10 @@ export default {
     cta1: 'Choose my truck', cta2: 'See products', caption: '+ Bed rack · Toyota Hilux', scroll: 'Scroll',
   },
   picker: {
-    label: 'Step 1 · Your truck', title: 'Which pickup do you drive?', intro: 'Tap your truck. You will see it with our parts fitted.',
+    label: 'Step 1 · Your truck', title: 'Which pickup do you drive?', intro: 'Tap your truck and pick its colour. Parts come in step 2.',
     selected: 'Your truck', change: 'Change truck', color: 'Colour', bed: 'Load bay', length: 'Length', width: 'Width', depth: 'Side height',
     confirmed: 'Fit checked on a real truck', check: 'Fit confirmed before production', mm: 'mm',
-    tryParts: 'Try parts on your truck', openBuilder: 'Open the full builder',
+    tryParts: 'Try parts on your truck', openBuilder: 'Step 2 · Choose your parts',
   },
   products: { label: 'Products', title: 'Parts for your pickup', intro: 'Every part is drawn on the real truck before laser cutting.', all: 'See all products', forTruck: 'Showing parts for the {vehicle}' },
   status: { available: 'Available', soon: 'Coming soon', request: 'On request' },
@@ -82,7 +82,7 @@ export default {
     s1: 'Truck', s2: 'Parts', s3: 'Send',
     s1t: 'Choose your pickup', s2t: 'Fit your parts', s3t: 'Check and send',
     pickFirst: 'Choose a truck first.', colorT: 'Paint colour', summary: 'Summary', empty: 'No parts yet. Tap a part to fit it.',
-    autoAdded: 'Luggage rack added: this part mounts on it.', reset: 'Start again', view: 'View', side: 'Side', ready: 'Your setup is ready',
+    replaced: '{name} removed: the rack and the canopy cannot be fitted together.', autoAdded: 'Luggage rack added: this part mounts on it.', reset: 'Start again', view: 'View', side: 'Side', ready: 'Your setup is ready',
   },
   collections: {
     label: 'Catalogue', title: 'All products', intro: 'Racks, bumpers, canopies and add-ons. Filter by your truck.',

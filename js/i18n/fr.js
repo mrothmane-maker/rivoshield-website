@@ -18,7 +18,7 @@ export default {
     keywords: 'rivoshield, galerie pick-up, luggage rack, rack de benne, pare-choc, pare-choc acier, bumpers, hard top, canopy, accessoires pick-up, accessoires 4x4, Maroc, Toyota Hilux, Ford Ranger, Isuzu D-Max',
   },
   nav: { builder: 'Configurateur', products: 'Produits', vehicles: 'Véhicules', workshop: 'Atelier', contact: 'Contact', home: 'Accueil' },
-  top: { made: 'Conçu sur SolidWorks · Fabriqué au Maroc', reply: 'Réponse dans la journée sur WhatsApp', theme: 'Thème sombre / clair', lang: 'Langue' },
+  top: { quote: "Là où la route s'arrête, l'aventure commence", made: 'Conçu sur SolidWorks · Fabriqué au Maroc', reply: 'Réponse dans la journée sur WhatsApp', theme: 'Thème sombre / clair', lang: 'Langue' },
   header: {
     search: 'Je cherche', searchHint: 'Une pièce, un pick-up…', noResults: 'Rien trouvé. Demandez-nous sur WhatsApp.',
     myTruck: 'Mon pick-up', chooseTruck: 'Choisir mon pick-up', account: 'Compte', setup: 'Ma config', quote: 'Devis', menu: 'Menu', close: 'Fermer',
@@ -37,10 +37,10 @@ export default {
     cta1: 'Choisir mon pick-up', cta2: 'Voir les produits', caption: '+ Galerie de benne · Toyota Hilux', scroll: 'Défiler',
   },
   picker: {
-    label: 'Étape 1 · Votre pick-up', title: 'Quel pick-up conduisez-vous ?', intro: 'Touchez votre véhicule : vous le verrez avec nos pièces montées.',
+    label: 'Étape 1 · Votre pick-up', title: 'Quel pick-up conduisez-vous ?', intro: 'Touchez votre pick-up et choisissez sa couleur. Les pièces viennent à l’étape 2.',
     selected: 'Votre pick-up', change: 'Changer', color: 'Couleur', bed: 'Benne', length: 'Longueur', width: 'Largeur', depth: 'Hauteur de ridelle',
     confirmed: 'Montage vérifié sur un vrai véhicule', check: 'Compatibilité confirmée avant fabrication', mm: 'mm',
-    tryParts: 'Essayez les pièces sur votre pick-up', openBuilder: 'Ouvrir le configurateur',
+    tryParts: 'Essayez les pièces sur votre pick-up', openBuilder: 'Étape 2 · Choisir vos pièces',
   },
   products: { label: 'Produits', title: 'Les pièces pour votre pick-up', intro: 'Chaque pièce est dessinée sur le vrai véhicule avant la découpe laser.', all: 'Voir tous les produits', forTruck: 'Pièces pour le {vehicle}' },
   status: { available: 'Disponible', soon: 'Bientôt', request: 'Sur demande' },
@@ -82,7 +82,7 @@ export default {
     s1: 'Pick-up', s2: 'Pièces', s3: 'Envoi',
     s1t: 'Choisissez votre pick-up', s2t: 'Montez vos pièces', s3t: 'Vérifiez et envoyez',
     pickFirst: 'Choisissez d’abord un pick-up.', colorT: 'Couleur de carrosserie', summary: 'Récapitulatif', empty: 'Aucune pièce. Touchez une pièce pour la monter.',
-    autoAdded: 'Galerie ajoutée : cette pièce se monte dessus.', reset: 'Recommencer', view: 'Vue', side: 'Profil', ready: 'Votre configuration est prête',
+    replaced: '{name} retiré : la galerie et le hard-top ne se montent pas ensemble.', autoAdded: 'Galerie ajoutée : cette pièce se monte dessus.', reset: 'Recommencer', view: 'Vue', side: 'Profil', ready: 'Votre configuration est prête',
   },
   collections: {
     label: 'Catalogue', title: 'Tous les produits', intro: 'Galeries, pare-chocs, hard-tops et accessoires. Filtrez par pick-up.',

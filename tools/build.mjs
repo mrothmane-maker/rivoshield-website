@@ -76,6 +76,7 @@ function jsonLd(t, page) {
       category: t.pick(CATEGORIES.find((c) => c.id === p.cat).name),
       image: (p.images || []).slice(0, 4).map((i) => `${SITE}/assets/img/products/${i}.jpg`),
       countryOfOrigin: 'MA',
+      ...(p.price ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'MAD', availability: 'https://schema.org/MadeToOrder', url, seller: { '@id': `${SITE}/#org` } } } : {}),
     });
   }
   if (page.path !== '/') {

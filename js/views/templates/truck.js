@@ -23,58 +23,89 @@ function shade(hex, amt) {
 
 export function truckGeometry(shape = {}) {
   const g = {
-    groundY: 238, rearX: 172, frontX: 484,
-    wr: 38, bedRear: 44, bedTop: 128, cabBack: 268,
-    roofY: 62, wsX: 470, hoodY: 124, noseX: 590, nose: 'round',
+    groundY: 240, rearX: 172, frontX: 484,
+    wr: 38, bedRear: 40, bedTop: 128, cabBack: 268,
+    roofY: 62, wsX: 470, hoodY: 124, noseX: 592, nose: 'round',
     ...shape,
   };
+  g.wr += 4;                       // off-road tyres: taller sidewall than stock
   g.axleY = g.groundY - g.wr;
-  g.bottom = g.axleY - 2;          // sill line
-  g.arch = g.wr + 9;               // wheel arch radius
-  g.beltY = g.bedTop - 4;          // window bottom
+  g.bottom = g.axleY - 6;          // sill line (lifted stance)
+  g.arch = g.wr + 7;               // wheel arch radius
+  g.beltY = g.bedTop - 4;          // window bottom / shoulder line
   g.cabMid = Math.round((g.cabBack + g.wsX) / 2) - 8;
   g.roofRear = g.cabBack + 14;
-  g.roofFront = g.wsX - 62;
+  g.roofFront = g.wsX - 60;
+  g.cowlY = g.hoodY - 9;           // base of the windshield
   return g;
 }
 
+/** Side profile, front to the right: bed + tailgate, crew cab, sloped screen, long hood, rounded nose. */
 function bodyPath(g) {
-  const r = g.nose === 'round' ? 16 : 7;
+  const r = g.nose === 'round' ? 18 : 9;
   return [
-    `M${g.bedRear} ${g.bedTop}`,
-    `L${g.cabBack} ${g.bedTop}`,
-    `L${g.cabBack + 4} ${g.roofY + 12}`,
-    `Q${g.cabBack + 6} ${g.roofY} ${g.roofRear + 6} ${g.roofY}`,
-    `L${g.roofFront} ${g.roofY - 1}`,
-    `Q${g.roofFront + 12} ${g.roofY - 1} ${g.roofFront + 18} ${g.roofY + 6}`,
-    `L${g.wsX} ${g.hoodY - 6}`,
-    `L${g.noseX - r} ${g.hoodY}`,
-    `Q${g.noseX} ${g.hoodY + 1} ${g.noseX} ${g.hoodY + r}`,
-    `L${g.noseX + 2} ${g.bottom - 6}`,
-    `L${g.noseX - 6} ${g.bottom}`,
+    `M${g.bedRear} ${g.bedTop + 4}`,
+    `Q${g.bedRear} ${g.bedTop} ${g.bedRear + 5} ${g.bedTop}`,
+    `L${g.cabBack - 1} ${g.bedTop}`,
+    `L${g.cabBack + 3} ${g.roofY + 16}`,
+    `Q${g.cabBack + 5} ${g.roofY} ${g.cabBack + 22} ${g.roofY}`,
+    `L${g.roofFront - 6} ${g.roofY}`,
+    `Q${g.roofFront + 8} ${g.roofY} ${g.roofFront + 15} ${g.roofY + 7}`,
+    `L${g.wsX - 4} ${g.cowlY + 1}`,
+    `Q${g.wsX + 2} ${g.cowlY - 1} ${g.wsX + 12} ${g.cowlY}`,
+    `L${g.noseX - r} ${g.hoodY - 1}`,
+    `Q${g.noseX} ${g.hoodY} ${g.noseX + 1} ${g.hoodY + r}`,
+    `L${g.noseX + 3} ${g.bottom - 16}`,
+    `L${g.noseX + 3} ${g.bottom - 4}`,
+    `Q${g.noseX + 2} ${g.bottom + 4} ${g.noseX - 8} ${g.bottom + 4}`,
+    `L${g.frontX + g.arch + 4} ${g.bottom + 2}`,
     `L${g.frontX + g.arch} ${g.bottom}`,
     `A${g.arch} ${g.arch} 0 0 0 ${g.frontX - g.arch} ${g.bottom}`,
     `L${g.rearX + g.arch} ${g.bottom}`,
     `A${g.arch} ${g.arch} 0 0 0 ${g.rearX - g.arch} ${g.bottom}`,
-    `L${g.bedRear + 2} ${g.bottom}`,
-    `L${g.bedRear - 2} ${g.bedTop + 8}`,
+    `L${g.bedRear + 8} ${g.bottom}`,
+    `Q${g.bedRear} ${g.bottom} ${g.bedRear} ${g.bottom - 8}`,
     'Z',
   ].join(' ');
 }
 
+/** Off-road tyre: knobby tread blocks, deep sidewall, beadlock ring and an 8-hole wheel. */
 function wheel(cx, cy, r, cls = 'rs-wheel') {
-  const rim = r * 0.6;
-  let spokes = '';
+  const rim = r * 0.55;
+  let lugs = '';
+  const N = 18;
+  for (let i = 0; i < N; i++) {
+    const deg = (360 / N) * i;
+    lugs += `<rect x="${n(cx - 4.5)}" y="${n(cy - r - 1.5)}" width="9" height="${n(r * 0.2)}" rx="1.2" transform="rotate(${deg} ${cx} ${cy})"/>`;
+    lugs += `<rect x="${n(cx - 2)}" y="${n(cy - r + r * 0.12)}" width="4" height="${n(r * 0.14)}" transform="rotate(${n(deg + 180 / N)} ${cx} ${cy})" fill="#0c0b0b"/>`;
+  }
+  let holes = '';
+  for (let i = 0; i < 8; i++) {
+    const a = (Math.PI / 4) * i + Math.PI / 8;
+    holes += `<circle cx="${n(cx + Math.cos(a) * rim * 0.62)}" cy="${n(cy + Math.sin(a) * rim * 0.62)}" r="${n(rim * 0.13)}"/>`;
+  }
+  let bolts = '';
+  for (let i = 0; i < 16; i++) {
+    const a = (Math.PI / 8) * i;
+    bolts += `<circle cx="${n(cx + Math.cos(a) * (rim - 2.6))}" cy="${n(cy + Math.sin(a) * (rim - 2.6))}" r="1.1"/>`;
+  }
+  let nuts = '';
   for (let i = 0; i < 6; i++) {
     const a = (Math.PI / 3) * i;
-    spokes += `<line x1="${n(cx + Math.cos(a) * rim * 0.28)}" y1="${n(cy + Math.sin(a) * rim * 0.28)}" x2="${n(cx + Math.cos(a) * rim * 0.92)}" y2="${n(cy + Math.sin(a) * rim * 0.92)}"/>`;
+    nuts += `<circle cx="${n(cx + Math.cos(a) * rim * 0.24)}" cy="${n(cy + Math.sin(a) * rim * 0.24)}" r="1.3"/>`;
   }
   return `<g class="${cls}" style="transform-origin:${cx}px ${cy}px">
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#151413"/>
-    <circle cx="${cx}" cy="${cy}" r="${n(r - 5)}" fill="none" stroke="#2c2a28" stroke-width="3" stroke-dasharray="4 5"/>
-    <circle cx="${cx}" cy="${cy}" r="${n(rim)}" fill="#55524e"/>
-    <g stroke="#2a2826" stroke-width="5" stroke-linecap="square">${spokes}</g>
-    <circle cx="${cx}" cy="${cy}" r="${n(rim * 0.26)}" fill="#2a2826"/>
+    <g fill="#141312">${lugs}</g>
+    <circle cx="${cx}" cy="${cy}" r="${n(r - 2)}" fill="#1a1918"/>
+    <circle cx="${cx}" cy="${cy}" r="${n(r - 6)}" fill="none" stroke="#252321" stroke-width="5" stroke-dasharray="5 3.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${n(rim + 3)}" fill="#0f0e0e"/>
+    <circle cx="${cx}" cy="${cy}" r="${n(rim)}" fill="#4d4a46" stroke="#2b2927" stroke-width="3.2"/>
+    <g fill="#8a857f">${bolts}</g>
+    <circle cx="${cx}" cy="${cy}" r="${n(rim * 0.8)}" fill="#5d5954"/>
+    <g fill="#24221f">${holes}</g>
+    <circle cx="${cx}" cy="${cy}" r="${n(rim * 0.36)}" fill="#3a3733"/>
+    <g fill="#a39d96">${nuts}</g>
+    <circle cx="${cx}" cy="${cy}" r="${n(rim * 0.11)}" fill="#24221f"/>
   </g>`;
 }
 
@@ -182,28 +213,37 @@ export function renderTruck({ vehicle, paint, parts = [], highlight = null, ghos
   const behind = partsSvg.filter((s) => /rs-part--(canopy|rack|tent|awning|lightbar|boards|jerrycan)/.test(s) && !/rs-part--(boards|jerrycan)/.test(s)).join('');
   const front = partsSvg.filter((s) => !/rs-part--(canopy|rack|tent|awning|lightbar)\b/.test(s)).join('');
 
-  const winX1 = g.cabBack + 16, winX2 = g.cabMid - 3, winX3 = g.cabMid + 5;
-  const topW = g.roofY + 9;
-  const frontWin = `M${winX3} ${topW} L${g.roofFront + 6} ${topW} L${g.wsX - 16} ${g.beltY - 2} L${winX3} ${g.beltY - 2} Z`;
-  const rearWin = `M${winX1} ${topW} L${winX2} ${topW} L${winX2} ${g.beltY - 2} L${g.cabBack + 10} ${g.beltY - 2} Z`;
+  const bPillar = g.cabMid;
+  const topW = g.roofY + 8;
+  const rearWin = `M${g.cabBack + 16} ${topW + 3} Q${g.cabBack + 18} ${topW} ${g.cabBack + 26} ${topW} L${bPillar - 3} ${topW} L${bPillar - 3} ${g.beltY - 2} L${g.cabBack + 11} ${g.beltY - 2} Z`;
+  const frontWin = `M${bPillar + 4} ${topW} L${g.roofFront - 2} ${topW} Q${g.roofFront + 7} ${topW} ${g.roofFront + 11} ${topW + 5} L${g.wsX - 16} ${g.beltY - 5} L${g.wsX - 22} ${g.beltY - 2} L${bPillar + 4} ${g.beltY - 2} Z`;
+  const flare = (x) => `M${x - g.arch - 7} ${g.bottom + 3} L${x - g.arch - 4} ${g.bottom - 3} A${g.arch + 4} ${g.arch + 4} 0 0 1 ${x + g.arch + 4} ${g.bottom - 3} L${x + g.arch + 7} ${g.bottom + 3} L${x + g.arch} ${g.bottom + 3} L${x + g.arch} ${g.bottom} A${g.arch} ${g.arch} 0 0 0 ${x - g.arch} ${g.bottom} L${x - g.arch} ${g.bottom + 3} Z`;
 
   return `<svg class="rs-truck ${className}" viewBox="0 0 640 260" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
-  <ellipse class="rs-truck__shadow" cx="330" cy="${g.groundY + 2}" rx="300" ry="10" fill="#000" opacity=".28"/>
+  <ellipse class="rs-truck__shadow" cx="318" cy="${g.groundY + 2}" rx="296" ry="9" fill="#000" opacity=".28"/>
   <g class="rs-truck__body${ghost ? ' is-ghost' : ''}">
     ${behind}
     <path d="${bodyPath(g)}" fill="${color}" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M${g.bedRear + 2} ${g.bottom - 26} L${g.noseX - 2} ${g.bottom - 26} L${g.noseX - 6} ${g.bottom} L${g.frontX + g.arch} ${g.bottom} A${g.arch} ${g.arch} 0 0 0 ${g.frontX - g.arch} ${g.bottom} L${g.rearX + g.arch} ${g.bottom} A${g.arch} ${g.arch} 0 0 0 ${g.rearX - g.arch} ${g.bottom} L${g.bedRear + 2} ${g.bottom} Z" fill="${lower}" opacity=".55"/>
+    <path d="M${g.bedRear + 1} ${g.bottom - 15} L${g.noseX + 2} ${g.bottom - 15} L${g.noseX + 3} ${g.bottom - 4} Q${g.noseX + 2} ${g.bottom + 4} ${g.noseX - 8} ${g.bottom + 4} L${g.frontX + g.arch + 4} ${g.bottom + 2} L${g.frontX + g.arch} ${g.bottom} A${g.arch} ${g.arch} 0 0 0 ${g.frontX - g.arch} ${g.bottom} L${g.rearX + g.arch} ${g.bottom} A${g.arch} ${g.arch} 0 0 0 ${g.rearX - g.arch} ${g.bottom} L${g.bedRear + 8} ${g.bottom} Q${g.bedRear} ${g.bottom} ${g.bedRear + 1} ${g.bottom - 8} Z" fill="${lower}" opacity=".6"/>
+    <path d="M${g.bedRear + 4} ${g.bedTop + 7} L${g.cabBack - 4} ${g.bedTop + 7}" stroke="${dark}" stroke-width="1" opacity=".55"/>
+    <path d="M${g.bedRear + 3} ${g.beltY + 24} L${g.noseX - 6} ${g.beltY + 20}" stroke="${dark}" stroke-width="1.2" opacity=".5"/>
     <path d="${rearWin}" fill="${glass}"/><path d="${frontWin}" fill="${glass}"/>
-    <rect x="${winX2}" y="${topW - 2}" width="${winX3 - winX2}" height="${g.beltY - topW + 2}" fill="${dark}"/>
-    <path d="M${g.cabBack + 2} ${g.bedTop + 2} L${g.cabBack + 2} ${g.bottom - 4} M${g.cabMid + 1} ${g.beltY} L${g.cabMid + 1} ${g.bottom - 4} M${g.frontX - g.arch - 6} ${g.beltY + 2} L${g.frontX - g.arch - 6} ${g.bottom - 10}" stroke="${dark}" stroke-width="1.4" fill="none"/>
-    <rect x="${g.cabMid - 26}" y="${g.beltY + 12}" width="14" height="3.5" fill="${dark}"/><rect x="${g.frontX - g.arch - 34}" y="${g.beltY + 12}" width="14" height="3.5" fill="${dark}"/>
-    <path d="M${g.wsX - 22} ${g.beltY - 6} l12 -2 l3 9 l-14 1 z" fill="${dark}"/>
-    <path d="M${g.bedRear - 1} ${g.bedTop + 6} L${g.bedRear + 7} ${g.bedTop + 6} L${g.bedRear + 8} ${g.bedTop + 34} L${g.bedRear} ${g.bedTop + 34} Z" fill="#a3302a"/>
-    <path d="M${g.noseX - 34} ${g.hoodY + 5} L${g.noseX - 2} ${g.hoodY + 6} L${g.noseX} ${g.hoodY + 18} L${g.noseX - 26} ${g.hoodY + 16} Z" fill="#f1ece4" stroke="${dark}" stroke-width="1"/>
-    <path d="M${g.rearX - g.arch - 4} ${g.bottom + 1} A${g.arch + 4} ${g.arch + 4} 0 0 1 ${g.rearX + g.arch + 4} ${g.bottom + 1}" fill="none" stroke="#2a2724" stroke-width="5"/>
-    <path d="M${g.frontX - g.arch - 4} ${g.bottom + 1} A${g.arch + 4} ${g.arch + 4} 0 0 1 ${g.frontX + g.arch + 4} ${g.bottom + 1}" fill="none" stroke="#2a2724" stroke-width="5"/>
-    ${hasFront ? '' : `<path d="M${g.noseX - 30} ${g.bottom - 22} L${g.noseX + 3} ${g.bottom - 22} L${g.noseX - 2} ${g.bottom + 2} L${g.noseX - 30} ${g.bottom + 2} Z" fill="#3b3937"/>`}
-    ${hasRear ? '' : `<rect x="${g.bedRear - 6}" y="${g.bottom - 12}" width="34" height="10" fill="#8d8a86"/>`}
+    <rect x="${bPillar - 3}" y="${topW}" width="7" height="${g.beltY - topW - 2}" fill="${shade(glass, 0.08)}"/>
+    <path d="M${g.cabBack + 4} ${g.bedTop + 2} L${g.cabBack + 4} ${g.bottom - 6}
+             M${bPillar + 1} ${g.beltY} L${bPillar + 1} ${g.bottom - 6}
+             M${g.wsX - 22} ${g.beltY} Q${g.wsX - 8} ${g.beltY + 30} ${g.frontX - g.arch - 8} ${g.bottom - 8}" stroke="${dark}" stroke-width="1.4" fill="none"/>
+    <path d="M${g.cabBack + 6} ${g.bottom - 6} L${g.frontX - g.arch - 8} ${g.bottom - 6}" stroke="${dark}" stroke-width="1.2" opacity=".7"/>
+    <rect x="${bPillar - 30}" y="${g.beltY + 11}" width="15" height="3.5" rx="1.5" fill="${dark}"/><rect x="${g.wsX - 58}" y="${g.beltY + 11}" width="15" height="3.5" rx="1.5" fill="${dark}"/>
+    <path d="M${g.wsX - 24} ${g.beltY - 8} q2 -5 10 -5 l4 1 l-1 9 l-13 1 z" fill="${dark}"/>
+    <path d="M${g.bedRear - 1} ${g.bedTop + 6} L${g.bedRear + 6} ${g.bedTop + 6} L${g.bedRear + 6} ${g.bedTop + 30} L${g.bedRear - 1} ${g.bedTop + 30} Z" fill="#a3302a"/>
+    <path d="M${g.bedRear + 3} ${g.bedTop + 36} L${g.bedRear + 3} ${g.bottom - 18}" stroke="${dark}" stroke-width="1" opacity=".6"/>
+    <path d="M${g.noseX - 38} ${g.hoodY + 4} L${g.noseX - 6} ${g.hoodY + 3} Q${g.noseX} ${g.hoodY + 4} ${g.noseX + 1} ${g.hoodY + 12} L${g.noseX - 4} ${g.hoodY + 15} L${g.noseX - 30} ${g.hoodY + 13} Z" fill="#f1ece4" stroke="${dark}" stroke-width="1"/>
+    <path d="M${g.noseX - 30} ${g.hoodY + 10} L${g.noseX - 6} ${g.hoodY + 10}" stroke="#c9c0b4" stroke-width="1.4"/>
+    <rect x="${g.noseX - 1}" y="${g.hoodY + 18}" width="4" height="${g.bottom - g.hoodY - 36}" fill="${shade(dark, -0.3)}"/>
+    ${hasFront ? '' : `<path d="M${g.noseX - 34} ${g.bottom - 18} L${g.noseX + 4} ${g.bottom - 18} L${g.noseX + 4} ${g.bottom - 4} Q${g.noseX + 3} ${g.bottom + 5} ${g.noseX - 8} ${g.bottom + 5} L${g.noseX - 34} ${g.bottom + 5} Z" fill="#33312f"/><rect x="${g.noseX - 22}" y="${g.bottom - 10}" width="12" height="5" fill="#d9d2c7"/>`}
+    ${hasRear ? '' : `<rect x="${g.bedRear - 5}" y="${g.bottom - 12}" width="36" height="11" fill="#4a4743"/><rect x="${g.bedRear - 5}" y="${g.bottom - 12}" width="36" height="3" fill="#8d8a86"/>`}
+    <path d="M${g.rearX - g.arch + 1} ${g.bottom + 1} A${g.arch - 1} ${g.arch - 1} 0 0 1 ${g.rearX + g.arch - 1} ${g.bottom + 1} Z M${g.frontX - g.arch + 1} ${g.bottom + 1} A${g.arch - 1} ${g.arch - 1} 0 0 1 ${g.frontX + g.arch - 1} ${g.bottom + 1} Z" fill="#1d1b19"/>
+    <path d="${flare(g.rearX)}" fill="#2a2724"/><path d="${flare(g.frontX)}" fill="#2a2724"/>
     ${wheel(g.rearX, g.axleY, g.wr)}${wheel(g.frontX, g.axleY, g.wr)}
     ${front}
   </g>
