@@ -220,8 +220,8 @@ h1, h2, h3, h4 {
 /* Products */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
 }
 
 .product {
@@ -256,6 +256,14 @@ h1, h2, h3, h4 {
 }
 .fit-line.confirmed::before { content: "✓ "; color: #c9a487; }
 .fit-line.check::before { content: "◦ "; color: var(--muted); }
+
+.inline-link {
+  color: #c9a487;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inline-link:hover { color: #fff; }
+.product.custom { border-top-color: var(--cta); }
 
 /* Featured gallery */
 .main-viewer {

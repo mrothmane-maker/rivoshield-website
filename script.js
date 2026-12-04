@@ -67,7 +67,7 @@ function selectPickup(id) {
   const status = document.getElementById('detail-status');
   const note = document.getElementById('detail-note');
   if (p.fit === 'confirmed') {
-    status.textContent = 'Fit confirmed for RS-Cage Bed Rack';
+    status.textContent = 'Fit confirmed for the luggage rack';
     note.textContent = 'Measurements are approximate and taken from manufacturer data. We confirm the final fit before production.';
   } else {
     status.textContent = 'Fit to be confirmed by RIVOSHIELD before order';
@@ -79,8 +79,6 @@ function selectPickup(id) {
   const hint = document.getElementById('products-hint');
   hint.textContent = `Showing products for the ${p.make} ${p.model}.`;
   document.querySelectorAll('.product').forEach((card) => {
-    const isRack = card.dataset.product === 'RS-Cage Bed Rack';
-    card.classList.toggle('dimmed', !isRack && !card.classList.contains('coming'));
     const line = card.querySelector('[data-fit-line]');
     if (line) {
       line.textContent = p.fit === 'confirmed'
