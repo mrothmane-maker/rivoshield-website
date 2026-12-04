@@ -3,135 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RIVOSHIELD | Off-Road Pickup Canopies & Armor</title>
+  <title>RIVOSHIELD | Pickup Armor, Racks & Canopies</title>
+  <meta name="description" content="RIVOSHIELD: precision-fabricated bed racks, canopies and bumpers for pickups sold in Morocco. Choose your pickup to see its fit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Header & Navigation -->
-  <header>
-    <h1>RIVOSHIELD</h1>
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#top" class="logo"><img src="images/rivoshield-logo-dark.png" alt="RIVOSHIELD"></a>
     <nav>
-      <a href="#featured">Featured</a>
-      <a href="#products">Lineup</a>
-      <a href="#specs">Specifications</a>
-      <a href="#quote">Request a Quote</a>
+      <a href="#find">Find your pickup</a>
+      <a href="#products">Products</a>
+      <a href="#specs">Specs</a>
+      <a href="#quote">Request a quote</a>
     </nav>
   </header>
 
-  <!-- Main Content -->
-  <main>
-    <!-- Hero Section -->
-    <section id="hero">
-      <h2>Engineered Steel & Aluminum Pickup Armor</h2>
-      <p>Precision-fabricated hard-top canopies, modular bed racks, and heavy-duty bumpers built for rugged terrain.</p>
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow">Built for Moroccan roads</p>
+      <h1>Ute upgrades built for every mission</h1>
+      <p class="lead">Precision-fabricated bed racks, canopies and armor for the pickups on Moroccan roads. Pick your truck and see what fits.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#find">Find your pickup</a>
+        <a class="btn-outline" href="#quote">Request a quote</a>
+      </div>
     </section>
 
-    <!-- Interactive Featured Product Viewer (Your 9 Renders) -->
-    <section id="featured">
-      <div class="section-header">
-        <h3>Featured Build // RS-Cage Modular Bed Rack</h3>
-        <span class="badge-live">Available for Order</span>
+    <!-- Pickup selector -->
+    <section id="find" class="section">
+      <div class="section-title">
+        <span class="step">01</span>
+        <h2>Find your pickup</h2>
+        <p>Tap your truck. We'll show its bed measurements and the products that suit it.</p>
       </div>
 
-      <!-- Large Main Viewport -->
+      <div id="pickup-grid" class="pickup-grid"></div>
+
+      <div id="pickup-detail" class="pickup-detail" hidden>
+        <div>
+          <h3 id="detail-name"></h3>
+          <p id="detail-status" class="detail-status"></p>
+        </div>
+        <dl class="bed-specs">
+          <div><dt>Bed length</dt><dd id="detail-length"></dd></div>
+          <div><dt>Bed width</dt><dd id="detail-width"></dd></div>
+          <div><dt>Side wall height</dt><dd id="detail-depth"></dd></div>
+        </dl>
+        <p class="detail-note" id="detail-note"></p>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+      <div class="section-title">
+        <span class="step">02</span>
+        <h2>Products</h2>
+        <p id="products-hint">Choose a pickup above to see its fit.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product" data-product="RS-Cage Bed Rack">
+          <span class="tag live">Available now</span>
+          <h3>RS-Cage Bed Rack</h3>
+          <p>Modular overland mounting system for rooftop tents, recovery gear and lighting. 3.0 mm laser-cut structural steel, textured anodized black.</p>
+          <p class="fit-line" data-fit-line></p>
+        </article>
+
+        <article class="product coming" data-product="RS-Canopy">
+          <span class="tag">Coming soon</span>
+          <h3>RS-Canopy</h3>
+          <p>Weather-sealed hard-top canopy. Matte black powder coat.</p>
+        </article>
+
+        <article class="product coming" data-product="RS-Armor Bumper">
+          <span class="tag">Coming soon</span>
+          <h3>RS-Armor Bumper</h3>
+          <p>Front and rear protection with integrated winch and recovery points.</p>
+        </article>
+
+        <article class="product coming" data-product="Accessories">
+          <span class="tag">Coming soon</span>
+          <h3>Accessories</h3>
+          <p>Lighting, storage, tie-down and other add-ons for your build.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured gallery -->
+    <section id="featured" class="section">
+      <div class="section-title">
+        <h2>RS-Cage Bed Rack</h2>
+        <span class="badge">Available for order</span>
+      </div>
+
       <div class="main-viewer">
-        <img id="current-render" src="images/rack-1.jpg" alt="RIVOSHIELD RS-Cage Bed Rack Main View">
+        <img id="current-render" src="images/rack-1.jpg" alt="RIVOSHIELD RS-Cage Bed Rack main view">
         <div class="viewer-caption" id="render-caption">View 01 / 09 — Isometric Assembly</div>
       </div>
 
-      <!-- Clickable Thumbnail Strip (All 9 Renders) -->
       <div class="thumbnail-strip">
-        <img class="thumb active" src="images/rack-1.jpg" data-caption="View 01 / 09 — Isometric Assembly" alt="Rack View 1">
-        <img class="thumb" src="images/rack-2.jpg" data-caption="View 02 / 09 — Side Profile" alt="Rack View 2">
-        <img class="thumb" src="images/rack-3.jpg" data-caption="View 03 / 09 — Rear Quarter" alt="Rack View 3">
-        <img class="thumb" src="images/rack-4.jpg" data-caption="View 04 / 09 — Bed Rail Mounting" alt="Rack View 4">
-        <img class="thumb" src="images/rack-5.jpg" data-caption="View 05 / 09 — Modular Tie-Down Slots" alt="Rack View 5">
-        <img class="thumb" src="images/rack-6.jpg" data-caption="View 06 / 09 — Structural Gusset Detail" alt="Rack View 6">
-        <img class="thumb" src="images/rack-7.jpg" data-caption="View 07 / 09 — Top Load Frame" alt="Rack View 7">
-        <img class="thumb" src="images/rack-8.jpeg" data-caption="View 08 / 09 — Vehicle Fitment Render" alt="Rack View 8">
-        <img class="thumb" src="images/rack-9.jpeg" data-caption="View 09 / 09 — Studio Lighting Render" alt="Rack View 9">
+        <img class="thumb active" src="images/rack-1.jpg" data-caption="View 01 / 09 — Isometric Assembly" alt="Rack view 1">
+        <img class="thumb" src="images/rack-2.jpg" data-caption="View 02 / 09 — Side Profile" alt="Rack view 2">
+        <img class="thumb" src="images/rack-3.jpg" data-caption="View 03 / 09 — Rear Quarter" alt="Rack view 3">
+        <img class="thumb" src="images/rack-4.jpg" data-caption="View 04 / 09 — Bed Rail Mounting" alt="Rack view 4">
+        <img class="thumb" src="images/rack-5.jpg" data-caption="View 05 / 09 — Modular Tie-Down Slots" alt="Rack view 5">
+        <img class="thumb" src="images/rack-6.jpg" data-caption="View 06 / 09 — Structural Gusset Detail" alt="Rack view 6">
+        <img class="thumb" src="images/rack-7.jpg" data-caption="View 07 / 09 — Top Load Frame" alt="Rack view 7">
+        <img class="thumb" src="images/rack-8.jpeg" data-caption="View 08 / 09 — Vehicle Fitment Render" alt="Rack view 8">
+        <img class="thumb" src="images/rack-9.jpeg" data-caption="View 09 / 09 — Studio Lighting Render" alt="Rack view 9">
       </div>
 
-      <p class="featured-desc">
-        Precision laser-cut 3.0 mm structural steel cage engineered for Toyota Hilux and Fiat Titano beds. Supports rooftop tents, recovery boards, and auxiliary lighting with zero bed-rail drilling.
-      </p>
+      <p class="featured-desc">Precision laser-cut 3.0 mm structural steel cage. Supports rooftop tents, recovery boards and auxiliary lighting with zero bed-rail drilling.</p>
     </section>
 
-    <!-- Full Product Lineup -->
-    <section id="products">
-      <h3>Product Roadmap</h3>
-      <div class="product-grid">
-
-        <article>
-          <span class="status-tag active">In Production</span>
-          <h4>Open-Cage Bed Racks</h4>
-          <p>Modular overland mounting systems for rooftop tents, recovery gear, and lighting.</p>
-        </article>
-
-        <article>
-          <span class="status-tag dev">CAD / Prototyping</span>
-          <h4>Hard-Top Canopies</h4>
-          <p>Weather-sealed sheet-metal and aluminum enclosures engineered for maximum load capacity.</p>
-        </article>
-
-        <article>
-          <span class="status-tag dev">In Development</span>
-          <h4>Steel Bumpers</h4>
-          <p>High-clearance front and rear protection with integrated winch and recovery points.</p>
-        </article>
-
+    <!-- Specs -->
+    <section id="specs" class="section">
+      <div class="section-title">
+        <h2>Engineering & fitment</h2>
       </div>
-    </section>
-
-    <!-- Technical Specifications Section -->
-    <section id="specs">
-      <h3>Engineering & Fitment Specifications</h3>
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
-              <th>Product Line</th>
-              <th>Material & Thickness</th>
+              <th>Product line</th>
+              <th>Material & thickness</th>
               <th>Finish</th>
-              <th>Dynamic / Static Load</th>
-              <th>Platform Fitment</th>
+              <th>Dynamic / static load</th>
+              <th>Platform fitment</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>RS-Cage Bed Rack</strong></td>
-              <td>3.0 mm Laser-Cut Structural Steel</td>
-              <td>Textured Anodized Black</td>
-              <td>180 kg Dynamic / 400 kg Static</td>
-              <td>Toyota Hilux, Fiat Titano</td>
+              <td>3.0 mm laser-cut structural steel</td>
+              <td>Textured anodized black</td>
+              <td>180 kg dynamic / 400 kg static</td>
+              <td>Pickups listed above</td>
             </tr>
             <tr>
-              <td><strong>RS-Canopy Series</strong></td>
-              <td>2.0 mm Galvanized Steel / 3.0 mm AlMg3</td>
-              <td>Matte Black Powder Coat</td>
-              <td>150 kg Dynamic / 350 kg Static</td>
-              <td>Toyota Hilux, Fiat Titano</td>
+              <td><strong>RS-Canopy series</strong></td>
+              <td>2.0 mm galvanized steel / 3.0 mm AlMg3</td>
+              <td>Matte black powder coat</td>
+              <td>150 kg dynamic / 350 kg static</td>
+              <td>Coming soon</td>
             </tr>
             <tr>
               <td><strong>RS-Armor Bumper</strong></td>
-              <td>4.0 mm & 6.0 mm High-Tensile Steel</td>
-              <td>Zinc Primer + Powder Coat</td>
-              <td>5,400 kg (12,000 lb) Winch Rated</td>
-              <td>Toyota Hilux (2016–Present)</td>
+              <td>4.0 mm & 6.0 mm high-tensile steel</td>
+              <td>Zinc primer + powder coat</td>
+              <td>5,400 kg winch rated</td>
+              <td>Coming soon</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Request a Quote Section -->
-    <section id="quote">
-      <h3>Request a Fabrication Quote</h3>
+    <!-- Quote -->
+    <section id="quote" class="section">
+      <div class="section-title">
+        <span class="step">03</span>
+        <h2>Request a quote</h2>
+        <p>Send us your details and we'll reply on WhatsApp.</p>
+      </div>
+
       <form id="quote-form" class="quote-form">
         <div class="form-row">
           <div class="form-group">
-            <label for="client-name">Full Name / Company</label>
+            <label for="client-name">Full name / company</label>
             <input type="text" id="client-name" required placeholder="e.g. Karim Benali">
           </div>
           <div class="form-group">
@@ -142,37 +188,34 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label for="vehicle-model">Pickup Platform</label>
-            <select id="vehicle-model">
-              <option value="Toyota Hilux (Double Cab)">Toyota Hilux (Double Cab)</option>
-              <option value="Toyota Hilux (Single Cab)">Toyota Hilux (Single Cab)</option>
-              <option value="Fiat Titano">Fiat Titano</option>
-              <option value="Other / Custom Dimensions">Other / Custom Dimensions</option>
-            </select>
+            <label for="vehicle-model">Pickup</label>
+            <select id="vehicle-model" required></select>
           </div>
           <div class="form-group">
-            <label for="product-select">Product Interest</label>
+            <label for="product-select">Product</label>
             <select id="product-select">
-              <option value="RS-Cage Bed Rack">RS-Cage Modular Bed Rack</option>
-              <option value="RS-Canopy (Pre-Order Inquiry)">RS-Canopy Hard-Top (Pre-Order Inquiry)</option>
-              <option value="Custom Sheet-Metal Project">Custom Sheet-Metal Fabrication</option>
+              <option value="RS-Cage Bed Rack">RS-Cage Bed Rack</option>
+              <option value="RS-Canopy (pre-order inquiry)">RS-Canopy (pre-order inquiry)</option>
+              <option value="RS-Armor Bumper (pre-order inquiry)">RS-Armor Bumper (pre-order inquiry)</option>
+              <option value="Custom project">Custom project</option>
             </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="notes">Custom Specs or Accessories (Optional)</label>
-          <textarea id="notes" rows="3" placeholder="Rooftop tent brackets, jerry can mounts, custom finish..."></textarea>
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" rows="3" placeholder="Rooftop tent, jerry cans, custom finish..."></textarea>
         </div>
 
-        <button type="submit" class="btn-primary">Send Quote via WhatsApp</button>
+        <button type="submit" class="btn-primary btn-block">Send quote via WhatsApp</button>
         <div id="form-feedback" class="form-feedback"></div>
       </form>
     </section>
+
   </main>
 
-  <!-- Footer -->
-  <footer>
+  <footer class="site-footer">
+    <img src="images/rivoshield-logo-dark.png" alt="" class="footer-logo">
     <p>&copy; 2026 RIVOSHIELD. All rights reserved.</p>
   </footer>
 
