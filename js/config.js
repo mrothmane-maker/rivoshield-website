@@ -25,7 +25,7 @@ export const CONFIG = {
   // Google Search Console: choose "URL prefix" or "HTML tag" verification at
   // https://search.google.com/search-console, paste only the content="..." value here,
   // run `node tools/build.mjs`, push, then click Verify and submit /sitemap.xml.
-  googleSiteVerification: '',
+  googleSiteVerification: 'Jko7jHNH2NzrWelwafM2PVej4ieFKuDXrk4AK9PLr8Y',
   bingSiteVerification: '',
 
   // Firebase Authentication (Google + email/password).
