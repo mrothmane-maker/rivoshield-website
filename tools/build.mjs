@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+/**
+ * Static site generator: renders every page in French (root), English (/en) and Arabic (/ar)
+ * from the same view templates the browser uses, so Google indexes real HTML.
+ * Usage: node tools/build.mjs
+ */
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CONFIG } from '../js/config.js';
+import { makeT, LANG_ORDER, langPrefix, DEFAULT_LANG } from '../js/i18n/index.js';
+import { VEHICLES, vehicleName } from '../js/data/vehicles.js';
+import { PRODUCTS, CATEGORIES } from '../js/data/products.js';
+import { SHOTS } from '../js/data/shots.js';
+import { header, footer, overlays, esc } from '../js/views/templates/layout.js';
+import * as pages from '../js/views/templates/pages.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = CONFIG.siteUrl;
+const VERSION = Date.now().toString(36);
+
+/** Every page: path (URL without language prefix), file, template and meta. */
+function pageList() {
+  const list = [
+    { id: 'home', path: '/', file: 'index.html', nav: '', render: (t) => pages.home(t, { shots: SHOTS }), title: (t) => t('meta.homeTitle'), desc: (t) => t('meta.homeDesc'), priority: '1.0' },
+    { id: 'collections', path: '/collections.html', file: 'collections.html', nav: 'products', render: (t) => pages.collections(t), title: (t) => t('meta.collectionsTitle'), desc: (t) => t('meta.collectionsDesc'), priority: '0.9' },
+    ...CATEGORIES.map((c) => ({
+      id: 'collections', path: `/${c.slug}.html`, file: `${c.slug}.html`, nav: 'products', data: { cat: c.id },
+      render: (t) => pages.collections(t, { cat: c.id }),
+      title: (t) => `${t.pick(c.name)} | RIVOSHIELD`,
+      desc: (t) => `${t.pick(c.name)} – ${t('meta.collectionsDesc')}`, priority: '0.9',
+    })),
+    ...PRODUCTS.map((p) => ({
+      id: 'product', path: `/products/${p.id}.html`, file: `products/${p.id}.html`, nav: 'products', data: { product: p.id }, product: p,
+      render: (t) => pages.product(t, p),
+      title: (t) => `${t.pick(p.name)} | RIVOSHIELD`,
+      desc: (t) => t('meta.productDesc', { name: t.pick(p.name), short: t.pick(p.short) }), priority: p.status === 'available' ? '0.9' : '0.7',
+      image: p.images?.[0] ? `/assets/img/products/${p.images[0]}.jpg` : null,
+    })),
+    { id: 'vehicles', path: '/vehicles/', file: 'vehicles/index.html', nav: 'vehicles', render: (t) => pages.vehiclesIndex(t), title: (t) => `${t('mega.byVehicle')} | RIVOSHIELD`, desc: (t) => t('meta.collectionsDesc'), priority: '0.8' },
+    ...VEHICLES.map((v) => ({
+      id: 'vehicle', path: `/vehicles/${v.id}.html`, file: `vehicles/${v.id}.html`, nav: 'vehicles', data: { vehicle: v.id },
+      render: (t) => pages.vehicle(t, v),
+      title: (t) => t('meta.vehicleTitle', { vehicle: vehicleName(v) }),
+      desc: (t) => t('meta.vehicleDesc', { vehicle: vehicleName(v) }), priority: '0.8',
+    })),
+    { id: 'builder', path: '/builder.html', file: 'builder.html', nav: 'builder', render: (t) => pages.builder(t), title: (t) => t('meta.builderTitle'), desc: (t) => t('meta.builderDesc'), priority: '0.8' },
+    { id: 'about', path: '/about.html', file: 'about.html', nav: 'about', render: (t) => pages.about(t, { shots: SHOTS }), title: (t) => t('meta.aboutTitle'), desc: (t) => t('meta.aboutDesc'), priority: '0.6' },
+    { id: 'contact', path: '/contact.html', file: 'contact.html', nav: 'contact', render: (t) => pages.contact(t), title: (t) => t('meta.contactTitle'), desc: (t) => t('meta.contactDesc'), priority: '0.7' },
+    { id: 'account', path: '/account.html', file: 'account.html', nav: '', render: (t) => pages.account(t), title: (t) => t('meta.accountTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
+  ];
+  return list;
+}
+
+function jsonLd(t, page) {
+  const url = SITE + langPrefix(t.lang) + page.path;
+  const org = {
+    '@type': 'Organization', '@id': `${SITE}/#org`, name: 'RIVOSHIELD', url: SITE,
+    logo: `${SITE}/assets/img/logo/rivoshield-logo-light-bg.png`,
+    description: t('footer.about'),
+    contactPoint: { '@type': 'ContactPoint', telephone: `+${CONFIG.whatsapp}`, contactType: 'sales', areaServed: 'MA', availableLanguage: ['fr', 'ar', 'en'] },
+    sameAs: [CONFIG.instagram, CONFIG.facebook].filter(Boolean),
+  };
+  const graph = [org];
+  if (page.id === 'home') {
+    graph.push({ '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'RIVOSHIELD', url: SITE, inLanguage: t.lang, publisher: { '@id': `${SITE}/#org` } });
+  }
+  if (page.id === 'home' || page.id === 'contact') {
+    graph.push({ '@type': 'FAQPage', mainEntity: [1, 2, 3, 4, 5].map((i) => ({ '@type': 'Question', name: t(`faq.q${i}`), acceptedAnswer: { '@type': 'Answer', text: t(`faq.a${i}`) } })) });
+  }
+  if (page.product) {
+    const p = page.product;
+    graph.push({
+      '@type': 'Product', name: t.pick(p.name), description: t.pick(p.desc), sku: `RS-${p.id}`, url,
+      brand: { '@type': 'Brand', name: 'RIVOSHIELD' }, manufacturer: { '@id': `${SITE}/#org` },
+      category: t.pick(CATEGORIES.find((c) => c.id === p.cat).name),
+      image: (p.images || []).slice(0, 4).map((i) => `${SITE}/assets/img/products/${i}.jpg`),
+      countryOfOrigin: 'MA',
+    });
+  }
+  if (page.path !== '/') {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: SITE + langPrefix(t.lang) + '/' },
+      { '@type': 'ListItem', position: 2, name: page.title(t).split(' | ')[0], item: url },
+    ] });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+function head(t, page) {
+  const url = SITE + langPrefix(t.lang) + page.path;
+  const title = page.title(t);
+  const desc = page.desc(t);
+  const image = SITE + (page.image || '/assets/img/products/rack-8.jpg');
+  const alternates = LANG_ORDER.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${langPrefix(l)}${page.path}">`).join('\n  ');
+  return `<!DOCTYPE html>
+<html lang="${t.lang}" dir="${t.dir}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta name="keywords" content="${esc(t('meta.keywords'))}">
+  ${page.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+  <link rel="canonical" href="${url}">
+  ${alternates}
+  <link rel="alternate" hreflang="x-default" href="${SITE}${page.path}">
+  <meta property="og:type" content="${page.product ? 'product' : 'website'}">
+  <meta property="og:site_name" content="RIVOSHIELD">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:locale" content="${{ fr: 'fr_MA', en: 'en_US', ar: 'ar_MA' }[t.lang]}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3ede4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/img/logo/rivoshield-mark-light-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/img/logo/rivoshield-mark-dark-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=${VERSION}">
+  <link rel="stylesheet" href="/assets/css/components.css?v=${VERSION}">
+  <link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">
+  <link rel="modulepreload" href="/js/app.js?v=${VERSION}">
+  <script type="application/ld+json">${jsonLd(t, page)}</script>
+</head>`;
+}
+
+function renderPage(t, page) {
+  const data = Object.entries(page.data || {}).map(([k, v]) => ` data-${k}="${v}"`).join('');
+  return `${head(t, page)}
+<body data-page="${page.id}"${data} id="top">
+${header(t, page)}
+<main id="main">
+${page.render(t)}
+</main>
+${footer(t, page)}
+${overlays(t)}
+<script type="module" src="/js/app.js?v=${VERSION}"></script>
+</body>
+</html>
+`;
+}
+
+function write(file, content) {
+  const full = join(ROOT, file);
+  mkdirSync(dirname(full), { recursive: true });
+  writeFileSync(full, content);
+}
+
+const list = pageList();
+let count = 0;
+for (const lang of LANG_ORDER) {
+  const t = makeT(lang);
+  const prefix = lang === DEFAULT_LANG ? '' : `${lang}/`;
+  for (const page of list) { write(prefix + page.file, renderPage(t, page)); count++; }
+}
+
+// 404 (GitHub Pages serves the root one for every missing URL)
+{
+  const t = makeT(DEFAULT_LANG);
+  const page = { id: '404', path: '/404.html', nav: '', render: (tt) => pages.notFound(tt), title: (tt) => `${tt('notFound.title')} | RIVOSHIELD`, desc: (tt) => tt('notFound.text'), noindex: true };
+  write('404.html', renderPage(t, page));
+}
+
+// Sitemap with language alternates
+const urls = list.filter((p) => !p.noindex).map((p) => LANG_ORDER.map((l) => `  <url>
+    <loc>${SITE}${langPrefix(l)}${p.path}</loc>
+${LANG_ORDER.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${langPrefix(a)}${p.path}"/>`).join('\n')}
+    <changefreq>weekly</changefreq>
+    <priority>${p.priority || '0.5'}</priority>
+  </url>`).join('\n')).join('\n');
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>
+`);
+
+console.log(`Built ${count + 1} pages and sitemap.xml`);

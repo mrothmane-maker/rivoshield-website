@@ -1,0 +1,37 @@
+/** Inline SVG icons (stroke = currentColor, square caps to match the laser-cut style). */
+const S = (d, extra = '') => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" ${extra}>${d}</svg>`;
+
+export const ICONS = {
+  search: S('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
+  user: S('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1.5C4 16.5 7.5 14 12 14s8 2.5 8 5.5V21"/>'),
+  bag: S('<path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+  sun: S('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  moon: S('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'),
+  menu: S('<path d="M3 6h18M3 12h18M3 18h18"/>'),
+  close: S('<path d="M5 5l14 14M19 5L5 19"/>'),
+  chevron: S('<path d="M9 5l7 7-7 7"/>'),
+  arrow: S('<path d="M4 12h15M13 6l6 6-6 6"/>'),
+  edit: S('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
+  check: S('<path d="M4 12.5l5 5L20 6.5"/>'),
+  plus: S('<path d="M12 4v16M4 12h16"/>'),
+  minus: S('<path d="M4 12h16"/>'),
+  heart: S('<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>'),
+  phone: S('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'),
+  whatsapp: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>',
+  instagram: S('<rect x="3.5" y="3.5" width="17" height="17"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'),
+  mail: S('<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>'),
+  pin: S('<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+  globe: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),
+  google: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.1z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg>',
+  rack: S('<path d="M3 8h18M5 8v10M12 8v10M19 8v10M5 13h14"/>'),
+  bumper: S('<path d="M3 10h18l-2 6H5z"/><path d="M7 10V7h10v3"/>'),
+  canopy: S('<path d="M3 18V9l3-3h12v12"/><path d="M7 9h9v5H7z"/>'),
+  gear: S('<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>'),
+  cad: S('<path d="M4 20L20 4M4 4h7M4 4v7M20 20h-7M20 20v-7"/>'),
+  truck: S('<path d="M2 16V9h9l2-4h5l3 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'),
+  play: S('<path d="M7 4l13 8-13 8z"/>'),
+  pause: S('<path d="M7 4v16M17 4v16"/>'),
+  copy: S('<rect x="8" y="8" width="12" height="12"/><path d="M4 16V4h12"/>'),
+  logout: S('<path d="M15 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/>'),
+};
+export const icon = (name) => ICONS[name] || '';

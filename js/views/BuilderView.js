@@ -1,0 +1,132 @@
+import { qs, qsa, on } from '../core/dom.js';
+import { mountTruck } from './TruckStage.js';
+import { VEHICLES, vehicleName, PAINTS } from '../data/vehicles.js';
+import { PRODUCTS, CATEGORIES, productById } from '../data/products.js';
+import { icon } from './templates/icons.js';
+import { esc, btn } from './templates/layout.js';
+import { vehicleCard, paintSwatches, partsFor, quoteForm } from './templates/components.js';
+
+/** Three-step builder: truck → parts → send. The truck on the left follows every choice. */
+export class BuilderView {
+  constructor(root, t, { garage, setup }) {
+    Object.assign(this, { root, t, garage, setup });
+    this.panel = qs('[data-builder-panel]', root);
+    this.stageTruck = qs('[data-stage-truck]', root);
+    this.stepBtns = qsa('[data-step-btn]');
+    this.step = location.hash === '#send' ? 3 : location.hash === '#parts' ? 2 : 1;
+    if (this.step > 1 && !garage.vehicle) this.step = 1;
+    this.stepBtns.forEach((b) => on(b, 'click', () => this.go(Number(b.dataset.stepBtn))));
+    on(this.panel, 'click', (e) => this.onClick(e));
+    garage.subscribe((_, d) => { this.renderStage(); if (this.step === 1) this.syncStep1(); if (d?.type === 'vehicle' && d.changed && this.step === 1) this.renderStepButtons(); });
+    setup.subscribe(() => { this.renderStage(); if (this.step === 2) this.syncStep2(); });
+    this.renderStage(true);
+    this.renderStep();
+  }
+  go(n) {
+    if (n > 1 && !this.garage.vehicle) { this.onNeedTruck?.(); n = 1; }
+    this.step = n;
+    history.replaceState(null, '', `${location.pathname}${location.search}${n === 3 ? '#send' : n === 2 ? '#parts' : ''}`);
+    this.renderStep();
+    const top = this.root.closest('section').getBoundingClientRect().top + window.scrollY - 120;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+  }
+  onClick(e) {
+    const vc = e.target.closest('[data-vehicle-card]');
+    if (vc) { this.garage.setVehicle(vc.dataset.vehicleCard); return; }
+    const sw = e.target.closest('[data-paint]');
+    if (sw) { this.garage.setPaint(sw.dataset.paint); return; }
+    const part = e.target.closest('[data-part-row]');
+    if (part) { this.onTogglePart?.(part.dataset.partRow); return; }
+    const nav = e.target.closest('[data-go]');
+    if (nav) { this.go(Number(nav.dataset.go)); return; }
+    if (e.target.closest('[data-share]')) this.onShare?.(this.shareUrl());
+    if (e.target.closest('[data-reset]')) { this.setup.clear(); this.go(2); }
+  }
+  shareUrl() {
+    const v = this.garage.vehicle;
+    const u = new URL(location.origin + location.pathname);
+    if (v) u.searchParams.set('vehicle', v.id);
+    if (this.garage.paint) u.searchParams.set('paint', this.garage.paint);
+    if (this.setup.count) u.searchParams.set('parts', this.setup.items.join(','));
+    return u.toString();
+  }
+  renderStage(drive = false) {
+    const v = this.garage.vehicle;
+    const { t } = this;
+    mountTruck(this.stageTruck, { vehicle: v || VEHICLES[0], paint: this.garage.currentPaint, parts: v ? partsFor(this.setup.items) : [], ghost: !v, uid: 'bs', drive: drive && !!v ? true : 'auto', label: v ? vehicleName(v) : '' });
+    qs('[data-stage-name]', this.root).textContent = v ? `${vehicleName(v)} · ${t.pick(PAINTS[this.garage.currentPaint]?.label)}` : t('builder.pickFirst');
+    qs('[data-stage-count]', this.root).textContent = v ? t('rail.parts_n', { n: this.setup.count }) : '';
+  }
+  renderStepButtons() {
+    this.stepBtns.forEach((b) => {
+      const n = Number(b.dataset.stepBtn);
+      if (n === this.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('is-done', n < this.step || (n === 1 && !!this.garage.vehicle) || (n === 2 && this.setup.count > 0 && this.step > 2));
+    });
+  }
+  renderStep() {
+    const { t } = this;
+    this.renderStepButtons();
+    let html = '';
+    if (this.step === 1) {
+      html = `<div class="builder__step">
+        <h2>${esc(t('builder.s1t'))}</h2>
+        <div class="builder__vehicles">${VEHICLES.map((v) => vehicleCard(v, t)).join('')}</div>
+        <p class="rs-field-label" style="margin-top:var(--space-4)">${esc(t('builder.colorT'))}</p>
+        <div data-builder-swatches></div>
+        <div class="builder__nav"><span></span>${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="2"' })}</div>
+      </div>`;
+    } else if (this.step === 2) {
+      html = `<div class="builder__step"><h2>${esc(t('builder.s2t'))}</h2>
+        ${CATEGORIES.filter((c) => c.id !== 'custom').map((c) => `<div class="builder__group"><h3>${esc(t.pick(c.name))}</h3>
+          ${PRODUCTS.filter((p) => p.cat === c.id).map((p) => `<button type="button" class="part-row" data-part-row="${p.id}" aria-pressed="false">
+            <span><strong>${esc(t.pick(p.name))}</strong><small>${esc(t(`status.${p.status}`))} · ${esc(t.pick(p.short))}</small></span>
+            <span class="part-row__check rs-chamfer">${icon('check')}</span></button>`).join('')}</div>`).join('')}
+        <div class="builder__nav">${btn(t('btn.back'), '', { variant: 'outline', size: 'sm', attrs: 'data-go="1"' })}${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="3"' })}</div>
+      </div>`;
+    } else {
+      const v = this.garage.vehicle;
+      html = `<div class="builder__step"><h2>${esc(t('builder.ready'))}</h2>
+        <div class="rs-card rs-fasteners" style="padding:var(--space-4)">
+          <p class="rs-label">${esc(t('builder.summary'))}</p>
+          <ul class="summary">
+            <li><span>${esc(t('quote.truck'))}</span><span>${esc(v ? `${vehicleName(v)} (${v.years})` : '')}</span></li>
+            <li><span>${esc(t('picker.color'))}</span><span>${esc(t.pick(PAINTS[this.garage.currentPaint]?.label))}</span></li>
+            ${this.setup.products.map((p) => `<li><span>${esc(t.pick(p.name))}</span><span>${esc(t('price.onQuote'))}</span></li>`).join('') || `<li><span class="muted">${esc(t('builder.empty'))}</span></li>`}
+          </ul>
+          <div class="builder__nav" style="margin-top:0">
+            <button type="button" class="link-arrow" data-share>${icon('copy')} ${esc(t('btn.share'))}</button>
+            <button type="button" class="link-arrow" data-reset>${esc(t('builder.reset'))}</button>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-4)">${quoteForm(t, { id: 'builder' })}</div>
+        <div class="builder__nav">${btn(t('btn.back'), '', { variant: 'outline', size: 'sm', attrs: 'data-go="2"' })}<span></span></div>
+      </div>`;
+    }
+    this.panel.innerHTML = html;
+    if (this.step === 1) this.syncStep1();
+    if (this.step === 2) this.syncStep2();
+    if (this.step === 3) this.onQuoteForm?.(qs('[data-quote-form]', this.panel));
+  }
+  syncStep1() {
+    const v = this.garage.vehicle;
+    qsa('[data-vehicle-card]', this.panel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vehicleCard === v?.id)));
+    const sw = qs('[data-builder-swatches]', this.panel);
+    if (sw) sw.innerHTML = paintSwatches(this.t, this.garage.currentPaint);
+    qsa('[data-vehicle-card]', this.panel).forEach((b) => b.classList.add('is-visible'));
+  }
+  syncStep2() {
+    qsa('[data-part-row]', this.panel).forEach((b) => b.setAttribute('aria-pressed', String(this.setup.has(b.dataset.partRow))));
+  }
+}
+
+/** Reads ?vehicle=&parts=&paint= (shared builder links) into the models. */
+export function applyBuilderParams({ garage, setup }) {
+  const p = new URLSearchParams(location.search);
+  const v = p.get('vehicle');
+  if (v && VEHICLES.some((x) => x.id === v)) garage.setVehicle(v);
+  const paint = p.get('paint');
+  if (paint && PAINTS[paint]) garage.setPaint(paint);
+  const parts = (p.get('parts') || '').split(',').filter((id) => productById(id));
+  if (parts.length) { setup.clear(); parts.forEach((id) => setup.add(id)); }
+}

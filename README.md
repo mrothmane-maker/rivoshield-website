@@ -1,0 +1,86 @@
+# RIVOSHIELD website
+
+Pickup truck accessories (luggage racks, steel bumpers, hard-top canopies), designed in SolidWorks and built in Morocco.
+Live at **https://rivoshield.com** (GitHub Pages, `CNAME`).
+
+## What the site does
+
+- **3 languages**: French (root `/`), English (`/en/`), Arabic (`/ar/`, right-to-left). Every page exists as real HTML in each language, linked with `hreflang`.
+- **Dark "Workshop" / light "Desert" themes**: switch in the top bar, remembered, follows the device on the first visit.
+- **Guided setup**: pick your truck → it drives in on screen in its colour → tap parts and they appear on the truck → send the setup on WhatsApp for a quote. The choice follows the visitor across the whole site (garage chip and setup rail in the header, fit chips on every product).
+- **Header**: mega menu (by vehicle / product / use / accessories), search palette (`Ctrl K` or `/`), "my truck" chip, setup drawer, account, one blue Quote button.
+- **Catalogue**: filters by pickup, range, use and availability, plus search and sort. Product pages have a photo gallery, a live illustration and a "does it fit my truck" check.
+- **Accounts**: Google sign-in and email/password (Firebase, see below): saved truck, setup, saved parts and quote history.
+- **Hero video** from the YouTube clip (muted loop), with a local MP4 option (see "Video shots").
+- **SEO**: static HTML, unique titles and descriptions, canonical + hreflang, Open Graph, JSON-LD (Organization, Product, FAQPage, Breadcrumb), `sitemap.xml`, `robots.txt`, a page per vehicle and per range.
+
+## Architecture (MVC, no framework, no build dependencies)
+
+```
+js/
+  config.js              WhatsApp number, e-mail, YouTube id, Firebase keys
+  data/                  vehicles.js, products.js, shots.js   (the catalogue)
+  i18n/                  fr.js, en.js, ar.js                  (all texts)
+  models/                GarageModel, SetupModel, UserModel, UserDataModel, CatalogModel, PreferencesModel
+  views/templates/       pure HTML templates (truck SVG, layout, cards, pages), shared by the browser and the build
+  views/                 DOM views (header, picker, builder, shop, product, account, search, drawer…)
+  controllers/           AppController + one controller per page type
+  services/              AuthService (Firebase or local), WhatsAppService
+assets/css/              tokens.css + components.css (design system), site.css
+tools/build.mjs          generates every page in 3 languages + sitemap.xml
+tools/extract-shots.sh   cuts the hero video and gallery shots from the YouTube clip
+```
+
+### Edit and publish
+
+1. Change texts in `js/i18n/*.js`, products in `js/data/products.js`, trucks in `js/data/vehicles.js`, contacts in `js/config.js`.
+2. Rebuild the pages (Node 18+):
+   ```bash
+   node tools/build.mjs
+   ```
+3. Commit and push to `main`: GitHub Pages publishes it.
+
+Preview locally: `python3 -m http.server 8080` then open http://localhost:8080.
+
+## Google sign-in (Firebase), 10 minutes
+
+Until this is done, accounts work **on the visitor's device only** and the Google button explains it is not active yet.
+
+1. https://console.firebase.google.com → *Add project* → *Add app* → Web.
+2. *Authentication* → *Sign-in method* → enable **Google** and **Email/Password**.
+3. *Authentication* → *Settings* → *Authorized domains* → add `rivoshield.com` and `www.rivoshield.com`.
+4. Copy `apiKey`, `authDomain`, `projectId`, `appId` into `js/config.js` → `firebase`, then rebuild and push.
+
+## Being found on Google
+
+The pages are ready (keywords in FR/EN/AR: rivoshield, galerie / luggage rack, pare-choc / bumpers, hard-top / canopy, accessoires pick-up, each truck model). Google still has to be told:
+
+1. **Google Search Console** (https://search.google.com/search-console): add `rivoshield.com` (DNS verification), then *Sitemaps* → submit `https://rivoshield.com/sitemap.xml`.
+2. **Google Business Profile** (https://business.google.com): create "RIVOSHIELD – accessoires pick-up" with the workshop address, phone/WhatsApp, photos and a link to the site. This makes the brand appear on Maps and for "near me" searches.
+3. Link the site from Instagram / Facebook / YouTube descriptions, and ask partners or forums to link to it.
+4. Add real install photos over time (`assets/img/…`) with descriptive names and alt texts.
+
+A brand name like "rivoshield" usually ranks within days of step 1. Generic terms like "luggage rack" or "bumpers" are competitive and take weeks to months of content and links.
+
+## Video shots from YouTube
+
+The hero plays https://youtu.be/VuXT27Czr2M muted in the background (if the clip cannot be embedded, the rack photo stays). To use your own cut instead (faster, no YouTube branding), on a computer with `yt-dlp` and `ffmpeg`:
+
+```bash
+tools/extract-shots.sh candidates
+```
+Look at `tools/shots-candidates/` (file names are timestamps) and pick the off-road pickup moments, then:
+```bash
+tools/extract-shots.sh build "12-18 41-47 63-70" "14 44 66 92 120"
+```
+Set `heroVideo: '/assets/video/hero.mp4'` and `heroPoster: '/assets/img/shots/hero-poster.jpg'` in `js/config.js`, run `node tools/build.mjs`, push. Only use footage you own or have permission to use.
+
+## Values to verify (TODO-VERIFY)
+
+Shown on the site as "À confirmer / To confirm" until filled in `js/data/products.js` and `js/data/vehicles.js`:
+
+- Weight and lead time of every product; rear bumper load rating.
+- Accessories added as ideas, marked "On request": light bar mount, rooftop tent kit, jerry can holder, recovery board mount, awning brackets, rock sliders. Remove any you do not want to offer.
+- Load-bay sizes for Fiat Titano, Peugeot Landtrek, GWM Poer, KIA Tasman. Model years shown per truck.
+- Fit marked "checked" only for Toyota Hilux and Fiat Titano (from the old site); the others say "confirmed before production".
+- `email` and `instagram` in `js/config.js`; workshop city and opening hours (`contact.hours` in the i18n files).
