@@ -865,6 +865,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rivoshield.com/vehicles/chery-stockman.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/chery-stockman.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/chery-stockman.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/chery-stockman.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/chery-stockman.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/chery-stockman.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/chery-stockman.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/chery-stockman.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/chery-stockman.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/chery-stockman.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/chery-stockman.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/chery-stockman.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rivoshield.com/vehicles/fiat-titano.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
