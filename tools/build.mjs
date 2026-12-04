@@ -136,7 +136,7 @@ function renderPage(t, page) {
   const data = Object.entries(page.data || {}).map(([k, v]) => ` data-${k}="${v}"`).join('');
   return `${head(t, page)}
 <body data-page="${page.id}"${data} id="top">
-<div class="bg-fx" data-bg-fx aria-hidden="true"><span class="bg-fx__trail" data-bg-trail></span><span class="bg-fx__glow" data-bg-glow></span></div>
+<div class="bg-fx" data-bg-fx aria-hidden="true"><span class="bg-fx__blob bg-fx__blob--a" data-bg-blob></span><span class="bg-fx__blob bg-fx__blob--b" data-bg-blob></span><span class="bg-fx__trail" data-bg-trail></span><span class="bg-fx__glow" data-bg-glow></span><canvas class="bg-fx__mesh" data-bg-mesh></canvas></div>
 ${header(t, page)}
 <main id="main">
 ${page.render(t)}
