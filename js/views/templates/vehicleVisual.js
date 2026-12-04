@@ -7,12 +7,17 @@ import { renderTruck } from './truck.js';
 
 const escA = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/** Brand logo (simple-icons SVG used as a mask so it follows the theme colour), or a text wordmark. */
+/** Wordmark colours for makers without an emblem file (their own brand red), white otherwise. */
+const WORDMARK = { Isuzu: '#e2231a', GWM: '#e60012' };
+/** Emblems much wider than tall get a wider box so they read at the same weight. */
+const WIDE = new Set(['ford', 'chevrolet', 'kia']);
+
+/** Brand logo in its own colours (assets/img/brands/color, built by tools/brand-colors.py), or a text wordmark. */
 export function brandMark(v, cls = '') {
   if (!v) return '';
   return v.logo
-    ? `<span class="brand-mark ${cls}" style="--logo:url(/assets/img/brands/${v.logo}.svg)" role="img" aria-label="${escA(v.make)}"></span>`
-    : `<span class="brand-mark brand-mark--text ${cls}" aria-label="${escA(v.make)}">${escA(v.make)}</span>`;
+    ? `<span class="brand-mark${WIDE.has(v.logo) ? ' brand-mark--wide' : ''} ${cls}" style="--logo:url(/assets/img/brands/color/${v.logo}.svg)" role="img" aria-label="${escA(v.make)}"></span>`
+    : `<span class="brand-mark brand-mark--text ${cls}" aria-label="${escA(v.make)}"${WORDMARK[v.make] ? ` style="color:${WORDMARK[v.make]}"` : ''}>${escA(v.make)}</span>`;
 }
 
 /**

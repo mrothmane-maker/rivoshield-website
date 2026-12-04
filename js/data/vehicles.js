@@ -4,7 +4,7 @@
  * fit: 'confirmed' = fit checked by RIVOSHIELD on a real truck; 'check' = confirmed before production.
  * credit: Wikimedia Commons source file of the photo (author + licence on its page; background removed, recoloured studio).
  *   null = RIVOSHIELD's own studio render (no credit line).
- * photo: studio cut-out in /assets/img/vehicles/<id>.webp (+ -sm). logo: simple-icons slug in /assets/img/brands, null = wordmark.
+ * photo: studio cut-out in /assets/img/vehicles/<id>.webp (+ -sm). logo: simple-icons slug in /assets/img/brands (colour version in brands/color), null = wordmark.
  * shape: proportions for the side-view illustration (js/views/templates/truck.js).
  */
 export const VEHICLES = [

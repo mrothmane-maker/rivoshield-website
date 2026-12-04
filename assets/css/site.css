@@ -682,9 +682,11 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
 .vstudio__svg { position: absolute; inset: 22% 8% 18%; display: grid; place-items: center; filter: grayscale(1) brightness(.9); }
 .vstudio__svg svg { width: 100%; height: auto; }
 .vstudio__brand { position: absolute; top: 7%; right: 7%; z-index: 1; }
-.brand-mark { display: inline-block; width: 34px; height: 34px; background: #f4f1ea;
-  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
-.brand-mark--text { width: auto; height: auto; background: none; -webkit-mask: none; mask: none; color: #f4f1ea;
+.brand-mark { display: inline-block; width: 34px; height: 34px; background: var(--logo) center / contain no-repeat; }
+.brand-mark--wide { width: 54px !important; }
+.vstudio--hero .brand-mark--wide { width: 82px !important; }
+.mega-vehicle .brand-mark--wide { width: 40px !important; }
+.brand-mark--text { width: auto; height: auto; background: none; color: #f4f1ea;
   font: 700 15px/1 var(--font-tech); letter-spacing: .16em; text-transform: uppercase; }
 .vstudio--hero { --c: var(--chamfer-lg); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
 .vstudio--hero .brand-mark:not(.brand-mark--text) { width: 56px; height: 56px; }
