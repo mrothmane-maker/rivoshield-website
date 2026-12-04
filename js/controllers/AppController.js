@@ -15,6 +15,7 @@ import { vehicleName } from '../data/vehicles.js';
 import { ToastView } from '../views/ToastView.js';
 import { RevealView } from '../views/RevealView.js';
 import { HeaderView } from '../views/HeaderView.js';
+import { BackgroundFxView } from '../views/BackgroundFxView.js';
 import { SearchView } from '../views/SearchView.js';
 import { SetupDrawerView } from '../views/SetupDrawerView.js';
 import { AuthModalView } from '../views/AuthFormView.js';
@@ -39,6 +40,7 @@ export class AppController {
     // Global views
     this.toast = new ToastView(document.querySelector('[data-toasts]'));
     this.reveal = new RevealView();
+    this.bgFx = new BackgroundFxView(this.prefs);
     this.header = new HeaderView(t, models);
     this.header.partsResolver = () => partsFor(this.setup.items);
     this.header.onGarageClick = () => this.goToPicker();

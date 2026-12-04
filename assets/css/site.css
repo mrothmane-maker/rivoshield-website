@@ -703,3 +703,27 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
 .vehicle-card .vehicle-card__years, .mega-vehicle .mega-vehicle__name { color: #f4f1ea; }
 .vehicle-card .vehicle-card__years { color: #9b9893; }
 .vehicle-card[aria-pressed="true"] { background: #120d0a; --edge-w: 2px; --edge-c: var(--brand-brown); box-shadow: inset 0 0 0 2px var(--brand-brown); }
+
+/* ---------- Dark theme: interactive black / grey background (js/views/BackgroundFxView.js) ---------- */
+.bg-fx { display: none; }
+html:not([data-theme="light"]) { background: #050505; }
+html:not([data-theme="light"]) body { background: transparent; }
+html:not([data-theme="light"]) .bg-fx {
+  display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #2b2b2b 0%, #161616 38%, #0a0a0a 70%, #040404 100%);
+}
+.bg-fx__glow, .bg-fx__trail { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+.bg-fx__glow { width: 46vmax; height: 46vmax;
+  background: radial-gradient(circle, rgba(205,205,205,.16) 0%, rgba(150,150,150,.08) 30%, rgba(90,90,90,.03) 55%, transparent 70%); }
+.bg-fx__trail { width: 95vmax; height: 95vmax;
+  background: radial-gradient(circle, rgba(120,120,120,.10) 0%, rgba(70,70,70,.05) 40%, transparent 68%); }
+/* fine grain so the gradient never bands */
+html:not([data-theme="light"]) .bg-fx::after { content: ""; position: absolute; inset: 0; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* let the light show through the large dark bands */
+html:not([data-theme="light"]) .section--raised { background: rgba(255,255,255,.025); }
+html:not([data-theme="light"]) .section--blueprint { background-color: rgba(255,255,255,.025); }
+html:not([data-theme="light"]) .site-footer { background: rgba(0,0,0,.55); }
+html:not([data-theme="light"]) .topbar { background: rgba(0,0,0,.6); }
+html:not([data-theme="light"]) .rail { background: rgba(23,23,23,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }

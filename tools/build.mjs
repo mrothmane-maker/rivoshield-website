@@ -114,7 +114,7 @@ function head(t, page) {
   <meta property="og:image" content="${image}">
   <meta property="og:locale" content="${{ fr: 'fr_MA', en: 'en_US', ar: 'ar_MA' }[t.lang]}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3ede4" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/assets/img/logo/rivoshield-mark-light-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/assets/img/logo/rivoshield-mark-dark-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -136,6 +136,7 @@ function renderPage(t, page) {
   const data = Object.entries(page.data || {}).map(([k, v]) => ` data-${k}="${v}"`).join('');
   return `${head(t, page)}
 <body data-page="${page.id}"${data} id="top">
+<div class="bg-fx" data-bg-fx aria-hidden="true"><span class="bg-fx__trail" data-bg-trail></span><span class="bg-fx__glow" data-bg-glow></span></div>
 ${header(t, page)}
 <main id="main">
 ${page.render(t)}

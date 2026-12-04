@@ -1,23 +1,23 @@
 /* RIVOSHIELD tokens: generated from tokens.json. Dark is default; add data-theme="light" on <html> for Desert. */
 :root, [data-theme="dark"] {
-  --surface: #14110f;
-  --surface-raised: #1e1a17;
-  --surface-sunken: #0d0b0a;
-  --border: #332c27;
-  --border-strong: #6b5f57;
+  --surface: #0a0a0a;
+  --surface-raised: #171717;
+  --surface-sunken: #050505;
+  --border: #2c2c2c;
+  --border-strong: #5f5f5f;
   --ink: #ffffff;
-  --ink-muted: #bdb3ab;
+  --ink-muted: #b8b8b8;
   --brand-brown: #967969;
   --brown-ui: #7f6252;
   --brown-ui-hover: #6a5144;
   --accent-text: #c2aa9b;
-  --brand-tint: #2a211c;
+  --brand-tint: #232323;
   --brand-blue: #0070bb;
   --brand-blue-hover: #005a96;
   --blue-text: #5cb0ea;
   --on-brand: #ffffff;
   --fastener: #ffffff;
-  --overlay: rgba(13,11,10,0.55);
+  --overlay: rgba(5,5,5,0.6);
   --success: #5fd3a2;
   --warning: #f0b955;
   --danger: #ff7a7f;
