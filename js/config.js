@@ -22,6 +22,12 @@ export const CONFIG = {
   youtubeId: 'VuXT27Czr2M',
   youtubeStart: 0,            // seconds: start on the off-road part of the clip
 
+  // Google Search Console: choose "URL prefix" or "HTML tag" verification at
+  // https://search.google.com/search-console, paste only the content="..." value here,
+  // run `node tools/build.mjs`, push, then click Verify and submit /sitemap.xml.
+  googleSiteVerification: '',
+  bingSiteVerification: '',
+
   // Firebase Authentication (Google + email/password).
   // Create a project at https://console.firebase.google.com, add a Web app,
   // enable "Google" and "Email/Password" sign-in providers, then paste the config here.

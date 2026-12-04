@@ -90,7 +90,7 @@ export default {
     all: 'All', sort: 'Sort', sortFeatured: 'Featured', sortName: 'Name A–Z', sortStatus: 'Available first',
     results: '{n} products', none: 'No product matches. Clear the filters or ask us on WhatsApp.',
   },
-  vehicle: { label: 'Vehicle', title: '{vehicle} accessories', intro: 'Racks, bumpers and canopy for the {vehicle} double cab ({years}).', build: 'Build this truck', parts: 'Parts for this truck', other: 'Other pickups' },
+  vehicle: { label: 'Vehicle', title: '{vehicle} accessories', intro: 'Racks, bumpers and canopy for the {vehicle} double cab ({years}).', build: 'Build this truck', parts: 'Parts for this truck', other: 'Other pickups', photoCredit: 'Stock model photo (background edited), free licence:' },
   product: { label: 'Product', gallery: 'Gallery', illustration: 'Shown on {vehicle}', related: 'Goes well with', ask: 'Ask about this part', fitOn: 'Fit on my truck' },
   about: {
     label: 'Workshop', title: 'Designed in SolidWorks, built in Morocco',

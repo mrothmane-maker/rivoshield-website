@@ -90,7 +90,7 @@ export default {
     all: 'Tout', sort: 'Trier', sortFeatured: 'En avant', sortName: 'Nom A–Z', sortStatus: 'Disponibles d’abord',
     results: '{n} produits', none: 'Aucun produit. Effacez les filtres ou demandez-nous sur WhatsApp.',
   },
-  vehicle: { label: 'Véhicule', title: 'Accessoires {vehicle}', intro: 'Galerie, pare-chocs et hard-top pour {vehicle} double cabine ({years}).', build: 'Configurer ce pick-up', parts: 'Pièces pour ce pick-up', other: 'Autres pick-ups' },
+  vehicle: { label: 'Véhicule', title: 'Accessoires {vehicle}', intro: 'Galerie, pare-chocs et hard-top pour {vehicle} double cabine ({years}).', build: 'Configurer ce pick-up', parts: 'Pièces pour ce pick-up', other: 'Autres pick-ups', photoCredit: 'Photo du modèle de série (fond retouché), licence libre :' },
   product: { label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
   about: {
     label: 'Atelier', title: 'Conçu sur SolidWorks, fabriqué au Maroc',

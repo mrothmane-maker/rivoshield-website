@@ -3,6 +3,7 @@ import { CONFIG } from '../../config.js';
 import { VEHICLES, PAINTS, vehicleName } from '../../data/vehicles.js';
 import { PRODUCTS, categoryById, productById } from '../../data/products.js';
 import { renderTruck } from './truck.js';
+import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
 import { esc, btn, sectionHead } from './layout.js';
 
@@ -62,8 +63,7 @@ export function productCard(p, t, { lazy = true } = {}) {
 }
 
 export function vehicleCard(v, t, { tag = 'button', href = '' } = {}) {
-  const inner = `<span class="vehicle-card__make">${esc(v.make)}</span>
-    <span class="vehicle-card__stage">${renderTruck({ vehicle: v, uid: `vc-${v.id}`, label: vehicleName(v) })}</span>
+  const inner = `<span class="vehicle-card__stage">${vehicleVisual(v, { uid: `vc-${v.id}` })}</span>
     <span class="vehicle-card__name">${esc(vehicleName(v))}</span>
     <span class="vehicle-card__years">${esc(v.years)}${v.fit === 'confirmed' ? ` · <span class="ok">${icon('check')}</span>` : ''}</span>`;
   return tag === 'a'

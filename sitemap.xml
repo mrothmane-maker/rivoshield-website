@@ -481,6 +481,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rivoshield.com/vehicles/toyota-lc79.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/toyota-lc79.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/toyota-lc79.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/toyota-lc79.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/toyota-lc79.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/toyota-lc79.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/toyota-lc79.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/toyota-lc79.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/toyota-lc79.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/toyota-lc79.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/toyota-lc79.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/toyota-lc79.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rivoshield.com/vehicles/ford-ranger.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ford-ranger.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ford-ranger.html"/>
@@ -625,30 +649,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rivoshield.com/vehicles/fiat-titano.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/fiat-titano.html"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rivoshield.com/ar/vehicles/fiat-titano.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/fiat-titano.html"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rivoshield.com/en/vehicles/fiat-titano.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/fiat-titano.html"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://rivoshield.com/vehicles/peugeot-landtrek.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/peugeot-landtrek.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/peugeot-landtrek.html"/>
@@ -717,6 +717,174 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/kia-tasman.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/kia-tasman.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/kia-tasman.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/byd-shark.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/byd-shark.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/byd-shark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/byd-shark.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/byd-shark.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/byd-shark.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/byd-shark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/byd-shark.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/byd-shark.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/byd-shark.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/byd-shark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/byd-shark.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/jac-t8.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/jac-t8.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/jac-t8.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/jac-t8.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/jac-t8.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/jac-t8.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/jac-t8.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/jac-t8.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/jac-t8.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/jac-t8.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/jac-t8.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/jac-t8.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/ldv-t60.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ldv-t60.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ldv-t60.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ldv-t60.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/ldv-t60.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ldv-t60.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ldv-t60.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ldv-t60.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/ldv-t60.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ldv-t60.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ldv-t60.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ldv-t60.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/ram-1500.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ram-1500.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ram-1500.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ram-1500.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/ram-1500.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ram-1500.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ram-1500.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ram-1500.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/ram-1500.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ram-1500.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ram-1500.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ram-1500.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/ford-f150.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ford-f150.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ford-f150.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ford-f150.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/ford-f150.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ford-f150.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ford-f150.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ford-f150.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/ford-f150.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/ford-f150.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/ford-f150.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/ford-f150.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/chevrolet-silverado.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/chevrolet-silverado.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/chevrolet-silverado.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/chevrolet-silverado.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/chevrolet-silverado.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/chevrolet-silverado.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/chevrolet-silverado.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/chevrolet-silverado.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/chevrolet-silverado.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/chevrolet-silverado.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/chevrolet-silverado.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/chevrolet-silverado.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/vehicles/fiat-titano.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/fiat-titano.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/vehicles/fiat-titano.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/fiat-titano.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/vehicles/fiat-titano.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/vehicles/fiat-titano.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/vehicles/fiat-titano.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/vehicles/fiat-titano.html"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

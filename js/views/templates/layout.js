@@ -6,7 +6,7 @@ import { CONFIG } from '../../config.js';
 import { VEHICLES, vehicleName } from '../../data/vehicles.js';
 import { PRODUCTS, CATEGORIES, INTERESTS } from '../../data/products.js';
 import { LANGS, LANG_ORDER, langPrefix } from '../../i18n/index.js';
-import { renderTruck } from './truck.js';
+import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -46,8 +46,7 @@ function megaMenu(t) {
     ['accessories', t('mega.accessories'), t('mega.addons', { n: acc.length })],
   ];
   const vehicles = VEHICLES.map((v) => `<a class="mega-vehicle" href="${t.url(`/vehicles/${v.id}.html`)}" data-vehicle="${v.id}">
-      <span class="mega-vehicle__make">${esc(v.make)}</span>
-      ${renderTruck({ vehicle: v, uid: `mega-${v.id}`, label: vehicleName(v) })}
+      ${vehicleVisual(v, { uid: `mega-${v.id}` })}
       <span class="mega-vehicle__name">${esc(vehicleName(v))}</span></a>`).join('');
   const cats = CATEGORIES.map((c) => `<a class="mega-tile" href="${t.url(`/${c.slug}.html`)}">${icon(c.icon)}<span>${esc(t.pick(c.name))}</span><small>${PRODUCTS.filter((p) => p.cat === c.id).length}</small></a>`).join('');
   const ints = INTERESTS.map((i) => `<a class="mega-tile" href="${t.url(`/collections.html?interest=${i.id}`)}">${icon('truck')}<span>${esc(t.pick(i.name))}</span><small>${PRODUCTS.filter((p) => p.interests.includes(i.id)).length}</small></a>`).join('');

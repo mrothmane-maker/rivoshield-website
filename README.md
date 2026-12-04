@@ -55,12 +55,22 @@ Until this is done, accounts work **on the visitor's device only** and the Googl
 
 The pages are ready (keywords in FR/EN/AR: rivoshield, galerie / luggage rack, pare-choc / bumpers, hard-top / canopy, accessoires pick-up, each truck model). Google still has to be told:
 
-1. **Google Search Console** (https://search.google.com/search-console): add `rivoshield.com` (DNS verification), then *Sitemaps* → submit `https://rivoshield.com/sitemap.xml`.
+1. **Google Search Console** (https://search.google.com/search-console): add the property `rivoshield.com`.
+   - *Domain* property: add the TXT record Google shows at your domain registrar (DNS).
+   - or *URL prefix* `https://rivoshield.com/` → *HTML tag*: paste the `content="…"` value into `googleSiteVerification` in `js/config.js`, run `node tools/build.mjs`, push, then click **Verify**.
+   - Then *Sitemaps* → submit `sitemap.xml`, and *URL inspection* → paste `https://rivoshield.com/` → **Request indexing** (repeat for `/en/` and `/ar/`).
+   - Bing / DuckDuckGo: same with https://www.bing.com/webmasters (`bingSiteVerification`), or import from Search Console.
 2. **Google Business Profile** (https://business.google.com): create "RIVOSHIELD – accessoires pick-up" with the workshop address, phone/WhatsApp, photos and a link to the site. This makes the brand appear on Maps and for "near me" searches.
 3. Link the site from Instagram / Facebook / YouTube descriptions, and ask partners or forums to link to it.
 4. Add real install photos over time (`assets/img/…`) with descriptive names and alt texts.
 
 A brand name like "rivoshield" usually ranks within days of step 1. Generic terms like "luggage rack" or "bumpers" are competitive and take weeks to months of content and links.
+
+## Vehicle photos
+
+`assets/img/vehicles/<id>.webp` (1200×720) and `-sm.webp` (600×360) are transparent cut-outs with a floor reflection; the dark or light studio behind them is drawn in CSS (`.vstudio`), so they follow the theme. Brand logos are in `assets/img/brands/` ([simple-icons](https://simpleicons.org), used as a CSS mask); makes without an icon (Isuzu, GWM, BYD, JAC, LDV) get a text wordmark.
+
+The current photos are freely licensed photos from Wikimedia Commons (background removed, some mirrored so every truck faces the same way). Each source file is listed in `js/data/vehicles.js` (`credit`), and each vehicle page links to its Commons page, which names the author and licence. To replace one with your own studio photo, export a PNG with a transparent background and run the same staging (crop, scale, reflection) or just save a 1200×720 WebP with the truck on a transparent background. With no photo (`photo: false`, e.g. Fiat Titano) the SVG illustration is used.
 
 ## Video shots from YouTube
 

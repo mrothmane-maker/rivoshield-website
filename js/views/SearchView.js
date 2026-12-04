@@ -2,7 +2,7 @@ import { qs, on, trapFocus } from '../core/dom.js';
 import { CatalogModel } from '../models/CatalogModel.js';
 import { vehicleName } from '../data/vehicles.js';
 import { categoryById } from '../data/products.js';
-import { renderTruck } from './templates/truck.js';
+import { vehicleVisual } from './templates/vehicleVisual.js';
 import { icon } from './templates/icons.js';
 import { esc } from './templates/layout.js';
 
@@ -37,7 +37,7 @@ export class SearchView {
     const results = CatalogModel.search(this.input.value, t);
     if (!results.length) { this.list.innerHTML = `<li class="empty-state">${esc(t('header.noResults'))}</li>`; return; }
     this.list.innerHTML = results.map(({ type, item }, i) => {
-      if (type === 'vehicle') return `<li><a href="${t.url(`/vehicles/${item.id}.html`)}" role="option"><span class="thumb">${renderTruck({ vehicle: item, uid: `s${i}` })}</span><span>${esc(vehicleName(item))}</span><small>${esc(t('nav.vehicles'))}</small></a></li>`;
+      if (type === 'vehicle') return `<li><a href="${t.url(`/vehicles/${item.id}.html`)}" role="option"><span class="thumb">${vehicleVisual(item, { withBrand: false, uid: `s${i}` })}</span><span>${esc(vehicleName(item))}</span><small>${esc(t('nav.vehicles'))}</small></a></li>`;
       if (type === 'category') return `<li><a href="${t.url(`/${item.slug}.html`)}" role="option"><span class="thumb">${icon(item.icon)}</span><span>${esc(t.pick(item.name))}</span><small>${esc(t('collections.category'))}</small></a></li>`;
       const thumb = item.images?.[0] ? `<img src="/assets/img/products/${item.images[0]}-sm.jpg" alt="">` : icon(categoryById(item.cat).icon);
       return `<li><a href="${t.url(`/products/${item.id}.html`)}" role="option"><span class="thumb">${thumb}</span><span>${esc(t.pick(item.name))}</span><small>${esc(t(`status.${item.status}`))}</small></a></li>`;

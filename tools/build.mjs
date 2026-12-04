@@ -102,7 +102,7 @@ function head(t, page) {
   <meta name="description" content="${esc(desc)}">
   <meta name="keywords" content="${esc(t('meta.keywords'))}">
   ${page.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-  <link rel="canonical" href="${url}">
+  <link rel="canonical" href="${url}">${CONFIG.googleSiteVerification ? `\n  <meta name="google-site-verification" content="${CONFIG.googleSiteVerification}">` : ''}${CONFIG.bingSiteVerification ? `\n  <meta name="msvalidate.01" content="${CONFIG.bingSiteVerification}">` : ''}
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${SITE}${page.path}">
   <meta property="og:type" content="${page.product ? 'product' : 'website'}">

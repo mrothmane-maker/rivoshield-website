@@ -1,8 +1,9 @@
 /** Page bodies (pure string templates). Rendered by tools/build.mjs, enhanced by controllers. */
 import { CONFIG } from '../../config.js';
-import { VEHICLES, vehicleName } from '../../data/vehicles.js';
+import { VEHICLES, vehicleName, photoCreditUrl } from '../../data/vehicles.js';
 import { PRODUCTS, CATEGORIES, INTERESTS, categoryById } from '../../data/products.js';
 import { renderTruck } from './truck.js';
+import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
 import { esc, btn, sectionHead } from './layout.js';
 import { productCard, vehicleCard, proofStrip, processSteps, faqList, gallery, quoteSection, quoteForm, specTable, statusChip, img, partsFor, paintSwatches } from './components.js';
@@ -186,8 +187,8 @@ ${crumbs(t, [[t('nav.vehicles'), t.url('/vehicles/')], [name]])}
       <p class="fit-status fit-status--${v.fit}">${icon(v.fit === 'confirmed' ? 'check' : 'cad')} ${esc(t(v.fit === 'confirmed' ? 'picker.confirmed' : 'picker.check'))}</p>
       <div class="hero__ctas">${btn(t('vehicle.build'), t.url(`/builder.html?vehicle=${v.id}`), { ico: 'arrow', attrs: `data-set-vehicle="${v.id}"` })}</div>
     </div>
-    <div class="vehicle-hero__stage stage" data-reveal>
-      <div class="stage__truck is-driving">${renderTruck({ vehicle: v, parts: HERO_PARTS, uid: 'vh', label: name })}</div>
+    <div class="vehicle-hero__stage" data-reveal>
+      ${v.photo ? `${vehicleVisual(v, { size: '', lazy: false, cls: 'vstudio--hero' })}${v.credit ? `<p class="photo-credit">${esc(t('vehicle.photoCredit'))} <a href="${photoCreditUrl(v)}" target="_blank" rel="noopener nofollow">Wikimedia Commons</a></p>` : ''}` : `<div class="stage"><div class="stage__truck is-driving">${renderTruck({ vehicle: v, parts: HERO_PARTS, uid: 'vh', label: name })}</div></div>`}
     </div>
   </div>
 </section>

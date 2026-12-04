@@ -90,7 +90,7 @@ export default {
     all: 'الكل', sort: 'ترتيب', sortFeatured: 'المميزة', sortName: 'الاسم', sortStatus: 'المتوفر أولاً',
     results: '{n} منتجات', none: 'لا توجد منتجات. امسح التصفية أو اسألنا عبر واتساب.',
   },
-  vehicle: { label: 'السيارة', title: 'إكسسوارات {vehicle}', intro: 'حمالة ومصدات وغطاء صلب لسيارة {vehicle} بكابينة مزدوجة ({years}).', build: 'صمم هذه السيارة', parts: 'قطع لهذه السيارة', other: 'سيارات أخرى' },
+  vehicle: { label: 'السيارة', title: 'إكسسوارات {vehicle}', intro: 'حمالة ومصدات وغطاء صلب لسيارة {vehicle} بكابينة مزدوجة ({years}).', build: 'صمم هذه السيارة', parts: 'قطع لهذه السيارة', other: 'سيارات أخرى', photoCredit: 'صورة الطراز الأصلي (خلفية معدلة)، رخصة حرة:' },
   product: { label: 'المنتج', gallery: 'الصور', illustration: 'معروض على {vehicle}', related: 'يتناسب مع', ask: 'اسأل عن هذه القطعة', fitOn: 'ركّبها على سيارتي' },
   about: {
     label: 'الورشة', title: 'تصميم على SolidWorks، صناعة مغربية',
