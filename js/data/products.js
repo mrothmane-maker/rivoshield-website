@@ -13,8 +13,8 @@ export const CATEGORIES = [
   { id: 'racks',       slug: 'luggage-racks', icon: 'rack',   name: P('Galeries & racks de benne', 'Luggage & bed racks', 'حمالات الأمتعة'), short: P('Racks', 'Racks', 'حمالات') },
   { id: 'bumpers',     slug: 'bumpers',       icon: 'bumper', name: P('Pare-chocs acier', 'Steel bumpers', 'مصدات فولاذية'), short: P('Pare-chocs', 'Bumpers', 'مصدات') },
   { id: 'canopies',    slug: 'canopies',      icon: 'canopy', name: P('Hard-tops & canopies', 'Hard-top canopies', 'أغطية صلبة'), short: P('Hard-tops', 'Canopies', 'أغطية') },
-  { id: 'accessories', slug: 'accessories',   icon: 'gear',   name: P('Accessoires de rack', 'Rack accessories', 'إكسسوارات'), short: P('Accessoires', 'Accessories', 'إكسسوارات') },
-  { id: 'custom',      slug: 'custom-order',  icon: 'cad',    name: P('Sur mesure', 'Custom builds', 'حسب الطلب'), short: P('Sur mesure', 'Custom', 'حسب الطلب') },
+  { id: 'accessories', slug: 'accessories',   icon: 'lightbar',   name: P('Accessoires de rack', 'Rack accessories', 'إكسسوارات'), short: P('Accessoires', 'Accessories', 'إكسسوارات') },
+  { id: 'custom',      slug: 'custom-order',  icon: 'custom',    name: P('Sur mesure', 'Custom builds', 'حسب الطلب'), short: P('Sur mesure', 'Custom', 'حسب الطلب') },
 ];
 
 export const INTERESTS = [

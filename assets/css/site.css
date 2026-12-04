@@ -129,7 +129,7 @@ button { font: inherit; color: inherit; }
 @keyframes tileIn { from { opacity: 0; transform: translateY(8px); } }
 .mega-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2); }
 .mega-tile { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--surface-raised); border: 1px solid var(--border); text-decoration: none; transition: border-color .2s, transform .2s; animation: tileIn .4s both; }
-.mega-tile .ico { grid-row: span 2; width: 28px; height: 28px; color: var(--accent-text); }
+.mega-tile .ico { grid-row: span 2; width: 40px; height: 40px; color: var(--accent-text); }
 .mega-tile span { font: 600 15px/20px var(--font-tech); letter-spacing: .06em; text-transform: uppercase; }
 .mega-tile small { color: var(--ink-muted); font-size: 13px; }
 .mega-tile:hover { border-color: var(--brand-brown); transform: translateY(-2px); }
