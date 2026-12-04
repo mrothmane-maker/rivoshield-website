@@ -1,5 +1,5 @@
 /**
- * Vehicle visuals: studio photo (dark/light studio drawn in CSS behind a transparent cut-out)
+ * Vehicle visuals: black-and-white studio photo (black studio baked into the image, like a showroom shot)
  * with the brand logo top right. Falls back to the SVG illustration when no photo exists.
  */
 import { vehicleName, vehiclePhoto } from '../../data/vehicles.js';
@@ -16,13 +16,13 @@ export function brandMark(v, cls = '') {
 }
 
 /**
- * size: '' (1200x720) or 'sm' (600x360). lazy: lazy-load below the fold.
+ * size: '' (1200x900) or 'sm' (600x450); photos are B&W on a black studio, baked in. lazy: lazy-load below the fold.
  * withBrand: draw the logo top right. Extra attributes go on the wrapper.
  */
 export function vehicleVisual(v, { size = 'sm', lazy = true, withBrand = true, uid = '', cls = '' } = {}) {
   const name = vehicleName(v);
   const media = v && v.photo
-    ? `<img class="vstudio__img" src="${vehiclePhoto(v, size)}" alt="${escA(name)}" width="${size === 'sm' ? 600 : 1200}" height="${size === 'sm' ? 360 : 720}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`
+    ? `<img class="vstudio__img" src="${vehiclePhoto(v, size)}" alt="${escA(name)}" width="${size === 'sm' ? 600 : 1200}" height="${size === 'sm' ? 450 : 900}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`
     : `<span class="vstudio__svg">${renderTruck({ vehicle: v, uid: uid || `vv-${v?.id}`, label: name })}</span>`;
   return `<span class="vstudio ${cls}">${media}${withBrand ? brandMark(v, 'vstudio__brand') : ''}</span>`;
 }

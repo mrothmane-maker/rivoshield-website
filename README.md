@@ -68,7 +68,7 @@ A brand name like "rivoshield" usually ranks within days of step 1. Generic term
 
 ## Vehicle photos
 
-`assets/img/vehicles/<id>.webp` (1200×720) and `-sm.webp` (600×360) are transparent cut-outs with a floor reflection; the dark or light studio behind them is drawn in CSS (`.vstudio`), so they follow the theme. Brand logos are in `assets/img/brands/` ([simple-icons](https://simpleicons.org), used as a CSS mask); makes without an icon (Isuzu, GWM, BYD, JAC, LDV) get a text wordmark.
+`assets/img/vehicles/<id>.webp` (1200×900) and `-sm.webp` (600×450) are black-and-white trucks on a black studio floor (contact shadow, occlusion and reflection baked in), the same in both themes. Brand logos are in `assets/img/brands/` ([simple-icons](https://simpleicons.org), used as a CSS mask); makes without an icon (Isuzu, GWM, BYD, JAC, LDV) get a text wordmark.
 
 The current photos are freely licensed photos from Wikimedia Commons (background removed, some mirrored so every truck faces the same way). Each source file is listed in `js/data/vehicles.js` (`credit`), and each vehicle page links to its Commons page, which names the author and licence. To replace one with your own studio photo, export a PNG with a transparent background and run the same staging (crop, scale, reflection) or just save a 1200×720 WebP with the truck on a transparent background. With no photo (`photo: false`, e.g. Fiat Titano) the SVG illustration is used.
 

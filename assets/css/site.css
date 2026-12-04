@@ -676,25 +676,27 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
   .js [data-reveal], .js .process .process__step { opacity: 1; transform: none; }
 }
 
-/* ---------- Studio vehicle photos (cut-out + CSS studio, follows theme) ---------- */
-.vstudio { --studio-hi: #3d434b; --studio-lo: #0e1013; --floor: rgba(255,255,255,.05); --logo-ink: #f4f1ea;
-  position: relative; display: block; aspect-ratio: 5 / 3; overflow: hidden; isolation: isolate;
-  background: radial-gradient(120% 90% at 50% 38%, var(--studio-hi) 0%, color-mix(in srgb, var(--studio-hi) 45%, var(--studio-lo)) 45%, var(--studio-lo) 100%); }
-.vstudio::before { content: ""; position: absolute; inset: 82% 0 0; z-index: -1; background: linear-gradient(180deg, var(--floor), transparent 80%); border-top: 1px solid rgba(255,255,255,.04); }
-[data-theme="light"] .vstudio { --studio-hi: #ffffff; --studio-lo: #d9dce0; --floor: rgba(0,0,0,.04); --logo-ink: #1c1d1f; }
-.vstudio__img { position: absolute; inset: 15% 3% 0; width: 94%; height: 85%; object-fit: contain; object-position: 50% 100%; }
-.vstudio__svg { position: absolute; inset: 12% 6% 8%; display: grid; place-items: center; }
+/* ---------- Studio vehicle photos (B&W, black studio baked in; same in both themes) ---------- */
+.vstudio { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; background: #060606; color: #f4f1ea;
+  background-image: radial-gradient(80% 70% at 50% 42%, #262626, #060606 75%); }
+.vstudio__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vstudio__svg { position: absolute; inset: 22% 8% 18%; display: grid; place-items: center; filter: grayscale(1) brightness(.9); }
 .vstudio__svg svg { width: 100%; height: auto; }
-.vstudio__brand { position: absolute; top: 7%; right: 6%; z-index: 1; }
-.brand-mark { display: inline-block; width: 30px; height: 30px; background: var(--logo-ink, currentColor);
-  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; opacity: .92; }
-.brand-mark--text { width: auto; height: auto; background: none; -webkit-mask: none; mask: none; color: var(--logo-ink, currentColor);
-  font: 700 15px/1 var(--font-tech); letter-spacing: .14em; text-transform: uppercase; }
-.vstudio--hero { aspect-ratio: 5 / 3; --c: var(--chamfer-lg); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
-.vstudio--hero .brand-mark:not(.brand-mark--text) { width: 52px; height: 52px; }
+.vstudio__brand { position: absolute; top: 7%; right: 7%; z-index: 1; }
+.brand-mark { display: inline-block; width: 34px; height: 34px; background: #f4f1ea;
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.brand-mark--text { width: auto; height: auto; background: none; -webkit-mask: none; mask: none; color: #f4f1ea;
+  font: 700 15px/1 var(--font-tech); letter-spacing: .16em; text-transform: uppercase; }
+.vstudio--hero { --c: var(--chamfer-lg); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.vstudio--hero .brand-mark:not(.brand-mark--text) { width: 56px; height: 56px; }
 .vstudio--hero .brand-mark--text { font-size: 24px; }
-.mega-vehicle .brand-mark:not(.brand-mark--text) { width: 24px; height: 24px; }
+.mega-vehicle .brand-mark:not(.brand-mark--text) { width: 26px; height: 26px; }
 .mega-vehicle .brand-mark--text { font-size: 12px; }
 .search__results .thumb .vstudio { width: 100%; height: 100%; aspect-ratio: auto; }
 .photo-credit { margin-top: var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-muted); text-align: end; }
 .photo-credit a { color: inherit; }
+/* Vehicle tiles: full black showroom tile in both themes */
+.vehicle-card, .mega-vehicle { background: #070707; color: #f4f1ea; box-shadow: inset 0 0 0 1px #1d1d1d; border-color: #1d1d1d; }
+.vehicle-card .vehicle-card__years, .mega-vehicle .mega-vehicle__name { color: #f4f1ea; }
+.vehicle-card .vehicle-card__years { color: #9b9893; }
+.vehicle-card[aria-pressed="true"] { background: #120d0a; box-shadow: inset 0 0 0 2px var(--brand-brown); }
