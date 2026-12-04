@@ -98,7 +98,7 @@ export default {
     p2: 'Each part starts as a 3D model drawn on the real truck. It is then laser-cut, bent, welded, finished and test-fitted before it leaves the workshop.',
     values: 'What we care about', v1t: 'Real fit', v1p: 'Measured on the truck, not guessed from a catalogue.', v2t: 'No drilling', v2p: 'Factory mounting points whenever possible.', v3t: 'Local service', v3p: 'Made, fitted and serviced in Morocco.',
   },
-  contact: { label: 'Contact', title: 'Talk to the workshop', whatsapp: 'WhatsApp', email: 'Email', instagram: 'Instagram', where: 'Workshop', hours: 'Mon–Sat, 9:00–18:00' },
+  contact: { label: 'Contact', title: 'Talk to the workshop', whatsapp: 'WhatsApp', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', where: 'Workshop', hours: 'Mon–Sat, 9:00–18:00' },
   auth: {
     signIn: 'Sign in', signUp: 'Create account', signOut: 'Sign out', google: 'Continue with Google', or: 'or',
     name: 'Name', email: 'Email', password: 'Password', passwordHint: 'At least 8 characters.',

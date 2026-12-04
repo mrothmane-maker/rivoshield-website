@@ -262,6 +262,7 @@ ${crumbs(t, [[t('nav.contact')]])}
         <li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}<span><small>${esc(t('contact.whatsapp'))}</small>${esc(CONFIG.whatsappDisplay)}</span></a></li>
         <li><a href="mailto:${CONFIG.email}">${icon('mail')}<span><small>${esc(t('contact.email'))}</small>${esc(CONFIG.email)}</span></a></li>
         ${CONFIG.instagram ? `<li><a href="${CONFIG.instagram}" target="_blank" rel="noopener">${icon('instagram')}<span><small>${esc(t('contact.instagram'))}</small>@rivoshield</span></a></li>` : ''}
+        ${CONFIG.facebook ? `<li><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${icon('facebook')}<span><small>${esc(t('contact.facebook'))}</small>RIVOSHIELD</span></a></li>` : ''}
         <li><span>${icon('pin')}<span><small>${esc(t('contact.where'))}</small>${esc(t('contact.hours'))}</span></span></li>
       </ul>
     </div>

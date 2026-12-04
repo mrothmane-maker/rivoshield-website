@@ -12,7 +12,7 @@ export const CONFIG = {
   email: 'contact@rivoshield.com', // TODO-VERIFY
   city: 'Morocco',
   instagram: 'https://www.instagram.com/rivoshield', // TODO-VERIFY
-  facebook: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61575867934991',
 
   // Hero background.
   // 1) If `heroVideo` points to a local mp4, it is used (heroVideoSmall on phones).

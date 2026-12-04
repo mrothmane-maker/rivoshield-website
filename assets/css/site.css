@@ -400,7 +400,7 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
 .contact-list a, .contact-list > li > span { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--surface-raised); text-decoration: none; border-inline-start: 3px solid var(--border); transition: border-color .2s; }
 .contact-list a:hover { border-inline-start-color: var(--brand-brown); }
 .contact-list .ico { width: 24px; height: 24px; color: var(--accent-text); }
-.contact-list span span { display: grid; font: 600 16px/22px var(--font-tech); }
+.contact-list a > span, .contact-list span span { display: grid; gap: 4px; font: 600 16px/22px var(--font-tech); }
 .contact-list small { font: 600 11px/14px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
 
 /* ---------- Footer ---------- */

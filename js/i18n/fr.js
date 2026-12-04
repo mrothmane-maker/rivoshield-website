@@ -98,7 +98,7 @@ export default {
     p2: 'Chaque pièce commence par un modèle 3D dessiné sur le vrai véhicule. Elle est ensuite découpée au laser, pliée, soudée, finie et essayée avant de quitter l’atelier.',
     values: 'Ce qui compte pour nous', v1t: 'Montage réel', v1p: 'Mesuré sur le véhicule, pas deviné sur un catalogue.', v2t: 'Sans perçage', v2p: 'Points de fixation d’origine dès que possible.', v3t: 'Service local', v3p: 'Fabriqué, monté et suivi au Maroc.',
   },
-  contact: { label: 'Contact', title: 'Parlez à l’atelier', whatsapp: 'WhatsApp', email: 'E-mail', instagram: 'Instagram', where: 'Atelier', hours: 'Lun–Sam, 9h–18h' },
+  contact: { label: 'Contact', title: 'Parlez à l’atelier', whatsapp: 'WhatsApp', email: 'E-mail', instagram: 'Instagram', facebook: 'Facebook', where: 'Atelier', hours: 'Lun–Sam, 9h–18h' },
   auth: {
     signIn: 'Se connecter', signUp: 'Créer un compte', signOut: 'Se déconnecter', google: 'Continuer avec Google', or: 'ou',
     name: 'Nom', email: 'E-mail', password: 'Mot de passe', passwordHint: '8 caractères minimum.',
