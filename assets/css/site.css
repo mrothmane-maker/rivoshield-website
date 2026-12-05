@@ -764,7 +764,7 @@ a.set-row:hover, button.set-row:hover { background: color-mix(in srgb, var(--ink
 .vehicle-card .vehicle-card__years { color: #9b9893; }
 .vehicle-card[aria-pressed="true"] { background: #120d0a; --edge-w: 2px; --edge-c: var(--brand-brown); box-shadow: inset 0 0 0 2px var(--brand-brown); }
 
-/* ---------- Interactive background, both themes (js/views/BackgroundFxView.js) ----------
+/* ---------- Interactive background, both themes (assets/js/views/BackgroundFxView.js) ----------
    gradient + grey/blue clouds pushed by the swipe + pointer light + 3D wireframe canvas + grain */
 :root {
   --fx-base: radial-gradient(120% 80% at 50% -10%, #2b2b2b 0%, #161616 38%, #0a0a0a 70%, #040404 100%);

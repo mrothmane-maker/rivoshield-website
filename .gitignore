@@ -1,4 +1,8 @@
-tools/.work/
-tools/shots-candidates/
+# Dependencies and local work
 node_modules/
+tools/.work/
+*.zip
+
+# Operating system files
 .DS_Store
+Thumbs.db

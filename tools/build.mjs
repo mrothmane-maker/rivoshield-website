@@ -7,13 +7,13 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONFIG } from '../js/config.js';
-import { makeT, LANG_ORDER, langPrefix, DEFAULT_LANG } from '../js/i18n/index.js';
-import { VEHICLES, vehicleName } from '../js/data/vehicles.js';
-import { PRODUCTS, CATEGORIES } from '../js/data/products.js';
-import { SHOTS } from '../js/data/shots.js';
-import { header, footer, overlays, esc } from '../js/views/templates/layout.js';
-import * as pages from '../js/views/templates/pages.js';
+import { CONFIG } from '../assets/js/config.js';
+import { makeT, LANG_ORDER, langPrefix, DEFAULT_LANG } from '../assets/js/i18n/index.js';
+import { VEHICLES, vehicleName } from '../assets/js/data/vehicles.js';
+import { PRODUCTS, CATEGORIES } from '../assets/js/data/products.js';
+import { SHOTS } from '../assets/js/data/shots.js';
+import { header, footer, overlays, esc } from '../assets/js/views/templates/layout.js';
+import * as pages from '../assets/js/views/templates/pages.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = CONFIG.siteUrl;
@@ -131,7 +131,7 @@ function head(t, page) {
   <link rel="stylesheet" href="/assets/css/tokens.css?v=${VERSION}">
   <link rel="stylesheet" href="/assets/css/components.css?v=${VERSION}">
   <link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">
-  <link rel="modulepreload" href="/js/app.js?v=${VERSION}">
+  <link rel="modulepreload" href="/assets/js/app.js?v=${VERSION}">
   <script type="application/ld+json">${jsonLd(t, page)}</script>
 </head>`;
 }
@@ -147,7 +147,7 @@ ${page.render(t)}
 </main>
 ${footer(t, page)}
 ${overlays(t)}
-<script type="module" src="/js/app.js?v=${VERSION}"></script>
+<script type="module" src="/assets/js/app.js?v=${VERSION}"></script>
 </body>
 </html>
 `;

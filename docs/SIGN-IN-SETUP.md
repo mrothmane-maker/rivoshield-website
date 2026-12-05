@@ -15,7 +15,7 @@ SMS phone codes (Firebase "Blaze" billing).
 3. On the project home, click the **Web** icon `</>` → nickname `rivoshield-website`
    → do **not** tick Firebase Hosting → **Register app**.
 4. Firebase shows a `firebaseConfig = { ... }` block. Copy the four values
-   `apiKey`, `authDomain`, `projectId`, `appId` into `js/config.js` → `firebase: { ... }`
+   `apiKey`, `authDomain`, `projectId`, `appId` into `assets/js/config.js` → `firebase: { ... }`
    (or send them to Claude). These values are public by design; they are not passwords.
 
 ## 2. Allow the website address
@@ -34,7 +34,7 @@ Authentication → **Get started** → **Sign-in method** → **Add new provider
 | **Microsoft** | Needs a free Microsoft app: https://portal.azure.com → *App registrations* → *New registration* → name `RIVOSHIELD`, accounts: *Any organizational directory and personal Microsoft accounts*, Redirect URI (Web): the URL Firebase shows in the Microsoft dialog (`https://<project>.firebaseapp.com/__/auth/handler`). Then *Certificates & secrets* → *New client secret*. Paste the *Application (client) ID* and the secret *Value* into Firebase. Save. |
 | **Facebook** | Needs a free Meta app: https://developers.facebook.com → *My Apps* → *Create app* → *Authenticate and request data from users with Facebook Login*. In *App settings → Basic* copy *App ID* and *App secret* into Firebase. In *Facebook Login → Settings* paste the OAuth redirect URI Firebase shows. In *App settings → Basic* set Privacy Policy URL `https://rivoshield.com/en/privacy.html` and User data deletion → *Data deletion instructions URL* `https://rivoshield.com/en/privacy.html#delete`, category *Business and pages*, app icon 1024×1024. Then switch the app to **Live**. Save. |
 
-A method that is listed in `js/config.js → authProviders` but not turned on in Firebase shows
+A method that is listed in `assets/js/config.js → authProviders` but not turned on in Firebase shows
 "This sign-in method is not turned on yet" when clicked. To hide a button, remove it from
 `authProviders`.
 
