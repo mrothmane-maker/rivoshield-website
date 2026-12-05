@@ -100,6 +100,11 @@ export default {
   },
   contact: { label: 'Contact', title: 'Parlez à l’atelier', whatsapp: 'WhatsApp', email: 'E-mail', instagram: 'Instagram', facebook: 'Facebook', where: 'Atelier', hours: 'Lun–Sam, 9h–18h' },
   auth: {
+    microsoft: 'Continuer avec Microsoft', facebook: 'Continuer avec Facebook', apple: 'Continuer avec Apple',
+    emailLink: 'Recevoir un lien de connexion par e-mail', emailLinkSent: 'Vérifiez votre boîte : nous vous avons envoyé un lien de connexion.',
+    verifySent: 'Compte créé. Nous vous avons envoyé un e-mail pour confirmer votre adresse.', notVerified: 'Confirmez votre e-mail : ouvrez le lien que nous vous avons envoyé.',
+    errOther: 'Cet e-mail utilise déjà un autre mode de connexion. Utilisez celui-là.', errProviderOff: 'Ce mode de connexion n’est pas encore activé.',
+    errDomain: 'La connexion n’est pas encore autorisée sur cette adresse.', errNetwork: 'Pas de connexion. Réessayez.', errTooMany: 'Trop de tentatives. Attendez une minute et réessayez.',
     signIn: 'Se connecter', signUp: 'Créer un compte', signOut: 'Se déconnecter', google: 'Continuer avec Google', or: 'ou',
     name: 'Nom', email: 'E-mail', password: 'Mot de passe', passwordHint: '8 caractères minimum.',
     forgot: 'Mot de passe oublié ?', resetSent: 'E-mail envoyé. Vérifiez votre boîte.',

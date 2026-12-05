@@ -24,6 +24,8 @@ export class AccountView {
     if (!user.signedIn) {
       if (this.mode === 'guest') return;
       this.mode = 'guest';
+      const title = qs('[data-account-title]');
+      if (title) title.textContent = t('account.title');
       this.root.innerHTML = `<div class="account-guest rs-card rs-fasteners" style="padding:var(--space-5)" data-auth-inline></div>`;
       new AuthFormView(qs('[data-auth-inline]', this.root), t, user, { onDone: (u) => this.onSignedIn?.(u) });
       return;
@@ -41,6 +43,7 @@ export class AccountView {
         <div><strong>${esc(u.name)}</strong><br><small class="muted">${esc(u.email || '')}</small></div>
         ${date ? `<small class="muted">${esc(t('account.since', { date }))}</small>` : ''}
         ${u.local ? `<p class="auth__local">${esc(t('auth.localMode'))}</p>` : ''}
+        ${!u.local && u.verified === false && u.provider === 'password' ? `<p class="auth__local">${esc(t('auth.notVerified'))}</p>` : ''}
         <button type="button" class="rs-btn rs-btn--outline rs-btn--sm rs-fasteners" data-signout>${icon('logout')} ${esc(t('auth.signOut'))}</button>
       </aside>
       <div class="account-main">

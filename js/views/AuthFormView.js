@@ -1,10 +1,20 @@
 import { qs, on, trapFocus } from '../core/dom.js';
 import { icon } from './templates/icons.js';
 import { esc } from './templates/layout.js';
+import { CONFIG } from '../config.js';
 
-const ERR = { invalid: 'auth.errInvalid', exists: 'auth.errExists', weak: 'auth.errWeak', email: 'auth.errEmail', 'google-unavailable': 'auth.googleUnavailable', generic: 'auth.errGeneric' };
+const ERR = {
+  invalid: 'auth.errInvalid', exists: 'auth.errExists', weak: 'auth.errWeak', email: 'auth.errEmail',
+  'other-provider': 'auth.errOther', 'provider-off': 'auth.errProviderOff', domain: 'auth.errDomain',
+  network: 'auth.errNetwork', 'too-many': 'auth.errTooMany', unavailable: 'auth.localMode', generic: 'auth.errGeneric',
+};
+const SOCIAL_ICON = { google: 'google', microsoft: 'microsoft', facebook: 'facebookColor', apple: 'apple' };
 
-/** Sign in / create account form (Google + email & password). Used in the modal and on the account page. */
+/**
+ * Sign in / create account form: social providers (Google, Microsoft, Facebook...), email + password,
+ * passwordless email link and password reset. Used in the modal and on the account page.
+ * Social buttons and the email link only appear once Firebase is configured (cloud mode).
+ */
 export class AuthFormView {
   constructor(container, t, user, { onDone, mode = 'signIn', withClose = false } = {}) {
     Object.assign(this, { container, t, user, onDone, mode, withClose });
@@ -21,8 +31,8 @@ export class AuthFormView {
         <button type="button" role="tab" data-mode="signIn" aria-selected="${!up}">${esc(t('auth.signIn'))}</button>
         <button type="button" role="tab" data-mode="signUp" aria-selected="${up}">${esc(t('auth.signUp'))}</button>
       </div>
-      <button type="button" class="google-btn" data-google>${icon('google')} ${esc(t('auth.google'))}</button>
-      <p class="or">${esc(t('auth.or'))}</p>
+      ${this.user.cloud && CONFIG.authProviders?.length ? `<div class="auth__social">${CONFIG.authProviders.map((id) => `<button type="button" class="google-btn social-btn social-btn--${id}" data-provider="${id}">${icon(SOCIAL_ICON[id] || 'user')} ${esc(t(`auth.${id}`))}</button>`).join('')}</div>
+      <p class="or">${esc(t('auth.or'))}</p>` : ''}
       <form novalidate>
         ${up ? `<div class="field"><label class="rs-field-label" for="auth-name">${esc(t('auth.name'))}</label><input class="rs-input" id="auth-name" name="name" autocomplete="name" required></div>` : ''}
         <div class="field"><label class="rs-field-label" for="auth-email">${esc(t('auth.email'))}</label><input class="rs-input" id="auth-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
@@ -30,19 +40,25 @@ export class AuthFormView {
           ${up ? `<p class="auth__msg">${esc(t('auth.passwordHint'))}</p>` : ''}</div>
         <p class="auth__msg" data-msg role="alert"></p>
         <button type="submit" class="rs-btn rs-fasteners">${esc(t(up ? 'auth.signUp' : 'auth.signIn'))}</button>
-        ${!up && this.user.cloud ? `<button type="button" class="link-arrow" data-reset>${esc(t('auth.forgot'))}</button>` : ''}
+        ${!up && this.user.cloud ? `<div class="auth__links">
+          <button type="button" class="link-arrow" data-reset>${esc(t('auth.forgot'))}</button>
+          ${CONFIG.authEmailLink ? `<button type="button" class="link-arrow" data-email-link>${esc(t('auth.emailLink'))}</button>` : ''}</div>` : ''}
       </form>
       ${this.user.cloud ? '' : `<p class="auth__local">${esc(t('auth.localMode'))}</p>`}
     </div>`;
     const root = this.container;
     root.querySelectorAll('[data-mode]').forEach((b) => on(b, 'click', () => { this.mode = b.dataset.mode; this.render(); qs('input', root)?.focus(); }));
-    on(qs('[data-google]', root), 'click', () => this.run(() => this.user.google()));
+    root.querySelectorAll('[data-provider]').forEach((b) => on(b, 'click', () => this.run(() => this.user.social(b.dataset.provider))));
     on(qs('[data-reset]', root), 'click', () => this.reset());
+    on(qs('[data-email-link]', root), 'click', () => this.emailLink());
     on(qs('form', root), 'submit', (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
       this.run(() => (this.mode === 'signUp' ? this.user.signUp(f.get('name') || '', f.get('email'), f.get('password')) : this.user.signIn(f.get('email'), f.get('password'))));
     });
+    // an error left by a redirect sign-in or an expired email link
+    const pending = this.user.takeError?.();
+    if (pending) this.msg(this.t(ERR[pending.message] || ERR.generic));
   }
   msg(text, kind = 'error') {
     const el = qs('[data-msg]', this.container);
@@ -54,6 +70,7 @@ export class AuthFormView {
     btns.forEach((b) => { b.disabled = true; });
     try {
       const u = await fn();
+      if (this.mode === 'signUp' && this.user.cloud) this.msg(this.t('auth.verifySent'), 'ok');
       this.onDone?.(u);
     } catch (e) {
       if (e.message !== 'cancelled') this.msg(this.t(ERR[e.message] || ERR.generic));
@@ -62,6 +79,10 @@ export class AuthFormView {
   async reset() {
     const email = qs('#auth-email', this.container).value;
     try { await this.user.reset(email); this.msg(this.t('auth.resetSent'), 'ok'); } catch (e) { this.msg(this.t(ERR[e.message] || ERR.generic)); }
+  }
+  async emailLink() {
+    const email = qs('#auth-email', this.container).value;
+    try { await this.user.emailLink(email); this.msg(this.t('auth.emailLinkSent'), 'ok'); } catch (e) { this.msg(this.t(ERR[e.message] || ERR.generic)); }
   }
 }
 

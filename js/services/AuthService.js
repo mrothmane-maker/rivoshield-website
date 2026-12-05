@@ -1,21 +1,34 @@
 /**
  * Authentication service.
- * - Firebase Authentication (Google + email/password) when CONFIG.firebase.apiKey is set.
+ * - Firebase Authentication when CONFIG.firebase.apiKey is set: email + password (with email
+ *   verification and password reset), passwordless email link, and the social providers listed
+ *   in CONFIG.authProviders (Google, Microsoft, Facebook, Apple). Popup first, full-page
+ *   redirect when the browser blocks popups (common on phones).
  * - Otherwise a local fallback: accounts saved on this device only (PBKDF2-hashed passwords),
- *   so the site keeps working before Firebase is configured. Google needs Firebase.
- * Errors are thrown as Error(code) with code in: invalid | exists | weak | email | google-unavailable | generic.
+ *   so the site keeps working before Firebase is configured. Social sign-in needs Firebase.
+ * Errors are thrown as Error(code) with code in: invalid | exists | weak | email | cancelled |
+ * other-provider | provider-off | domain | network | too-many | unavailable | generic.
  */
 import { CONFIG } from '../config.js';
 import { storage } from '../core/storage.js';
 
 const FIREBASE_VERSION = '10.12.2';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LINK_KEY = 'rs-email-link';
 
 function fail(code) { return new Error(code); }
 function checkInput(email, password) {
   if (!EMAIL_RE.test(email || '')) throw fail('email');
   if ((password || '').length < 8) throw fail('weak');
 }
+
+/** Sign-in providers: id -> Firebase provider factory. */
+const PROVIDERS = {
+  google: (fb) => { const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return p; },
+  microsoft: (fb) => { const p = new fb.OAuthProvider('microsoft.com'); p.setCustomParameters({ prompt: 'select_account' }); return p; },
+  facebook: (fb) => { const p = new fb.FacebookAuthProvider(); p.addScope('email'); return p; },
+  apple: (fb) => { const p = new fb.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name'); return p; },
+};
 
 /* ---------------- Firebase ---------------- */
 class FirebaseAuth {
@@ -27,20 +40,45 @@ class FirebaseAuth {
     this.app = initializeApp(CONFIG.firebase);
     this.auth = auth.getAuth(this.app);
     this.auth.languageCode = document.documentElement.lang || 'fr';
+    // back from a full-page redirect (popup was blocked): surface its error, if any
+    this.redirectError = await auth.getRedirectResult(this.auth).then(() => null, (e) => this.#map(e));
+    await this.#finishEmailLink();
+  }
+  /** Opened from the "sign-in link" email: finish signing in, then clean the address bar. */
+  async #finishEmailLink() {
+    if (!this.fb.isSignInWithEmailLink(this.auth, location.href)) return;
+    let email = storage.get(LINK_KEY);
+    if (!email) {
+      const ask = { fr: 'Confirmez votre e-mail pour terminer la connexion', ar: 'أكد بريدك الإلكتروني لإتمام تسجيل الدخول' }[document.documentElement.lang] || 'Confirm your email to finish signing in';
+      email = window.prompt(ask) || '';
+    }
+    try {
+      if (email) await this.fb.signInWithEmailLink(this.auth, email.trim(), location.href);
+      storage.remove(LINK_KEY);
+    } catch (e) { this.redirectError = this.#map(e); }
+    history.replaceState(null, '', location.pathname + location.hash);
   }
   #map(e) {
     const c = e?.code || '';
-    if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return fail('invalid');
+    if (/invalid-credential|wrong-password|user-not-found|invalid-login|invalid-action-code|expired-action-code/.test(c)) return fail('invalid');
     if (/email-already-in-use/.test(c)) return fail('exists');
+    if (/account-exists-with-different-credential|credential-already-in-use/.test(c)) return fail('other-provider');
     if (/weak-password/.test(c)) return fail('weak');
-    if (/invalid-email/.test(c)) return fail('email');
-    if (/popup-closed|cancelled-popup/.test(c)) return fail('cancelled');
+    if (/invalid-email|missing-email/.test(c)) return fail('email');
+    if (/popup-closed|cancelled-popup|user-cancelled/.test(c)) return fail('cancelled');
+    if (/operation-not-allowed|configuration-not-found|invalid-api-key|api-key-not-valid/.test(c)) return fail('provider-off');
+    if (/unauthorized-domain|unauthorized-continue-uri/.test(c)) return fail('domain');
+    if (/network-request-failed/.test(c)) return fail('network');
+    if (/too-many-requests|quota-exceeded/.test(c)) return fail('too-many');
+    console.warn('auth', c || e);
     return fail('generic');
   }
   #user(u) {
-    return u && { uid: u.uid, name: u.displayName || (u.email || '').split('@')[0], email: u.email, photo: u.photoURL, provider: u.providerData?.[0]?.providerId || 'password', created: u.metadata?.creationTime, local: false };
+    return u && { uid: u.uid, name: u.displayName || (u.email || '').split('@')[0], email: u.email, photo: u.photoURL, provider: u.providerData?.[0]?.providerId || 'password', verified: u.emailVerified, created: u.metadata?.creationTime, local: false };
   }
   async onChange(cb) { await this.ready; this.fb.onAuthStateChanged(this.auth, (u) => cb(this.#user(u))); }
+  /** Error left by a redirect or an email link, shown once by the form. */
+  takeError() { const e = this.redirectError; this.redirectError = null; return e; }
   async signIn(email, password) {
     await this.ready; checkInput(email, password);
     try { return this.#user((await this.fb.signInWithEmailAndPassword(this.auth, email, password)).user); } catch (e) { throw this.#map(e); }
@@ -50,15 +88,28 @@ class FirebaseAuth {
     try {
       const { user } = await this.fb.createUserWithEmailAndPassword(this.auth, email, password);
       if (name) await this.fb.updateProfile(user, { displayName: name });
+      this.fb.sendEmailVerification(user).catch(() => {});
       return this.#user({ ...user, displayName: name || user.displayName, uid: user.uid, email: user.email, metadata: user.metadata, providerData: user.providerData });
     } catch (e) { throw this.#map(e); }
   }
-  async google() {
+  async social(id) {
     await this.ready;
+    if (!PROVIDERS[id]) throw fail('unavailable');
+    const provider = PROVIDERS[id](this.fb);
+    try { return this.#user((await this.fb.signInWithPopup(this.auth, provider)).user); } catch (e) {
+      if (/popup-blocked|operation-not-supported-in-this-environment|web-storage-unsupported/.test(e?.code || '')) {
+        await this.fb.signInWithRedirect(this.auth, provider);   // leaves the page; we come back signed in
+        return new Promise(() => {});
+      }
+      throw this.#map(e);
+    }
+  }
+  async emailLink(email) {
+    await this.ready;
+    if (!EMAIL_RE.test(email || '')) throw fail('email');
     try {
-      const provider = new this.fb.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      return this.#user((await this.fb.signInWithPopup(this.auth, provider)).user);
+      await this.fb.sendSignInLinkToEmail(this.auth, email, { url: location.origin + location.pathname, handleCodeInApp: true });
+      storage.set(LINK_KEY, email);
     } catch (e) { throw this.#map(e); }
   }
   async reset(email) {
@@ -108,8 +159,10 @@ class LocalAuth {
     storage.set('rs-local-session', users[k].uid);
     return this.#notify();
   }
-  async google() { throw fail('google-unavailable'); }
-  async reset() { throw fail('google-unavailable'); }
+  takeError() { return null; }
+  async social() { throw fail('unavailable'); }
+  async emailLink() { throw fail('unavailable'); }
+  async reset() { throw fail('unavailable'); }
   async signOut() { storage.remove('rs-local-session'); this.#notify(); }
 }
 

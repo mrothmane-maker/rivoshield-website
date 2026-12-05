@@ -100,6 +100,11 @@ export default {
   },
   contact: { label: 'Contact', title: 'Talk to the workshop', whatsapp: 'WhatsApp', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', where: 'Workshop', hours: 'Mon–Sat, 9:00–18:00' },
   auth: {
+    microsoft: 'Continue with Microsoft', facebook: 'Continue with Facebook', apple: 'Continue with Apple',
+    emailLink: 'Email me a sign-in link', emailLinkSent: 'Check your inbox: we sent you a sign-in link.',
+    verifySent: 'Account created. We sent you an email to confirm your address.', notVerified: 'Confirm your email: open the link we sent you.',
+    errOther: 'This email already uses another sign-in method. Use that one.', errProviderOff: 'This sign-in method is not turned on yet.',
+    errDomain: 'Sign-in is not allowed on this web address yet.', errNetwork: 'No connection. Try again.', errTooMany: 'Too many attempts. Wait a minute and try again.',
     signIn: 'Sign in', signUp: 'Create account', signOut: 'Sign out', google: 'Continue with Google', or: 'or',
     name: 'Name', email: 'Email', password: 'Password', passwordHint: 'At least 8 characters.',
     forgot: 'Forgot password?', resetSent: 'Reset email sent. Check your inbox.',

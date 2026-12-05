@@ -15,7 +15,9 @@ export class UserModel extends Observable {
   get signedIn() { return !!this.user; }
   signIn(email, pw) { return this.service.signIn(email.trim(), pw); }
   signUp(name, email, pw) { return this.service.signUp(name.trim(), email.trim(), pw); }
-  google() { return this.service.google(); }
+  social(id) { return this.service.social(id); }
+  emailLink(email) { return this.service.emailLink(email.trim()); }
+  takeError() { return this.service.takeError?.(); }
   reset(email) { return this.service.reset(email.trim()); }
   signOut() { return this.service.signOut(); }
 }

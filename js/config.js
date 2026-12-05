@@ -31,14 +31,22 @@ export const CONFIG = {
   googleSiteVerification: 'Jko7jHNH2NzrWelwafM2PVej4ieFKuDXrk4AK9PLr8Y',
   bingSiteVerification: '',
 
-  // Firebase Authentication (Google + email/password).
-  // Create a project at https://console.firebase.google.com, add a Web app,
-  // enable "Google" and "Email/Password" sign-in providers, then paste the config here.
-  // While apiKey is empty, accounts are stored only on the visitor's device (local mode).
+  // Firebase Authentication (free "Spark" plan). Step-by-step setup: docs/SIGN-IN-SETUP.md.
+  // Paste the Web app config here (it is public by design; Firebase protects accounts with
+  // the "Authorized domains" list, so add rivoshield.com there).
+  // While apiKey is empty, accounts are stored only on the visitor's device (local mode)
+  // and the social buttons stay hidden.
   firebase: {
     apiKey: '',
     authDomain: '',
     projectId: '',
     appId: '',
   },
+  // Social sign-in buttons, in display order. Turn each one on in Firebase first
+  // (Authentication > Sign-in method), otherwise its button shows "not turned on yet".
+  // 'google' and 'microsoft' and 'facebook' are free. 'apple' needs a paid Apple Developer
+  // account (99 USD / year), so it is left out.
+  authProviders: ['google', 'microsoft', 'facebook'],
+  // "Email me a sign-in link" (passwordless). Turn on "Email link" under Email/Password in Firebase.
+  authEmailLink: true,
 };
