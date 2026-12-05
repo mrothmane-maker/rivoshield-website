@@ -37,10 +37,10 @@ export const CONFIG = {
   // While apiKey is empty, accounts are stored only on the visitor's device (local mode)
   // and the social buttons stay hidden.
   firebase: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    appId: '',
+    apiKey: 'AIzaSyBCIcevPhD7oU5qPKxLNqgHaLjvxGkjzs8',
+    authDomain: 'rivoshield.firebaseapp.com',
+    projectId: 'rivoshield',
+    appId: '1:84022256427:web:289be916da0bce2f6f5b6e',
   },
   // Social sign-in buttons, in display order. Turn each one on in Firebase first
   // (Authentication > Sign-in method), otherwise its button shows "not turned on yet".
