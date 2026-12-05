@@ -117,6 +117,9 @@ function head(t, page) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3ede4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/assets/img/logo/rivoshield-mark-light-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/assets/img/logo/rivoshield-mark-dark-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
