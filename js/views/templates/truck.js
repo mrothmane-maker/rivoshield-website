@@ -34,10 +34,13 @@ export function truckGeometry(shape = {}) {
   for (const key of ['rearX', 'frontX', 'cabBack', 'wsX']) g[key] = Math.round(cx + (g[key] - cx) * k);
   g.bedRear = Math.round(g.rearX - rearOH);
   g.noseX = Math.round(g.frontX + frontOH);
-  g.wr += 6;                       // off-road tyres: taller sidewall than stock
+  g.wr = Math.min(g.wr + 6, 46);   // off-road tyres: taller sidewall than stock (capped on full-size trucks)
   g.axleY = g.groundY - g.wr;
   g.bottom = g.axleY - 6;          // sill line (lifted stance)
   g.arch = g.wr + 7;               // wheel arch radius
+  // The arch must stay well below the bed rail / shoulder line: on big-wheel trucks lift the body.
+  const lift = Math.max(0, (g.bedTop + 16) - (g.bottom - g.arch));
+  if (lift) { g.bedTop -= lift; g.roofY -= lift; g.hoodY -= lift; }
   g.beltY = g.bedTop - 4;          // window bottom / shoulder line
   g.cabMid = Math.round((g.cabBack + g.wsX) / 2) - 8;
   g.roofRear = g.cabBack + 14;
