@@ -3,7 +3,8 @@
  *  1. an animated gradient: a grey and a blue "cloud" orbit slowly and get pushed by the swipe
  *     of the mouse / finger (spring physics), plus a light that follows the pointer;
  *  2. a 3D wireframe scene on a canvas (own tiny perspective projection, no library):
- *     a mountain range with green-lit summits and a blue-edged track along the valley that rolls toward you, and floating RIVOSHIELD
+ *     a mountain range (faint green summits) and a winding road along the valley: asphalt, blue edges,
+ *     shoulder lines and a dashed centre line that rolls toward you; the camera follows its curves, and floating RIVOSHIELD
  *     objects (off-road wheel, luggage rack, hex bolt + nut, laser-cut plate). The camera and the
  *     objects turn with the pointer (parallax); a swipe or a scroll pushes the landscape;
  *  3. a fine grain (CSS) so the gradient never bands.
@@ -17,9 +18,12 @@ const ROWS = 42, COLS = 58, DZ = 1.6, Z0 = 1.6, XS = 1.55;
 const ZMAX = Z0 + (ROWS - 1) * DZ;
 const BLUE = '0,112,187';          // RIVOSHIELD blue #0070BB
 const PALETTE = {
-  dark: { line: '215,215,215', a: 1, blue: 1.15, green: '74,214,120', ga: 1.25 },
-  light: { line: '52,44,38', a: 0.9, blue: 0.95, green: '22,140,70', ga: 1.1 },
+  dark: { line: '215,215,215', a: 1, blue: 1.15, green: '74,214,120', ga: 1.25, asphalt: '6,7,9', asA: 0.55, dash: '240,240,240' },
+  light: { line: '52,44,38', a: 0.9, blue: 0.95, green: '22,140,70', ga: 1.1, asphalt: '120,112,104', asA: 0.16, dash: '255,255,255' },
 };
+const RW = 2.3;                   // road half width (two lanes)
+/** Road centre (world x) at a world row: long, gentle curves through the valley. */
+const roadX = (g) => 2.4 * Math.sin(g * DZ * 0.03) + 1.6 * Math.sin(g * DZ * 0.012 + 1.3);
 const PEAK = 4.3;                 // height above which the wireframe turns green (summits)
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -287,15 +291,56 @@ export class BackgroundFxView {
     if (r) return r;
     r = new Float32Array(COLS);
     for (let c = 0; c < COLS; c++) {
-      const x = (c - (COLS - 1) / 2) * XS, z = g * DZ;
+      const x = (c - (COLS - 1) / 2) * XS, z = g * DZ, d = Math.abs(x - roadX(g));
       const m = ridged(x * 0.045 + 40, z * 0.045);                   // mountain chains
       const mass = 0.55 + 0.45 * fbm(x * 0.02 + 9, z * 0.02);          // big massifs and passes
-      const side = smooth(2.5, 16, Math.abs(x));                     // flat track in the valley
-      r[c] = Math.pow(m, 1.7) * mass * 8 * side + side * 0.6 + noise(x * 0.5, z * 0.5) * 0.12;
+      const side = smooth(RW + 0.8, 16, d);                          // flat valley floor along the road
+      r[c] = Math.pow(m, 1.7) * mass * 8 * side + side * 0.6 + noise(x * 0.5, z * 0.5) * 0.12 * smooth(RW, RW + 1.5, d);
     }
     this.rows.set(g, r);
     if (this.rows.size > ROWS * 3) { for (const key of this.rows.keys()) { if (key < g - ROWS * 2 || key > g + ROWS * 2) this.rows.delete(key); } }
     return r;
+  }
+
+  /**
+   * The road, sampled 3x finer than the terrain rows so the curves stay smooth:
+   * asphalt surface, blue edge lines, faint shoulders, dashed centre line (dashes are fixed to the
+   * road, so they roll toward you as the landscape moves).
+   */
+  drawRoad(P, zs, base, frac, amax, pal, phone) {
+    const ctx = this.ctx, SUB = 3, N = (ROWS - 1) * SUB;
+    const L = [], R = [], SL = [], SR = [], C = [], alpha = [], dashOn = [];
+    const tmp = [0, 0], ok = (arr, x, y, z) => { if (!P(x, y, z, tmp)) { arr.push(null); return; } arr.push([tmp[0], tmp[1]]); };
+    for (let k = 0; k <= N; k++) {
+      const gi = k / SUB;                                  // fractional row index
+      const g = base + gi, z = Z0 + (gi - frac) * DZ, cx = roadX(g);
+      const y = 0.02;
+      ok(L, cx - RW, y, z); ok(R, cx + RW, y, z);
+      ok(SL, cx - RW - 0.55, y, z); ok(SR, cx + RW + 0.55, y, z);
+      ok(C, cx, y + 0.01, z);
+      alpha.push(amax * smooth(Z0 - DZ * 0.5, Z0 + DZ * 2.5, z) * (1 - smooth(ZMAX * 0.45, ZMAX - DZ, z)));
+      dashOn.push(Math.floor(g * 1.5) % 2 === 0);          // ~1 m dash, ~1 m gap
+    }
+    // asphalt: one filled band per slice, darker near you
+    for (let k = 0; k < N; k++) {
+      if (!L[k] || !R[k] || !L[k + 1] || !R[k + 1] || alpha[k] < 0.004) continue;
+      ctx.fillStyle = `rgba(${pal.asphalt},${(pal.asA * Math.min(1, alpha[k] / amax)).toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(L[k][0], L[k][1]); ctx.lineTo(R[k][0], R[k][1]); ctx.lineTo(R[k + 1][0], R[k + 1][1]); ctx.lineTo(L[k + 1][0], L[k + 1][1]); ctx.closePath(); ctx.fill();
+    }
+    const strokeLine = (pts, color, mul, cap, width = 1, filter = null) => {
+      for (let k = 0; k < N; k++) {
+        if (!pts[k] || !pts[k + 1] || (filter && !filter(k))) continue;
+        const a = Math.min(cap, alpha[k] * mul);
+        if (a < 0.004) continue;
+        ctx.strokeStyle = `rgba(${color},${a.toFixed(3)})`; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(pts[k][0], pts[k][1]); ctx.lineTo(pts[k + 1][0], pts[k + 1][1]); ctx.stroke();
+      }
+    };
+    strokeLine(SL, pal.line, 1.1, 0.16); strokeLine(SR, pal.line, 1.1, 0.16);
+    const edge = phone ? 0.4 : 0.55;
+    strokeLine(L, BLUE, 3.6 * pal.blue, edge, 1.5); strokeLine(R, BLUE, 3.6 * pal.blue, edge, 1.5);
+    strokeLine(C, pal.dash, 3.2 * pal.a, phone ? 0.38 : 0.5, 1.5, (k) => dashOn[k]);
+    ctx.lineWidth = 1;
   }
 
   draw() {
@@ -311,7 +356,8 @@ export class BackgroundFxView {
     const fl = Math.max(W * 0.78, H * 0.72);
     const yaw = this.look.x * 0.16, pitch = 0.11 + this.look.y * 0.05;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const camX = this.look.x * 1.4 + this.side, camY = 2.3 - this.look.y * 0.35;
+    const tRow = this.travel / DZ;
+    const camX = (roadX(tRow + 1) * 0.4 + roadX(tRow + 5) * 0.6) + this.look.x * 1.4 + this.side, camY = 2.3 - this.look.y * 0.35;
     const hy = H * (phone ? 0.36 : 0.4);
     const P = (x, y, z, out) => {
       x -= camX; y -= camY;
@@ -325,10 +371,11 @@ export class BackgroundFxView {
     // ---- terrain: rows fixed to the camera, heights sampled from the moving landscape
     const t = this.travel / DZ, base = Math.floor(t), frac = t - base;
     const pts = new Float32Array(ROWS * COLS * 2), ok = new Uint8Array(ROWS * COLS), hs = new Float32Array(ROWS * COLS), tmp = [0, 0];
-    const zs = new Float32Array(ROWS);
+    const zs = new Float32Array(ROWS), onRoad = new Uint8Array(ROWS * COLS);
     for (let i = 0; i < ROWS; i++) {
-      const z = Z0 + (i - frac) * DZ, hr = this.row(base + i);
+      const z = Z0 + (i - frac) * DZ, hr = this.row(base + i), rx = roadX(base + i);
       zs[i] = z;
+      for (let c = 0; c < COLS; c++) onRoad[i * COLS + c] = Math.abs((c - (COLS - 1) / 2) * XS - rx) < RW + 0.4 ? 1 : 0;
       const near = 0.26 + 0.74 * smooth(Z0, 30, z);         // low ground near you, peaks rise in the distance
       for (let c = 0; c < COLS; c++) {
         const x = (c - (COLS - 1) / 2) * XS;
@@ -339,7 +386,6 @@ export class BackgroundFxView {
     }
     const pal = this.pal || PALETTE.dark, LINE = pal.line;
     const amax = (phone ? 0.12 : 0.15) * pal.a;
-    const trackL = Math.round((COLS - 1) / 2 - 2.5), trackR = Math.round((COLS - 1) / 2 + 2.5);
     for (let i = 0; i < ROWS - 1; i++) {
       const z = zs[i];
       const a = amax * smooth(Z0 - DZ * 0.5, Z0 + DZ * 2.5, z) * (1 - smooth(ZMAX * 0.5, ZMAX - DZ, z));
@@ -350,8 +396,9 @@ export class BackgroundFxView {
         const id = i * COLS + c, nx = id + COLS;
         if (!ok[id]) continue;
         const x = pts[id * 2], y = pts[id * 2 + 1];
-        if (c > 0 && ok[id - 1]) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-        if (ok[nx]) { ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); ctx.moveTo(x, y); }
+        // the grid stops at the road: the asphalt stays clean
+        if (c > 0 && ok[id - 1] && !(onRoad[id] && onRoad[id - 1])) { ctx.moveTo(pts[(id - 1) * 2], pts[(id - 1) * 2 + 1]); ctx.lineTo(x, y); }
+        if (ok[nx] && !(onRoad[id] && onRoad[nx])) { ctx.moveTo(x, y); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
       }
       ctx.stroke();
       // green: the summits (every segment whose both ends are above PEAK), brighter near the top
@@ -364,22 +411,18 @@ export class BackgroundFxView {
         if (ok[nx] && hs[nx] >= PEAK) { ctx.moveTo(pts[id * 2], pts[id * 2 + 1]); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
       }
       ctx.stroke();
-      // blue: the two edges of the track, and every 7th contour line (they roll toward you)
-      ctx.strokeStyle = `rgba(${BLUE},${Math.min(phone ? 0.28 : 0.4, a * (phone ? 1.6 : 2.3) * pal.blue).toFixed(3)})`;
-      ctx.beginPath();
-      for (const c of [trackL, trackR]) {
-        const id = i * COLS + c, nx = id + COLS;
-        if (ok[id] && ok[nx]) { ctx.moveTo(pts[id * 2], pts[id * 2 + 1]); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
-      }
+      // blue: every 7th contour line rolls toward you (stops at the road)
       if ((base + i) % 7 === 0) {
-        for (let c = 0; c < COLS; c++) {
+        ctx.strokeStyle = `rgba(${BLUE},${Math.min(phone ? 0.2 : 0.3, a * (phone ? 1.2 : 1.8) * pal.blue).toFixed(3)})`;
+        ctx.beginPath();
+        for (let c = 1; c < COLS; c++) {
           const id = i * COLS + c;
-          if (!ok[id]) continue;
-          if (c > 0 && ok[id - 1]) ctx.lineTo(pts[id * 2], pts[id * 2 + 1]); else ctx.moveTo(pts[id * 2], pts[id * 2 + 1]);
+          if (ok[id] && ok[id - 1] && !(onRoad[id] || onRoad[id - 1])) { ctx.moveTo(pts[(id - 1) * 2], pts[(id - 1) * 2 + 1]); ctx.lineTo(pts[id * 2], pts[id * 2 + 1]); }
         }
+        ctx.stroke();
       }
-      ctx.stroke();
     }
+    this.drawRoad(P, zs, base, frac, amax, pal, phone);
     // horizon line
     ctx.strokeStyle = `rgba(${LINE},${(0.07 * pal.a).toFixed(3)})`;
     ctx.beginPath(); ctx.moveTo(0, hy + 0.5); ctx.lineTo(W, hy + 0.5); ctx.stroke();
