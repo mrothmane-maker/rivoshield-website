@@ -21,7 +21,7 @@ export const CONFIG = {
   //    no attribution needed). To add a clip: 1280x720 mp4 without sound + a 640x360 -sm copy,
   //    numbered next in the folder, then raise heroClips.
   // 2) Otherwise the YouTube video below plays muted in the background.
-  heroClips: 16,
+  heroClips: 30,
   heroPoster: '/assets/img/shots/hero-poster.jpg',
   youtubeId: 'VuXT27Czr2M',
   youtubeStart: 0,            // seconds: start on the off-road part of the clip
