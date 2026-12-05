@@ -48,7 +48,7 @@ export default {
   status: { available: 'Available', soon: 'Coming soon', request: 'On request' },
   fit: { fits: 'Fits {vehicle}', check: 'Fit confirmed for {vehicle}', made: 'Made to order', requires: 'Needs the luggage rack' },
   price: { onQuote: 'Price on quote' },
-  btn: { add: 'Add to setup', added: 'In setup', remove: 'Remove', view: 'See product', details: 'Details', save: 'Save', saved: 'Saved', back: 'Back', next: 'Next', share: 'Copy link', whatsapp: 'Send on WhatsApp', clear: 'Clear', retry: 'Try again' },
+  btn: { add: 'Add to setup', added: 'In setup', remove: 'Remove', view: 'See product', details: 'Details', save: 'Save', saved: 'Saved', back: 'Back', next: 'Next', share: 'Copy link', whatsapp: 'Get my free quote', clear: 'Clear', retry: 'Try again' },
   specs: { title: 'Specifications', material: 'Material', finish: 'Finish', load: 'Load', mounting: 'Mounting', weight: 'Weight', leadTime: 'Lead time', fits: 'Fits', toConfirm: 'To confirm' },
   proof: {
     label: 'Built right', title: 'Numbers we stand behind',
@@ -75,7 +75,7 @@ export default {
     label: 'Quote', title: 'Get your quote on WhatsApp', intro: 'Tell us your truck and the parts. We reply within the day.',
     name: 'Full name', phone: 'WhatsApp number', truck: 'Pickup', parts: 'Parts', city: 'City', notes: 'Notes (optional)',
     notesPh: 'Rooftop tent, jerry cans, finish…', namePh: 'e.g. Karim Benali', phonePh: 'e.g. +212 6XX XXX XXX', cityPh: 'e.g. Marrakech',
-    other: 'Other / custom pickup', send: '+ Send on WhatsApp', reassure: 'No payment now. Reply within the day.',
+    other: 'Other / custom pickup', send: 'Get my free quote', reassure: 'Free, no commitment. We reply on WhatsApp within the day.',
     opening: 'Opening WhatsApp…', fallback: 'If nothing opened, tap here to send it.', required: 'Please fill this field.', phoneInvalid: 'Enter a valid phone number.',
     msgTitle: 'RIVOSHIELD: new quote request', msgSetup: 'Setup', msgColor: 'Colour',
   },

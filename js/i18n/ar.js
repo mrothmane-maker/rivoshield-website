@@ -48,7 +48,7 @@ export default {
   status: { available: 'متوفر', soon: 'قريباً', request: 'حسب الطلب' },
   fit: { fits: 'متوافق مع {vehicle}', check: 'يُؤكد التوافق مع {vehicle} قبل التصنيع', made: 'يُصنع حسب الطلب', requires: 'يُركب على حمالة الأمتعة' },
   price: { onQuote: 'السعر حسب العرض' },
-  btn: { add: 'أضف', added: 'مضاف', remove: 'إزالة', view: 'عرض المنتج', details: 'التفاصيل', save: 'حفظ', saved: 'محفوظ', back: 'رجوع', next: 'التالي', share: 'نسخ الرابط', whatsapp: 'أرسل عبر واتساب', clear: 'مسح', retry: 'حاول مجدداً' },
+  btn: { add: 'أضف', added: 'مضاف', remove: 'إزالة', view: 'عرض المنتج', details: 'التفاصيل', save: 'حفظ', saved: 'محفوظ', back: 'رجوع', next: 'التالي', share: 'نسخ الرابط', whatsapp: 'احصل على عرضك المجاني', clear: 'مسح', retry: 'حاول مجدداً' },
   specs: { title: 'المواصفات', material: 'المادة', finish: 'التشطيب', load: 'الحمولة', mounting: 'التثبيت', weight: 'الوزن', leadTime: 'مدة التصنيع', fits: 'متوافق مع', toConfirm: 'يُحدد لاحقاً' },
   proof: {
     label: 'صناعة متقنة', title: 'أرقام نلتزم بها',
@@ -75,7 +75,7 @@ export default {
     label: 'عرض سعر', title: 'احصل على عرض السعر عبر واتساب', intro: 'أخبرنا بسيارتك والقطع. نرد في نفس اليوم.',
     name: 'الاسم الكامل', phone: 'رقم واتساب', truck: 'السيارة', parts: 'القطع', city: 'المدينة', notes: 'ملاحظات (اختياري)',
     notesPh: 'خيمة سقف، جراكن، تشطيب…', namePh: 'مثال: كريم بنعلي', phonePh: 'مثال: 212 6XX XXX XXX+', cityPh: 'مثال: مراكش',
-    other: 'سيارة أخرى / حسب الطلب', send: '+ أرسل عبر واتساب', reassure: 'لا دفع الآن. نرد في نفس اليوم.',
+    other: 'سيارة أخرى / حسب الطلب', send: 'احصل على عرضك المجاني', reassure: 'مجاني وبدون التزام. نرد عبر واتساب في نفس اليوم.',
     opening: 'جارٍ فتح واتساب…', fallback: 'إن لم يُفتح، اضغط هنا للإرسال.', required: 'المرجو ملء هذا الحقل.', phoneInvalid: 'أدخل رقماً صحيحاً.',
     msgTitle: 'RIVOSHIELD: طلب عرض سعر جديد', msgSetup: 'التجهيز', msgColor: 'اللون',
   },

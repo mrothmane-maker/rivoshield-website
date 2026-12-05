@@ -48,7 +48,7 @@ export default {
   status: { available: 'Disponible', soon: 'Bientôt', request: 'Sur demande' },
   fit: { fits: 'Compatible {vehicle}', check: 'Compatibilité {vehicle} confirmée avant fabrication', made: 'Fabriqué sur commande', requires: 'Se monte sur la galerie' },
   price: { onQuote: 'Prix sur devis' },
-  btn: { add: 'Ajouter', added: 'Ajouté', remove: 'Retirer', view: 'Voir le produit', details: 'Détails', save: 'Enregistrer', saved: 'Enregistré', back: 'Retour', next: 'Suivant', share: 'Copier le lien', whatsapp: 'Envoyer sur WhatsApp', clear: 'Effacer', retry: 'Réessayer' },
+  btn: { add: 'Ajouter', added: 'Ajouté', remove: 'Retirer', view: 'Voir le produit', details: 'Détails', save: 'Enregistrer', saved: 'Enregistré', back: 'Retour', next: 'Suivant', share: 'Copier le lien', whatsapp: 'Recevoir mon devis gratuit', clear: 'Effacer', retry: 'Réessayer' },
   specs: { title: 'Caractéristiques', material: 'Matériau', finish: 'Finition', load: 'Charge', mounting: 'Fixation', weight: 'Poids', leadTime: 'Délai', fits: 'Compatible', toConfirm: 'À confirmer' },
   proof: {
     label: 'Bien construit', title: 'Des chiffres vérifiables',
@@ -75,7 +75,7 @@ export default {
     label: 'Devis', title: 'Votre devis sur WhatsApp', intro: 'Dites-nous votre pick-up et les pièces. Réponse dans la journée.',
     name: 'Nom complet', phone: 'Numéro WhatsApp', truck: 'Pick-up', parts: 'Pièces', city: 'Ville', notes: 'Remarques (facultatif)',
     notesPh: 'Tente de toit, jerrycans, finition…', namePh: 'ex. Karim Benali', phonePh: 'ex. +212 6XX XXX XXX', cityPh: 'ex. Marrakech',
-    other: 'Autre pick-up / sur mesure', send: '+ Envoyer sur WhatsApp', reassure: 'Aucun paiement maintenant. Réponse dans la journée.',
+    other: 'Autre pick-up / sur mesure', send: 'Recevoir mon devis gratuit', reassure: 'Gratuit et sans engagement. Réponse sur WhatsApp dans la journée.',
     opening: 'Ouverture de WhatsApp…', fallback: 'Si rien ne s’ouvre, touchez ici pour envoyer.', required: 'Merci de remplir ce champ.', phoneInvalid: 'Entrez un numéro valide.',
     msgTitle: 'RIVOSHIELD : nouvelle demande de devis', msgSetup: 'Configuration', msgColor: 'Couleur',
   },
