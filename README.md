@@ -76,7 +76,7 @@ The current photos are freely licensed photos from Wikimedia Commons (background
 
 `assets/video/hero.mp4` (1280×720, about 13 MB) and `assets/video/hero-sm.mp4` (640 px, for phones) are a 2 min 13 s montage of 18 different off-road shots (pickups in the mountains, dunes, mud, rocks, desert, fields, jungle), so a visitor never sees the same shot twice in a row. The clips come from Mixkit (https://mixkit.co, Mixkit Free License: free for commercial use, no attribution required). The poster shown while it loads is `assets/img/shots/hero-poster.jpg`.
 
-To use your own footage instead, cut it with `ffmpeg` to 1280×720 without sound, replace the two files and the poster, run `node tools/build.mjs`, push. To go back to the YouTube clip, set `heroVideo: ''` in `js/config.js`. `tools/extract-shots.sh` can still cut shots from a YouTube video you own (it needs `yt-dlp` and `ffmpeg` on your computer).
+To use your own footage instead, cut it with `ffmpeg` into short clips (1280×720 without sound, plus a 640×360 `-sm` copy), put them in `assets/video/clips/` numbered `01.mp4`, `01-sm.mp4`…, set `heroClips` in `js/config.js` to the number of clips, run `node tools/build.mjs`, push. The clips play in a random order on each visit. To go back to the YouTube clip, set `heroClips: 0`. `tools/extract-shots.sh` can still cut shots from a YouTube video you own (it needs `yt-dlp` and `ffmpeg` on your computer).
 
 ## Prices
 

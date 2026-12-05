@@ -3,7 +3,8 @@ import { qs, reducedMotion } from '../core/dom.js';
 import { icon } from './templates/icons.js';
 
 /**
- * Hero background: local video (CONFIG.heroVideo) or the YouTube clip, muted and looping.
+ * Hero background: local clips (CONFIG.heroClips) played in a new random order on every visit,
+ * crossfading between two <video> layers; or the YouTube clip, muted and looping.
  * Loaded after the page so the first paint stays fast; skipped on data-saver / reduced motion.
  */
 export class HeroView {
@@ -15,7 +16,7 @@ export class HeroView {
     if (!this.media) return;
     const saveData = navigator.connection?.saveData;
     if (reducedMotion() || saveData) { this.pauseBtn?.remove(); return; }
-    const start = () => (CONFIG.heroVideo ? this.local() : this.youtube());
+    const start = () => (CONFIG.heroClips ? this.local() : this.youtube());
     if (document.readyState === 'complete') setTimeout(start, 300); else window.addEventListener('load', () => setTimeout(start, 300), { once: true });
     this.pauseBtn?.addEventListener('click', () => this.toggle());
     // Parallax on the poster/video while scrolling the hero
@@ -25,14 +26,53 @@ export class HeroView {
     }, { passive: true });
   }
   local() {
-    const v = document.createElement('video');
-    Object.assign(v, { muted: true, autoplay: true, loop: true, playsInline: true, poster: CONFIG.heroPoster });
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    const small = CONFIG.heroVideoSmall && window.matchMedia('(max-width: 760px)').matches;
-    v.src = small ? CONFIG.heroVideoSmall : CONFIG.heroVideo;
-    v.addEventListener('playing', () => this.media.classList.add('is-playing'), { once: true });
-    this.media.appendChild(v);
-    this.video = v;
+    const n = CONFIG.heroClips;
+    const sfx = window.matchMedia('(max-width: 760px)').matches ? '-sm' : '';
+    const url = (i) => `/assets/video/clips/${String(i + 1).padStart(2, '0')}${sfx}.mp4`;
+    // Fisher-Yates shuffle; a new order every visit and every time the list runs out,
+    // never repeating the clip that just played.
+    const shuffle = (last) => {
+      const a = [...Array(n).keys()];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      if (a[0] === last && n > 1) [a[0], a[1]] = [a[1], a[0]];
+      return a;
+    };
+    this.queue = shuffle(-1);
+    this.next = () => { if (!this.queue.length) this.queue = shuffle(this.current); return this.queue.shift(); };
+    const make = () => {
+      const v = document.createElement('video');
+      Object.assign(v, { muted: true, playsInline: true, preload: 'auto' });
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      this.media.appendChild(v);
+      return v;
+    };
+    this.layers = [make(), make()];
+    this.front = 0;
+    const load = (v) => { const i = this.next(); v.dataset.clip = i; v.src = url(i); v.load(); };
+    const swap = () => {
+      if (this.swapping) return;
+      this.swapping = true;
+      const cur = this.layers[this.front], nxt = this.layers[1 - this.front];
+      const go = () => {
+        nxt.play().catch(() => {});
+        nxt.classList.add('is-front'); cur.classList.remove('is-front');
+        this.front = 1 - this.front; this.video = nxt; this.current = +nxt.dataset.clip;
+        setTimeout(() => { cur.pause(); load(cur); this.swapping = false; }, 1100);
+      };
+      if (nxt.readyState >= 3) go(); else nxt.addEventListener('canplay', go, { once: true });
+    };
+    this.layers.forEach((v) => {
+      // start the crossfade ~0.8 s before the end of the clip
+      v.addEventListener('timeupdate', () => { if (v === this.video && this.playing && v.duration && v.currentTime > v.duration - 0.8) swap(); });
+      v.addEventListener('ended', () => { if (v === this.video) swap(); });
+    });
+    const first = this.layers[0];
+    load(first); load(this.layers[1]);
+    first.classList.add('is-front');
+    this.video = first; this.current = +first.dataset.clip;
+    first.poster = CONFIG.heroPoster;
+    first.addEventListener('playing', () => this.media.classList.add('is-playing'), { once: true });
+    first.play().catch(() => {});
   }
   youtube() {
     const id = CONFIG.youtubeId;

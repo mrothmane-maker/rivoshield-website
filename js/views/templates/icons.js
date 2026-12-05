@@ -38,6 +38,14 @@ export const ICONS = {
   play: S('<path d="M7 4l13 8-13 8z"/>'),
   pause: S('<path d="M7 4v16M17 4v16"/>'),
   copy: S('<rect x="8" y="8" width="12" height="12"/><path d="M4 16V4h12"/>'),
+  shield: S('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+  lock: S('<rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  help: S('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5M12 17.5v.5"/>'),
+  info: S('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+  trash: S('<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>'),
+  download: S('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>'),
+  grid: S('<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>'),
+  key: S('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'),
   logout: S('<path d="M15 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/>'),
 };
 export const icon = (name) => ICONS[name] || '';

@@ -22,6 +22,7 @@ export class AuthFormView {
   }
   render() {
     const { t, mode } = this;
+    if (mode === 'reset') return this.renderReset();
     const up = mode === 'signUp';
     this.container.innerHTML = `<div class="auth">
       ${this.withClose ? `<button type="button" class="icon-btn modal__close" data-auth-close aria-label="${esc(t('header.close'))}">${icon('close')}</button>` : ''}
@@ -49,7 +50,7 @@ export class AuthFormView {
     const root = this.container;
     root.querySelectorAll('[data-mode]').forEach((b) => on(b, 'click', () => { this.mode = b.dataset.mode; this.render(); qs('input', root)?.focus(); }));
     root.querySelectorAll('[data-provider]').forEach((b) => on(b, 'click', () => this.run(() => this.user.social(b.dataset.provider))));
-    on(qs('[data-reset]', root), 'click', () => this.reset());
+    on(qs('[data-reset]', root), 'click', () => { this.prefill = qs('#auth-email', root).value; this.mode = 'reset'; this.render(); qs('#auth-email', root)?.focus(); });
     on(qs('[data-email-link]', root), 'click', () => this.emailLink());
     on(qs('form', root), 'submit', (e) => {
       e.preventDefault();
@@ -59,6 +60,24 @@ export class AuthFormView {
     // an error left by a redirect sign-in or an expired email link
     const pending = this.user.takeError?.();
     if (pending) this.msg(this.t(ERR[pending.message] || ERR.generic));
+  }
+  /** "Forgot password?": ask for the email, send Firebase's reset link, then go back to sign in. */
+  renderReset() {
+    const { t } = this;
+    this.container.innerHTML = `<div class="auth">
+      ${this.withClose ? `<button type="button" class="icon-btn modal__close" data-auth-close aria-label="${esc(t('header.close'))}">${icon('close')}</button>` : ''}
+      <h2 id="auth-title">${esc(t('auth.resetTitle'))}</h2>
+      <p class="auth__why">${esc(t('auth.resetIntro'))}</p>
+      <form novalidate class="auth__reset">
+        <div class="field"><label class="rs-field-label" for="auth-email">${esc(t('auth.email'))}</label><input class="rs-input" id="auth-email" name="email" type="email" autocomplete="email" required dir="ltr" value="${esc(this.prefill || '')}"></div>
+        <p class="auth__msg" data-msg role="alert"></p>
+        <button type="submit" class="rs-btn rs-fasteners">${esc(t('auth.resetSend'))}</button>
+        <button type="button" class="link-arrow auth__back" data-back>← ${esc(t('auth.resetBack'))}</button>
+      </form>
+    </div>`;
+    const root = this.container;
+    on(qs('[data-back]', root), 'click', () => { this.mode = 'signIn'; this.render(); });
+    on(qs('form', root), 'submit', (e) => { e.preventDefault(); this.reset(); });
   }
   msg(text, kind = 'error') {
     const el = qs('[data-msg]', this.container);
@@ -78,7 +97,10 @@ export class AuthFormView {
   }
   async reset() {
     const email = qs('#auth-email', this.container).value;
-    try { await this.user.reset(email); this.msg(this.t('auth.resetSent'), 'ok'); } catch (e) { this.msg(this.t(ERR[e.message] || ERR.generic)); }
+    const b = qs('button[type="submit"]', this.container);
+    if (b) b.disabled = true;
+    try { await this.user.reset(email); this.msg(this.t('auth.resetSent', { email }), 'ok'); } catch (e) { this.msg(this.t(ERR[e.message] || ERR.generic)); }
+    finally { if (b) b.disabled = false; }
   }
   async emailLink() {
     const email = qs('#auth-email', this.container).value;

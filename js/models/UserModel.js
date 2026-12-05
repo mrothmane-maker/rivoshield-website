@@ -20,4 +20,11 @@ export class UserModel extends Observable {
   takeError() { return this.service.takeError?.(); }
   reset(email) { return this.service.reset(email.trim()); }
   signOut() { return this.service.signOut(); }
+  updateName(name) { return this.service.updateName(name.trim()); }
+  sendVerification() { return this.service.sendVerification(); }
+  async deleteAccount(password) {
+    const uid = this.user?.uid;
+    await this.service.deleteAccount(password);
+    if (uid) { try { localStorage.removeItem(`rs-user-${uid}`); } catch { /* ignore */ } }
+  }
 }

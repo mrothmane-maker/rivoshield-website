@@ -15,12 +15,13 @@ export const CONFIG = {
   facebook: 'https://www.facebook.com/profile.php?id=61575867934991',
 
   // Hero background.
-  // 1) If `heroVideo` points to a local mp4, it is used (heroVideoSmall on phones).
-  //    The current montage (2 min 13 s, 18 different shots, no repeat) is cut from Mixkit
-  //    stock footage (Mixkit Free License: free for commercial use, no attribution needed).
+  // 1) If `heroClips` is set, the clips /assets/video/clips/01.mp4 … NN.mp4 (NN-sm.mp4 on phones)
+  //    play in a new random order on every visit, with a short crossfade between them.
+  //    They are cut from Mixkit stock footage (Mixkit Free License: free for commercial use,
+  //    no attribution needed). To add a clip: 1280x720 mp4 without sound + a 640x360 -sm copy,
+  //    numbered next in the folder, then raise heroClips.
   // 2) Otherwise the YouTube video below plays muted in the background.
-  heroVideo: '/assets/video/hero.mp4',
-  heroVideoSmall: '/assets/video/hero-sm.mp4',
+  heroClips: 16,
   heroPoster: '/assets/img/shots/hero-poster.jpg',
   youtubeId: 'VuXT27Czr2M',
   youtubeStart: 0,            // seconds: start on the off-road part of the clip
@@ -46,7 +47,7 @@ export const CONFIG = {
   // (Authentication > Sign-in method), otherwise its button shows "not turned on yet".
   // 'google' and 'microsoft' and 'facebook' are free. 'apple' needs a paid Apple Developer
   // account (99 USD / year), so it is left out.
-  authProviders: ['google', 'microsoft', 'facebook'],
+  authProviders: ['google', 'microsoft'], // add 'facebook' once it is saved in Firebase (docs/SIGN-IN-SETUP.md)
   // "Email me a sign-in link" (passwordless). Turn on "Email link" under Email/Password in Firebase.
   authEmailLink: true,
 };

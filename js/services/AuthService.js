@@ -8,6 +8,8 @@
  *   so the site keeps working before Firebase is configured. Social sign-in needs Firebase.
  * Errors are thrown as Error(code) with code in: invalid | exists | weak | email | cancelled |
  * other-provider | provider-off | domain | network | too-many | unavailable | generic.
+ * Account settings: updateName, sendVerification, deleteAccount (asks the user to confirm who they
+ * are first: password, or the same Google / Microsoft / Facebook popup).
  */
 import { CONFIG } from '../config.js';
 import { storage } from '../core/storage.js';
@@ -23,6 +25,7 @@ function checkInput(email, password) {
 }
 
 /** Sign-in providers: id -> Firebase provider factory. */
+const PROVIDER_ID = { 'google.com': 'google', 'microsoft.com': 'microsoft', 'facebook.com': 'facebook', 'apple.com': 'apple' };
 const PROVIDERS = {
   google: (fb) => { const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return p; },
   microsoft: (fb) => { const p = new fb.OAuthProvider('microsoft.com'); p.setCustomParameters({ prompt: 'select_account' }); return p; },
@@ -76,7 +79,8 @@ class FirebaseAuth {
   #user(u) {
     return u && { uid: u.uid, name: u.displayName || (u.email || '').split('@')[0], email: u.email, photo: u.photoURL, provider: u.providerData?.[0]?.providerId || 'password', verified: u.emailVerified, created: u.metadata?.creationTime, local: false };
   }
-  async onChange(cb) { await this.ready; this.fb.onAuthStateChanged(this.auth, (u) => cb(this.#user(u))); }
+  async onChange(cb) { await this.ready; this.cb = cb; this.fb.onAuthStateChanged(this.auth, (u) => cb(this.#user(u))); }
+  #refresh() { this.cb?.(this.#user(this.auth.currentUser)); }
   /** Error left by a redirect or an email link, shown once by the form. */
   takeError() { const e = this.redirectError; this.redirectError = null; return e; }
   async signIn(email, password) {
@@ -118,6 +122,30 @@ class FirebaseAuth {
     try { await this.fb.sendPasswordResetEmail(this.auth, email); } catch (e) { throw this.#map(e); }
   }
   async signOut() { await this.ready; await this.fb.signOut(this.auth); }
+  async updateName(name) {
+    await this.ready;
+    try { await this.fb.updateProfile(this.auth.currentUser, { displayName: name }); this.#refresh(); } catch (e) { throw this.#map(e); }
+  }
+  async sendVerification() {
+    await this.ready;
+    try { await this.fb.sendEmailVerification(this.auth.currentUser); } catch (e) { throw this.#map(e); }
+  }
+  /** Deletes the account for good. Firebase wants a fresh sign-in first, so we confirm who it is. */
+  async deleteAccount(password) {
+    await this.ready;
+    const u = this.auth.currentUser;
+    if (!u) throw fail('generic');
+    const pid = u.providerData?.[0]?.providerId || 'password';
+    try {
+      if (pid === 'password') {
+        if (!password) throw fail('invalid');
+        await this.fb.reauthenticateWithCredential(u, this.fb.EmailAuthProvider.credential(u.email, password));
+      } else if (PROVIDERS[PROVIDER_ID[pid]]) {
+        await this.fb.reauthenticateWithPopup(u, PROVIDERS[PROVIDER_ID[pid]](this.fb));
+      }
+      await this.fb.deleteUser(u);
+    } catch (e) { throw e.code ? this.#map(e) : e; }
+  }
 }
 
 /* ---------------- Local (device only) ---------------- */
@@ -160,6 +188,17 @@ class LocalAuth {
     return this.#notify();
   }
   takeError() { return null; }
+  async updateName(name) {
+    const users = this.#users(); const u = Object.values(users).find((x) => x.uid === storage.get('rs-local-session'));
+    if (!u) throw fail('generic');
+    u.name = name; storage.set('rs-local-users', users); this.#notify();
+  }
+  async sendVerification() { throw fail('unavailable'); }
+  async deleteAccount(password) {
+    const users = this.#users(); const u = Object.values(users).find((x) => x.uid === storage.get('rs-local-session'));
+    if (!u || (await hash(password || '', u.salt)) !== u.hash) throw fail('invalid');
+    delete users[u.email]; storage.set('rs-local-users', users); storage.remove('rs-local-session'); this.#notify();
+  }
   async social() { throw fail('unavailable'); }
   async emailLink() { throw fail('unavailable'); }
   async reset() { throw fail('unavailable'); }

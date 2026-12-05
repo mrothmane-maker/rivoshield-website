@@ -77,6 +77,7 @@ function AccountController(app, m) {
   view.onSignedIn = (u) => u && app.toast.show(app.t('auth.welcome', { name: u.name }), 'user');
   view.onSignOut = async () => { await m.user.signOut(); app.toast.show(app.t('auth.bye'), 'logout'); };
   view.onRendered = (el) => { app.syncCards?.(); app.reveal.observe(el); };
+  view.onToast = (msg, ico) => app.toast.show(msg, ico);
 }
 
 export const PAGE_CONTROLLERS = {
