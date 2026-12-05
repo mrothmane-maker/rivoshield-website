@@ -3,7 +3,7 @@
  *  1. an animated gradient: a grey and a blue "cloud" orbit slowly and get pushed by the swipe
  *     of the mouse / finger (spring physics), plus a light that follows the pointer;
  *  2. a 3D wireframe scene on a canvas (own tiny perspective projection, no library):
- *     a dune landscape with a blue-edged track that rolls toward you, and floating RIVOSHIELD
+ *     a mountain range with green-lit summits and a blue-edged track along the valley that rolls toward you, and floating RIVOSHIELD
  *     objects (off-road wheel, luggage rack, hex bolt + nut, laser-cut plate). The camera and the
  *     objects turn with the pointer (parallax); a swipe or a scroll pushes the landscape;
  *  3. a fine grain (CSS) so the gradient never bands.
@@ -17,9 +17,10 @@ const ROWS = 42, COLS = 58, DZ = 1.6, Z0 = 1.6, XS = 1.55;
 const ZMAX = Z0 + (ROWS - 1) * DZ;
 const BLUE = '0,112,187';          // RIVOSHIELD blue #0070BB
 const PALETTE = {
-  dark: { line: '215,215,215', a: 1, blue: 1.15 },
-  light: { line: '52,44,38', a: 0.9, blue: 0.95 },
+  dark: { line: '215,215,215', a: 1, blue: 1.15, green: '74,214,120', ga: 1.25 },
+  light: { line: '52,44,38', a: 0.9, blue: 0.95, green: '22,140,70', ga: 1.1 },
 };
+const PEAK = 3.1;                 // height above which the wireframe turns green (summits)
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -29,6 +30,16 @@ function noise(x, y) {
   const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
 }
+/** Ridged noise: sharp crests like a mountain chain. */
+const ridged = (x, y) => {
+  let sum = 0, amp = 0.6, f = 1, w = 1;
+  for (let o = 0; o < 4; o++) {
+    let n = 1 - Math.abs(noise(x * f, y * f) * 2 - 1);
+    n = n * n * w; w = Math.min(1, n * 1.6);
+    sum += n * amp; amp *= 0.5; f *= 2.05;
+  }
+  return sum;
+};
 const fbm = (x, y) => noise(x, y) * 0.55 + noise(x * 2.1, y * 2.1) * 0.3 + noise(x * 4.3, y * 4.3) * 0.15;
 
 /** Off-road wheel as a list of 3D polylines (local coordinates, axle along x). */
@@ -277,10 +288,10 @@ export class BackgroundFxView {
     r = new Float32Array(COLS);
     for (let c = 0; c < COLS; c++) {
       const x = (c - (COLS - 1) / 2) * XS, z = g * DZ;
-      const n = fbm(x * 0.065 + 40, z * 0.065);
-      const ridge = 1 - Math.abs(noise(x * 0.03 + 7, z * 0.03) * 2 - 1);
-      const side = smooth(2.5, 20, Math.abs(x));                     // flat track in the valley
-      r[c] = (n * n * 0.9 + ridge * ridge * 0.6) * (0.35 + 9 * side) + noise(x * 0.5, z * 0.5) * 0.12;
+      const m = ridged(x * 0.045 + 40, z * 0.045);                   // mountain chains
+      const mass = 0.55 + 0.45 * fbm(x * 0.02 + 9, z * 0.02);          // big massifs and passes
+      const side = smooth(2.5, 16, Math.abs(x));                     // flat track in the valley
+      r[c] = Math.pow(m, 1.7) * mass * 8 * side + side * 0.6 + noise(x * 0.5, z * 0.5) * 0.12;
     }
     this.rows.set(g, r);
     if (this.rows.size > ROWS * 3) { for (const key of this.rows.keys()) { if (key < g - ROWS * 2 || key > g + ROWS * 2) this.rows.delete(key); } }
@@ -313,15 +324,16 @@ export class BackgroundFxView {
 
     // ---- terrain: rows fixed to the camera, heights sampled from the moving landscape
     const t = this.travel / DZ, base = Math.floor(t), frac = t - base;
-    const pts = new Float32Array(ROWS * COLS * 2), ok = new Uint8Array(ROWS * COLS), tmp = [0, 0];
+    const pts = new Float32Array(ROWS * COLS * 2), ok = new Uint8Array(ROWS * COLS), hs = new Float32Array(ROWS * COLS), tmp = [0, 0];
     const zs = new Float32Array(ROWS);
     for (let i = 0; i < ROWS; i++) {
       const z = Z0 + (i - frac) * DZ, hr = this.row(base + i);
       zs[i] = z;
-      const near = 0.35 + 0.65 * smooth(Z0, 14, z);
+      const near = 0.26 + 0.74 * smooth(Z0, 30, z);         // low ground near you, peaks rise in the distance
       for (let c = 0; c < COLS; c++) {
         const x = (c - (COLS - 1) / 2) * XS;
         const id = i * COLS + c;
+        hs[id] = hr[c] * near;
         if (P(x, hr[c] * near, z, tmp)) { pts[id * 2] = tmp[0]; pts[id * 2 + 1] = tmp[1]; ok[id] = 1; }
       }
     }
@@ -340,6 +352,16 @@ export class BackgroundFxView {
         const x = pts[id * 2], y = pts[id * 2 + 1];
         if (c > 0 && ok[id - 1]) ctx.lineTo(x, y); else ctx.moveTo(x, y);
         if (ok[nx]) { ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); ctx.moveTo(x, y); }
+      }
+      ctx.stroke();
+      // green: the summits (every segment whose both ends are above PEAK), brighter near the top
+      ctx.strokeStyle = `rgba(${pal.green},${Math.min(0.5, a * 2.6 * pal.ga).toFixed(3)})`;
+      ctx.beginPath();
+      for (let c = 0; c < COLS; c++) {
+        const id = i * COLS + c, nx = id + COLS;
+        if (!ok[id] || hs[id] < PEAK) continue;
+        if (c > 0 && ok[id - 1] && hs[id - 1] >= PEAK) { ctx.moveTo(pts[(id - 1) * 2], pts[(id - 1) * 2 + 1]); ctx.lineTo(pts[id * 2], pts[id * 2 + 1]); }
+        if (ok[nx] && hs[nx] >= PEAK) { ctx.moveTo(pts[id * 2], pts[id * 2 + 1]); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
       }
       ctx.stroke();
       // blue: the two edges of the track, and every 7th contour line (they roll toward you)
