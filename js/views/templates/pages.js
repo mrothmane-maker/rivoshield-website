@@ -22,7 +22,10 @@ export function home(t, { shots = [] } = {}) {
   return `
 <section class="hero" data-hero>
   <div class="hero__media" data-hero-media aria-hidden="true">
-    <img class="hero__poster" src="${CONFIG.heroPoster}" alt="" width="1600" height="900" fetchpriority="high">
+    ${CONFIG.heroClips ? `<img class="hero__poster" alt="" width="1280" height="720" fetchpriority="high" data-hero-poster>
+    <script>(function(){var n=${CONFIG.heroClips},i=Math.floor(Math.random()*n),s=matchMedia('(max-width: 760px)').matches?'-sm':'';window.__rsHeroFirst=i;document.currentScript.previousElementSibling.src='/assets/video/clips/'+String(i+1).padStart(2,'0')+s+'.jpg';})();</script>
+    <noscript><img class="hero__poster" src="/assets/video/clips/01.jpg" alt="" width="1280" height="720"></noscript>`
+      : `<img class="hero__poster" src="${CONFIG.heroPoster}" alt="" width="1600" height="900" fetchpriority="high">`}
   </div>
   <div class="hero__veil"></div>
   <div class="hero__grid" aria-hidden="true"></div>

@@ -38,6 +38,9 @@ export class HeroView {
       return a;
     };
     this.queue = shuffle(-1);
+    // the cover photo (picked in the page, before it appears) is the first frame of this clip: start with it
+    const first0 = window.__rsHeroFirst;
+    if (Number.isInteger(first0) && first0 < n) this.queue = [first0, ...this.queue.filter((x) => x !== first0)];
     this.next = () => { if (!this.queue.length) this.queue = shuffle(this.current); return this.queue.shift(); };
     const make = () => {
       const v = document.createElement('video');
@@ -70,7 +73,7 @@ export class HeroView {
     load(first); load(this.layers[1]);
     first.classList.add('is-front');
     this.video = first; this.current = +first.dataset.clip;
-    first.poster = CONFIG.heroPoster;
+    first.poster = qs('[data-hero-poster]', this.root)?.currentSrc || CONFIG.heroPoster;
     first.addEventListener('playing', () => this.media.classList.add('is-playing'), { once: true });
     first.play().catch(() => {});
   }
