@@ -12,6 +12,8 @@ export default {
     contactTitle: 'Contact & devis | RIVOSHIELD',
     contactDesc: 'Demandez un devis pour une galerie, un pare-choc ou un hard-top pour votre pick-up. Réponse sur WhatsApp.',
     accountTitle: 'Mon compte | RIVOSHIELD',
+    privacyTitle: 'Confidentialité & données | RIVOSHIELD',
+    privacyDesc: 'Ce que RIVOSHIELD collecte quand vous utilisez le site ou vous connectez, et comment supprimer vos données.',
     vehicleTitle: 'Accessoires {vehicle} : galerie, pare-chocs, hard-top | RIVOSHIELD',
     vehicleDesc: 'Galerie de benne, pare-chocs acier et hard-top pour {vehicle} double cabine, fabriqués au Maroc par RIVOSHIELD. Dimensions de benne et compatibilité.',
     productDesc: '{name} pour pick-up : {short} Fabriqué au Maroc par RIVOSHIELD.',
@@ -122,8 +124,16 @@ export default {
   },
   footer: {
     about: 'Galeries de benne, pare-chocs et hard-tops pour pick-up. Conçus sur SolidWorks, fabriqués au Maroc.',
-    products: 'Produits', company: 'Entreprise', contact: 'Contact', rights: 'Tous droits réservés.', top: 'Haut de page',
+    products: 'Produits', company: 'Entreprise', contact: 'Contact', privacy: 'Confidentialité', rights: 'Tous droits réservés.', top: 'Haut de page',
   },
   toast: { added: '{name} ajouté à votre config', removed: '{name} retiré', truck: 'Pick-up choisi : {vehicle}', copied: 'Lien copié', fav: 'Enregistré dans votre compte', unfav: 'Retiré des favoris' },
+  privacy: {
+    label: 'Confidentialité', title: 'Confidentialité & vos données', updated: 'Dernière mise à jour : décembre 2026',
+    h1: 'Ce que nous collectons', p1: 'Quand vous créez un compte ou vous connectez avec Google, Microsoft ou Facebook, nous recevons votre nom, votre adresse e-mail et votre photo de profil. Rien d’autre : ni amis, ni publications, ni contacts. Votre pick-up, votre configuration et vos pièces enregistrées restent dans votre navigateur. Les demandes de devis contiennent ce que vous choisissez de nous envoyer sur WhatsApp ou par e-mail.',
+    h2: 'Pourquoi nous les utilisons', p2: 'Uniquement pour vous connecter, retrouver votre pick-up et votre configuration d’une visite à l’autre, et répondre à vos demandes de devis. Nous ne vendons pas vos données, ne les partageons pas avec des annonceurs et n’envoyons pas de newsletter non demandée.',
+    h3: 'Où elles sont stockées', p3: 'Les comptes sont gérés par Firebase Authentication (Google Cloud). Votre pick-up et votre configuration restent dans le stockage de votre navigateur, sur votre appareil. Nous conservons vos données tant que votre compte existe.',
+    h4: 'Supprimer vos données', p4: 'Envoyez un e-mail à {email} ou un message WhatsApp au {phone} avec l’objet « Supprimer mon compte », depuis l’adresse utilisée pour vous connecter. Nous supprimons votre compte et tout ce qui y est lié sous 30 jours et vous le confirmons. Si vous vous êtes connecté avec Facebook, vous pouvez aussi retirer RIVOSHIELD dans Paramètres Facebook → Applications et sites web. Pour effacer ce qui est stocké sur votre appareil, déconnectez-vous puis effacez les données de ce site dans votre navigateur.',
+    h5: 'Vos droits', p5: 'Conformément à la loi marocaine 09-08 relative à la protection des données personnelles, vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données via les contacts ci-dessus.',
+  },
   notFound: { title: 'Page introuvable', text: 'La piste s’arrête ici. Retour à l’atelier.', home: 'Retour à l’accueil' },
 };

@@ -47,6 +47,7 @@ function pageList() {
     { id: 'builder', path: '/builder.html', file: 'builder.html', nav: 'builder', render: (t) => pages.builder(t), title: (t) => t('meta.builderTitle'), desc: (t) => t('meta.builderDesc'), priority: '0.8' },
     { id: 'about', path: '/about.html', file: 'about.html', nav: 'about', render: (t) => pages.about(t, { shots: SHOTS }), title: (t) => t('meta.aboutTitle'), desc: (t) => t('meta.aboutDesc'), priority: '0.6' },
     { id: 'contact', path: '/contact.html', file: 'contact.html', nav: 'contact', render: (t) => pages.contact(t), title: (t) => t('meta.contactTitle'), desc: (t) => t('meta.contactDesc'), priority: '0.7' },
+    { id: 'privacy', path: '/privacy.html', file: 'privacy.html', nav: '', render: (t) => pages.privacy(t), title: (t) => t('meta.privacyTitle'), desc: (t) => t('meta.privacyDesc'), priority: '0.3' },
     { id: 'account', path: '/account.html', file: 'account.html', nav: '', render: (t) => pages.account(t), title: (t) => t('meta.accountTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
   ];
   return list;

@@ -272,6 +272,18 @@ ${crumbs(t, [[t('nav.contact')]])}
 <section class="section section--raised" id="faq"><div class="container narrow">${sectionHead(t('faq.label'), t('faq.title'))}${faqList(t)}</div></section>`;
 }
 
+export function privacy(t) {
+  const vars = { email: CONFIG.email, phone: CONFIG.whatsappDisplay };
+  return `
+${crumbs(t, [[t('privacy.label')]])}
+<section class="section section--top">
+  <div class="container narrow prose">
+    <header class="page-head"><p class="rs-label">${esc(t('privacy.label'))}</p><h1 class="page-title">${esc(t('privacy.title'))}</h1><p class="section-intro">${esc(t('privacy.updated'))}</p></header>
+    ${[1, 2, 3, 4, 5].map((i) => `<h2${i === 4 ? ' id="delete"' : ''}>${esc(t(`privacy.h${i}`))}</h2><p>${esc(t(`privacy.p${i}`, vars))}</p>`).join('')}
+  </div>
+</section>`;
+}
+
 export function account(t) {
   return `
 <section class="section section--top account-page">

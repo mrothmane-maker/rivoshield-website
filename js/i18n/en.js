@@ -12,6 +12,8 @@ export default {
     contactTitle: 'Contact & quote | RIVOSHIELD',
     contactDesc: 'Ask for a quote for a luggage rack, bumper or canopy for your pickup. Reply on WhatsApp.',
     accountTitle: 'My account | RIVOSHIELD',
+    privacyTitle: 'Privacy & data | RIVOSHIELD',
+    privacyDesc: 'What RIVOSHIELD collects when you use the site or sign in, and how to delete your data.',
     vehicleTitle: '{vehicle} accessories: luggage rack, bumpers, canopy | RIVOSHIELD',
     vehicleDesc: 'Luggage rack, steel bumpers and hard-top canopy for the {vehicle} double cab, built in Morocco by RIVOSHIELD. Load bay sizes and fit.',
     productDesc: '{name} for pickup trucks: {short} Built in Morocco by RIVOSHIELD.',
@@ -122,8 +124,16 @@ export default {
   },
   footer: {
     about: 'Pickup truck luggage racks, bumpers and canopies. Designed in SolidWorks, built in Morocco.',
-    products: 'Products', company: 'Company', contact: 'Contact', rights: 'All rights reserved.', top: 'Back to top',
+    products: 'Products', company: 'Company', contact: 'Contact', privacy: 'Privacy', rights: 'All rights reserved.', top: 'Back to top',
   },
   toast: { added: '{name} added to your setup', removed: '{name} removed', truck: 'Truck set: {vehicle}', copied: 'Link copied', fav: 'Saved to your account', unfav: 'Removed from saved' },
+  privacy: {
+    label: 'Privacy', title: 'Privacy & your data', updated: 'Last updated: December 2026',
+    h1: 'What we collect', p1: 'When you create an account or sign in with Google, Microsoft or Facebook, we receive your name, email address and profile photo. Nothing else: no friends list, no posts, no contacts. Your truck, setup and saved parts are kept in your browser. Quote requests contain what you choose to send us on WhatsApp or by email.',
+    h2: 'Why we use it', p2: 'Only to sign you in, keep your truck and setup between visits, and answer your quote requests. We do not sell your data, share it with advertisers, or send newsletters you did not ask for.',
+    h3: 'Where it is stored', p3: 'Accounts are handled by Firebase Authentication (Google Cloud). Your truck and setup stay in your browser storage on your own device. We keep your data as long as your account exists.',
+    h4: 'Delete your data', p4: 'Send an email to {email} or a WhatsApp message to {phone} with the subject “Delete my account” from the address you signed in with. We delete your account and everything linked to it within 30 days and confirm by reply. If you signed in with Facebook, you can also remove RIVOSHIELD under Facebook Settings → Apps and websites. To clear what is stored on your device, sign out and clear this site’s data in your browser.',
+    h5: 'Your rights', p5: 'Under Moroccan law 09-08 on personal data protection, you can ask to see, correct or delete your data at any time using the contacts above.',
+  },
   notFound: { title: 'Page not found', text: 'This road ends here. Head back to the workshop.', home: 'Back home' },
 };

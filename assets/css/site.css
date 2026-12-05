@@ -754,3 +754,7 @@ body { background: transparent; }
 .section--raised { background: var(--fx-band); }
 .section--blueprint { background-color: var(--fx-band); }
 .site-footer { background: var(--fx-footer); }
+
+/* Privacy / text pages */
+.prose h2 { font-size: 1.25rem; margin: var(--space-6) 0 var(--space-2); scroll-margin-top: 96px; }
+.prose p { color: var(--ink-muted); line-height: 1.7; max-width: 70ch; }

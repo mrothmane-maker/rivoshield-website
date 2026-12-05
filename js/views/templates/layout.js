@@ -158,7 +158,8 @@ export function footer(t, page) {
         <li><a href="${t.url('/about.html')}">${esc(t('nav.workshop'))}</a></li>
         <li><a href="${t.url('/builder.html')}">${esc(t('nav.builder'))}</a></li>
         <li><a href="${t.url('/contact.html#faq')}">FAQ</a></li>
-        <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}</a></li></ul></div>
+        <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}</a></li>
+        <li><a href="${t.url('/privacy.html')}">${esc(t('footer.privacy'))}</a></li></ul></div>
       <div><h3>${esc(t('footer.contact'))}</h3><ul>
         <li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></li>
         <li><a href="mailto:${CONFIG.email}">${icon('mail')} ${esc(CONFIG.email)}</a></li>
