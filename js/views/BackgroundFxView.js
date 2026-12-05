@@ -20,7 +20,7 @@ const PALETTE = {
   dark: { line: '215,215,215', a: 1, blue: 1.15, green: '74,214,120', ga: 1.25 },
   light: { line: '52,44,38', a: 0.9, blue: 0.95, green: '22,140,70', ga: 1.1 },
 };
-const PEAK = 3.1;                 // height above which the wireframe turns green (summits)
+const PEAK = 4.3;                 // height above which the wireframe turns green (summits)
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -355,7 +355,7 @@ export class BackgroundFxView {
       }
       ctx.stroke();
       // green: the summits (every segment whose both ends are above PEAK), brighter near the top
-      ctx.strokeStyle = `rgba(${pal.green},${Math.min(0.5, a * 2.6 * pal.ga).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${pal.green},${Math.min(0.3, a * 1.6 * pal.ga).toFixed(3)})`;
       ctx.beginPath();
       for (let c = 0; c < COLS; c++) {
         const id = i * COLS + c, nx = id + COLS;
