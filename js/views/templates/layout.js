@@ -87,14 +87,14 @@ export function header(t, page) {
     <button type="button" class="icon-btn hdr__burger" data-menu-open aria-label="${esc(t('header.menu'))}" aria-controls="mobile-menu" aria-expanded="false">${icon('menu')}</button>
     ${logo(t)}
     <button type="button" class="hdr__search" data-search-open aria-label="${esc(t('header.searchHint'))}">
-      <span aria-hidden="true"></span>${icon('search')}
+      ${icon('search')}<span aria-hidden="true">${esc(t('header.searchShort'))}</span>
     </button>
     <nav class="hdr__nav" aria-label="Main">
       <ul>${nav.map(([id, href, label, mega]) => `<li><a href="${href}" class="hdr__link${page.nav === id ? ' is-active' : ''}"${page.nav === id ? ' aria-current="page"' : ''}${mega ? ` data-mega-open="${mega}" aria-haspopup="true" aria-expanded="false" aria-controls="mega"` : ''}>${esc(label)}</a></li>`).join('')}</ul>
     </nav>
     <div class="hdr__actions">
       <button type="button" class="garage-chip" data-garage-chip aria-label="${esc(t('header.myTruck'))}">
-        <span class="garage-chip__truck" data-garage-truck aria-hidden="true"></span>
+        <span class="garage-chip__icon" aria-hidden="true">${icon('pickup')}</span>
         <span class="garage-chip__text"><strong data-garage-name>${esc(t('header.chooseTruck'))}</strong></span>
       </button>
       <a class="icon-btn" href="${t.url('/account.html')}" data-account-btn aria-label="${esc(t('header.account'))}">${icon('user')}<span class="icon-btn__dot" data-account-dot hidden></span></a>
@@ -102,7 +102,6 @@ export function header(t, page) {
       <span class="hdr__sep" aria-hidden="true"></span>
       ${langSwitch(t, page, 'hdr__lang')}
       <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('top.theme'))}">${icon('sun')}${icon('moon')}</button>
-      ${btn(t('header.quote'), t.url('/contact.html#quote'), { variant: 'blue', size: 'sm', attrs: 'data-quote-btn' })}
     </div>
   </div>
   ${megaMenu(t)}

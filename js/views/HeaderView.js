@@ -1,5 +1,4 @@
 import { qs, qsa, on, trapFocus } from '../core/dom.js';
-import { renderTruck } from './templates/truck.js';
 import { vehicleName } from '../data/vehicles.js';
 
 /** Sticky header, mega menu, mobile menu and garage chip. */
@@ -17,6 +16,7 @@ export class HeaderView {
     setup.subscribe((_, d) => { this.renderCount(d?.type === 'add'); });
     user.subscribe(() => this.renderUser());
     this.renderGarage(); this.renderCount(); this.renderUser();
+    this.bindOverHero();
   }
 
   bindTheme() {
@@ -68,15 +68,38 @@ export class HeaderView {
     on(menu, 'click', (e) => { if (e.target === menu || e.target.closest('[data-menu-close]')) close(); });
   }
 
+  /**
+   * The bar is 100% transparent at the top of every page (white on the home video).
+   * Once the page scrolls: it slides away going down, and comes back going up with a light glass,
+   * so it never sits unreadable on top of the content.
+   */
+  bindOverHero() {
+    const h = this.header;
+    if (!h) return;
+    const hero = qs('[data-hero]');
+    let last = window.scrollY;
+    const set = () => {
+      const y = window.scrollY, hh = h.offsetHeight;
+      const overHero = !!hero && y < hero.offsetHeight - hh;
+      const busy = h.querySelector('[aria-expanded="true"]');
+      h.classList.toggle('is-over-hero', overHero);
+      h.classList.toggle('is-solid', !overHero && y > 8);
+      if (y > hh * 3 && y > last + 4 && !busy) h.classList.add('is-hidden');
+      else if (y < last - 4 || y <= hh * 3) h.classList.remove('is-hidden');
+      last = y;
+    };
+    window.addEventListener('scroll', set, { passive: true });
+    window.addEventListener('resize', set);
+    set();
+  }
+
   renderGarage(changed) {
     const v = this.garage.vehicle;
     const chip = qs('[data-garage-chip]');
     const name = qs('[data-garage-name]');
-    const truck = qs('[data-garage-truck]');
     if (!chip) return;
     chip.classList.toggle('is-set', !!v);
     name.textContent = v ? vehicleName(v) : this.t('header.chooseTruck');
-    truck.innerHTML = renderTruck({ vehicle: v || undefined, paint: this.garage.currentPaint, parts: v ? this.partsOnTruck() : [], ghost: !v, uid: 'chip', label: '' });
     if (changed) { chip.classList.remove('is-pulse'); void chip.offsetWidth; chip.classList.add('is-pulse'); }
     qsa('[data-mega] [data-vehicle]').forEach((a) => a.classList.toggle('is-current', a.dataset.vehicle === v?.id));
   }

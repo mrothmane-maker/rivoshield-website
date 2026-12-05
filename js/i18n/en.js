@@ -22,7 +22,7 @@ export default {
   nav: { builder: 'Builder', products: 'Products', vehicles: 'Vehicles', workshop: 'Workshop', contact: 'Contact', home: 'Home' },
   top: { quote: 'Where the road ends, the adventure begins', made: 'Designed in SolidWorks · Built in Morocco', reply: 'Reply within the day on WhatsApp', theme: 'Switch dark / light theme', lang: 'Language' },
   header: {
-    search: 'I am looking for', searchHint: 'Search a part, a truck…', noResults: 'Nothing found. Ask us on WhatsApp.',
+    searchShort: 'Search', search: 'I am looking for', searchHint: 'Search a part, a truck…', noResults: 'Nothing found. Ask us on WhatsApp.',
     myTruck: 'My truck', chooseTruck: 'Choose my truck', account: 'Account', setup: 'My setup', quote: 'Quote', menu: 'Menu', close: 'Close',
   },
   mega: {

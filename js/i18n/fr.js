@@ -22,7 +22,7 @@ export default {
   nav: { builder: 'Configurateur', products: 'Produits', vehicles: 'Véhicules', workshop: 'Atelier', contact: 'Contact', home: 'Accueil' },
   top: { quote: "Là où la route s'arrête, l'aventure commence", made: 'Conçu sur SolidWorks · Fabriqué au Maroc', reply: 'Réponse dans la journée sur WhatsApp', theme: 'Thème sombre / clair', lang: 'Langue' },
   header: {
-    search: 'Je cherche', searchHint: 'Une pièce, un pick-up…', noResults: 'Rien trouvé. Demandez-nous sur WhatsApp.',
+    searchShort: 'Rechercher', search: 'Je cherche', searchHint: 'Une pièce, un pick-up…', noResults: 'Rien trouvé. Demandez-nous sur WhatsApp.',
     myTruck: 'Mon pick-up', chooseTruck: 'Choisir mon pick-up', account: 'Compte', setup: 'Ma config', quote: 'Devis', menu: 'Menu', close: 'Fermer',
   },
   mega: {

@@ -34,6 +34,7 @@ export const ICONS = {
   custom: S('<path d="M3.5 20.5V4l16.5 16.5z"/><path d="M7.5 16.5v-4.3l4.3 4.3z"/><path d="M3.5 8h2M3.5 11.5h1.4M3.5 15h2"/>', 'style="stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"'),
   gear: S('<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>'),
   cad: S('<path d="M4 20L20 4M4 4h7M4 4v7M20 20h-7M20 20v-7"/>'),
+  pickup: S('<path d="M1.5 15.5v-4h8.7l2.4-4h5.1l2.3 3.6 2.5.7v3.7"/><path d="M10.2 11.5h9.6M10.2 11.5v4M1.5 15.5h2.3M8.3 15.5h7M19.7 15.5h2.8"/><circle cx="6" cy="15.8" r="2.2"/><circle cx="17.5" cy="15.8" r="2.2"/>'),
   truck: S('<path d="M2 16V9h9l2-4h5l3 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'),
   play: S('<path d="M7 4l13 8-13 8z"/>'),
   pause: S('<path d="M7 4v16M17 4v16"/>'),

@@ -22,7 +22,7 @@ export default {
   nav: { builder: 'المصمم', products: 'المنتجات', vehicles: 'السيارات', workshop: 'الورشة', contact: 'اتصل بنا', home: 'الرئيسية' },
   top: { quote: 'حيث ينتهي الطريق، تبدأ المغامرة', made: 'تصميم على SolidWorks · صناعة مغربية', reply: 'نرد في نفس اليوم عبر واتساب', theme: 'الوضع الداكن / الفاتح', lang: 'اللغة' },
   header: {
-    search: 'أبحث عن', searchHint: 'قطعة، سيارة…', noResults: 'لا نتائج. اسألنا عبر واتساب.',
+    searchShort: 'بحث', search: 'أبحث عن', searchHint: 'قطعة، سيارة…', noResults: 'لا نتائج. اسألنا عبر واتساب.',
     myTruck: 'سيارتي', chooseTruck: 'اختر سيارتي', account: 'الحساب', setup: 'تجهيزي', quote: 'عرض سعر', menu: 'القائمة', close: 'إغلاق',
   },
   mega: {
