@@ -46,7 +46,7 @@ export const CONFIG = {
   // (Authentication > Sign-in method), otherwise its button shows "not turned on yet".
   // 'google' and 'microsoft' and 'facebook' are free. 'apple' needs a paid Apple Developer
   // account (99 USD / year), so it is left out.
-  authProviders: ['google', 'facebook'], // add 'microsoft' once it is set up in Firebase (docs/SIGN-IN-SETUP.md),
+  authProviders: ['google', 'microsoft', 'facebook'],
   // "Email me a sign-in link" (passwordless). Turn on "Email link" under Email/Password in Firebase.
   authEmailLink: true,
 };
