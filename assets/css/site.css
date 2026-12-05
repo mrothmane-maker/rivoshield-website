@@ -435,7 +435,10 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
 .drawer__stage svg { width: 100%; height: auto; }
 .drawer__body { flex: 1; overflow-y: auto; padding: var(--space-3) var(--space-4); }
 .drawer__foot { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
-.drawer__foot .rs-btn { flex: 1; }
+.drawer__foot .rs-btn { flex: 1; min-width: 0; }
+.drawer__foot { padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
+/* phones: the two buttons do not fit side by side; WhatsApp (main action) on top, full width */
+@media (max-width: 560px) { .drawer__foot { flex-direction: column-reverse; } .drawer__foot .rs-btn { width: 100%; flex: none; } }
 .setup-line { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); animation: fadeUp .35s both; }
 .setup-line__thumb { --c: 6px; width: 56px; height: 40px; background: var(--surface-sunken); display: grid; place-items: center; overflow: hidden; color: var(--accent-text);
   clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
