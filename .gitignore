@@ -6,3 +6,7 @@ tools/.work/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Design review evidence
+.jury/
+.shots/
