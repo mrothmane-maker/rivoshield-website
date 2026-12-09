@@ -157,7 +157,7 @@ export function gallery(t, shots = []) {
   return `<div class="gallery" data-gallery>
     <div class="gallery__track" data-gallery-track>${items.map((it, i) => `<figure class="gallery__item rs-chamfer" data-reveal style="--i:${i % 6}">
       <button type="button" data-lightbox="${esc(it.src)}" aria-label="${esc(it.alt)}"><img src="${esc(it.thumb)}" alt="${esc(it.alt)}" loading="lazy" decoding="async" width="640" height="360"></button>
-      <figcaption>${esc(it.tag)}</figcaption></figure>`).join('')}</div>
+      <figcaption><bdi dir="ltr">${esc(it.tag)}</bdi></figcaption></figure>`).join('')}</div>
     <div class="gallery__nav"><button type="button" class="icon-btn" data-gallery-prev aria-label="${esc(t('btn.prev'))}">${icon('chevron')}</button><button type="button" class="icon-btn" data-gallery-next aria-label="${esc(t('btn.next'))}">${icon('chevron')}</button></div>
   </div>`;
 }

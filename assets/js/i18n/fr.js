@@ -99,6 +99,7 @@ export default {
   vehicle: { label: 'Véhicule', title: 'Accessoires {vehicle}', intro: 'Galerie, pare-chocs et hard-top pour {vehicle} double cabine ({years}).', build: 'Configurer ce pick-up', parts: 'Pièces pour ce pick-up', other: 'Autres pick-ups', photoCredit: 'Photo du modèle de série (fond retouché), licence libre :' },
   product: { fitQ: 'Est-ce que ça va sur mon pick-up ?', fitDefault: 'Vérifié sur {list}. Pour les autres pick-ups, nous confirmons les cotes avec vous avant la découpe.', quote: 'Devis sur WhatsApp', label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
   about: {
+    visitLabel: 'Sur place', visitT: 'Passer à l’atelier', visitP: 'Venez voir une pièce avant de commander, ou apportez votre pick-up pour la prise de cotes. Prévenez-nous sur WhatsApp avant de passer.', visitProcess: 'Voir les cinq étapes du plan à la tôle', visitCoords: 'Coordonnées', visitHours: 'Horaires', visitCall: 'Prévenir sur WhatsApp',
     label: 'Atelier', title: 'Conçu sur SolidWorks, fabriqué au Maroc',
     p1: 'RIVOSHIELD fabrique des accessoires en acier pour les pick-ups qui travaillent et voyagent sur les routes, pistes et dunes du Maroc.',
     p2: 'Chaque pièce commence par un modèle 3D dessiné sur le vrai véhicule. Elle est ensuite découpée au laser, pliée, soudée, finie et essayée avant de quitter l’atelier.',

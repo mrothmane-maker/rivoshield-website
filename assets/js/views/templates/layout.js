@@ -170,7 +170,7 @@ export function footer(t, page) {
         <li><a href="mailto:${CONFIG.email}">${icon('mail')} ${esc(CONFIG.email)}</a></li>
         ${CONFIG.instagram ? `<li><a href="${CONFIG.instagram}" target="_blank" rel="noopener">${icon('instagram')} Instagram</a></li>` : ''}
         ${CONFIG.facebook ? `<li><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${icon('facebook')} Facebook</a></li>` : ''}
-        <li><span>${icon('pin')} ${esc(t('contact.where'))} · Maroc</span></li></ul></div>
+        <li><span>${icon('pin')} ${esc(t('contact.where'))} · ${esc(t('hero.where'))}</span></li></ul></div>
     </div>
     <div class="footer__base">
       <span>© ${year} RIVOSHIELD. ${esc(t('footer.rights'))}</span>

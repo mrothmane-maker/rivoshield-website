@@ -99,6 +99,7 @@ export default {
   vehicle: { label: 'Vehicle', title: '{vehicle} accessories', intro: 'Racks, bumpers and canopy for the {vehicle} double cab ({years}).', build: 'Build this truck', parts: 'Parts for this truck', other: 'Other pickups', photoCredit: 'Stock model photo (background edited), free licence:' },
   product: { fitQ: 'Does it fit my truck?', fitDefault: 'Checked on the {list}. For other pickups we confirm the measurements with you before cutting.', quote: 'Quote on WhatsApp', label: 'Product', gallery: 'Gallery', illustration: 'Shown on {vehicle}', related: 'Goes well with', ask: 'Ask about this part', fitOn: 'Fit on my truck' },
   about: {
+    visitLabel: 'In person', visitT: 'Visit the workshop', visitP: 'See a part before you order, or bring your pickup in to be measured. Message us on WhatsApp before you come.', visitProcess: 'See the five steps from drawing to steel', visitCoords: 'Coordinates', visitHours: 'Opening hours', visitCall: 'Message us on WhatsApp',
     label: 'Workshop', title: 'Designed in SolidWorks, built in Morocco',
     p1: 'RIVOSHIELD makes steel accessories for the pickups that work and travel on Moroccan roads, pistes and dunes.',
     p2: 'Each part starts as a 3D model drawn on the real truck. It is then laser-cut, bent, welded, finished and test-fitted before it leaves the workshop.',
