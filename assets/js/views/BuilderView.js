@@ -27,6 +27,8 @@ export class BuilderView {
     this.step = n;
     history.replaceState(null, '', `${location.pathname}${location.search}${n === 3 ? '#send' : n === 2 ? '#parts' : ''}`);
     this.renderStep();
+    // the step content is replaced: move focus to its heading so keyboard and screen-reader users land on it
+    qs('.builder__step > h2', this.panel)?.focus({ preventScroll: true });
     const top = this.root.closest('section').getBoundingClientRect().top + window.scrollY - 120;
     if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
   }
@@ -70,14 +72,14 @@ export class BuilderView {
     let html = '';
     if (this.step === 1) {
       html = `<div class="builder__step">
-        <h2>${esc(t('builder.s1t'))}</h2>
+        <h2 tabindex="-1">${esc(t('builder.s1t'))}</h2>
         <div class="builder__vehicles">${VEHICLES.map((v) => vehicleCard(v, t)).join('')}</div>
         <p class="rs-field-label" style="margin-top:var(--space-4)">${esc(t('builder.colorT'))}</p>
         <div data-builder-swatches></div>
         <div class="builder__nav"><span></span>${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="2"' })}</div>
       </div>`;
     } else if (this.step === 2) {
-      html = `<div class="builder__step"><h2>${esc(t('builder.s2t'))}</h2>
+      html = `<div class="builder__step"><h2 tabindex="-1">${esc(t('builder.s2t'))}</h2>
         ${CATEGORIES.filter((c) => c.id !== 'custom').map((c) => `<div class="builder__group"><h3>${esc(t.pick(c.name))}</h3>
           ${PRODUCTS.filter((p) => p.cat === c.id).map((p) => `<button type="button" class="part-row" data-part-row="${p.id}" aria-pressed="false">
             <span><strong>${esc(t.pick(p.name))}</strong><small>${esc(t(`status.${p.status}`))} · ${esc(t.pick(p.short))}</small></span>
@@ -86,7 +88,7 @@ export class BuilderView {
       </div>`;
     } else {
       const v = this.garage.vehicle;
-      html = `<div class="builder__step"><h2>${esc(t('builder.ready'))}</h2>
+      html = `<div class="builder__step"><h2 tabindex="-1">${esc(t('builder.ready'))}</h2>
         <div class="rs-card rs-fasteners" style="padding:var(--space-4)">
           <p class="rs-label">${esc(t('builder.summary'))}</p>
           <ul class="summary">

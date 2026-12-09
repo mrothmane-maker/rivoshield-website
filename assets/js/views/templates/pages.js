@@ -226,7 +226,7 @@ export function builder(t) {
     </ol>
     <div class="builder" data-builder>
       <div class="builder__stage stage rs-card rs-fasteners">
-        <div class="stage__meta"><span class="rs-label" data-stage-name>${esc(t('builder.pickFirst'))}</span><span class="stage__count" data-stage-count></span></div>
+        <div class="stage__meta" role="status" aria-live="polite"><span class="rs-label" data-stage-name>${esc(t('builder.pickFirst'))}</span><span class="stage__count" data-stage-count></span></div>
         <div class="stage__truck" data-stage-truck>${renderTruck({ vehicle: VEHICLES[0], ghost: true, uid: 'bs', label: '' })}</div>
         <div class="stage__ground" aria-hidden="true"></div>
       </div>

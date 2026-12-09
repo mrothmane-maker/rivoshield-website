@@ -71,9 +71,9 @@ export function productCard(p, t, { lazy = true, h = 3 } = {}) {
 }
 
 export function vehicleCard(v, t, { tag = 'button', href = '' } = {}) {
-  const inner = `<span class="vehicle-card__stage">${vehicleVisual(v, { uid: `vc-${v.id}` })}</span>
+  const inner = `<span class="vehicle-card__stage" aria-hidden="true">${vehicleVisual(v, { uid: `vc-${v.id}` })}</span>
     <span class="vehicle-card__name">${esc(vehicleName(v))}</span>
-    <span class="vehicle-card__years"><bdi dir="ltr">${esc(v.years)}</bdi>${v.fit === 'confirmed' ? ` · <span class="ok">${icon('check')}</span>` : ''}</span>`;
+    <span class="vehicle-card__years"><bdi dir="ltr">${esc(v.years)}</bdi>${v.fit === 'confirmed' ? ` · <span class="ok">${icon('check')}<span class="sr-only">${esc(t('picker.confirmed'))}</span></span>` : ''}</span>`;
   return tag === 'a'
     ? `<a class="vehicle-card" href="${href}" data-vehicle-card="${v.id}" data-reveal>${inner}</a>`
     : `<button type="button" class="vehicle-card" data-vehicle-card="${v.id}" aria-pressed="false" data-reveal>${inner}</button>`;
