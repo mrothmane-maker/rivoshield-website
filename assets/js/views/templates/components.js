@@ -22,7 +22,7 @@ export function partsFor(productIds) {
 }
 
 export const img = (name, alt, { size = '', cls = '', lazy = true, w = 1600, h = 900 } = {}) =>
-  `<img class="${cls}" src="/assets/img/products/${name}${size ? `-${size}` : ''}.jpg" alt="${esc(alt)}" width="${size === 'sm' ? 640 : w}" height="${size === 'sm' ? 360 : h}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+  `<img class="${cls}" src="/assets/img/products/${name}${size ? `-${size}` : ''}.jpg"${size ? '' : ` srcset="/assets/img/products/${name}-sm.jpg 640w, /assets/img/products/${name}-md.jpg 1080w, /assets/img/products/${name}.jpg ${w}w" sizes="(max-width: 760px) calc(100vw - 32px), 50vw"`} alt="${esc(alt)}" width="${size === 'sm' ? 640 : w}" height="${size === 'sm' ? 360 : h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
 // Where each part sits on the 640x260 truck drawing: product cards zoom onto it so ten
 // accessories on the same truck do not read as ten identical pictures.
@@ -158,7 +158,7 @@ export function gallery(t, shots = []) {
     <div class="gallery__track" data-gallery-track>${items.map((it, i) => `<figure class="gallery__item rs-chamfer" data-reveal style="--i:${i % 6}">
       <button type="button" data-lightbox="${esc(it.src)}" aria-label="${esc(it.alt)}"><img src="${esc(it.thumb)}" alt="${esc(it.alt)}" loading="lazy" decoding="async" width="640" height="360"></button>
       <figcaption>${esc(it.tag)}</figcaption></figure>`).join('')}</div>
-    <div class="gallery__nav"><button type="button" class="icon-btn" data-gallery-prev aria-label="Previous">${icon('chevron')}</button><button type="button" class="icon-btn" data-gallery-next aria-label="Next">${icon('chevron')}</button></div>
+    <div class="gallery__nav"><button type="button" class="icon-btn" data-gallery-prev aria-label="${esc(t('btn.prev'))}">${icon('chevron')}</button><button type="button" class="icon-btn" data-gallery-next aria-label="${esc(t('btn.next'))}">${icon('chevron')}</button></div>
   </div>`;
 }
 

@@ -13,7 +13,7 @@ export class ProductPageView {
     // Gallery thumbs
     const main = qs('.pgallery__main img', root);
     qsa('[data-pgallery-thumb]', root).forEach((b) => on(b, 'click', () => {
-      main.src = `/assets/img/products/${b.dataset.pgalleryThumb}.jpg`;
+      { const n = b.dataset.pgalleryThumb; main.srcset = `/assets/img/products/${n}-sm.jpg 640w, /assets/img/products/${n}-md.jpg 1080w, /assets/img/products/${n}.jpg 1600w`; main.src = `/assets/img/products/${n}.jpg`; }
       main.style.animation = 'none'; void main.offsetWidth; main.style.animation = '';
       qsa('[data-pgallery-thumb]', root).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }));

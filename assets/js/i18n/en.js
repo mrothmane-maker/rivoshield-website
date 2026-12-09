@@ -51,7 +51,7 @@ export default {
   status: { available: 'Available', soon: 'Coming soon', request: 'On request' },
   fit: { fits: 'Fits {vehicle}', check: 'Fit confirmed for {vehicle}', made: 'Made to order', requires: 'Needs the luggage rack' },
   price: { onQuote: 'Price on quote' },
-  btn: { add: 'Add to setup', added: 'In setup', remove: 'Remove', view: 'See product', details: 'Details', save: 'Save', saved: 'Saved', back: 'Back', next: 'Next', share: 'Copy link', whatsapp: 'Get my free quote', clear: 'Clear', retry: 'Try again' },
+  btn: { prev: 'Previous', close: 'Close', add: 'Add to setup', added: 'In setup', remove: 'Remove', view: 'See product', details: 'Details', save: 'Save', saved: 'Saved', back: 'Back', next: 'Next', share: 'Copy link', whatsapp: 'Get my free quote', clear: 'Clear', retry: 'Try again' },
   specs: { title: 'Specifications', material: 'Material', finish: 'Finish', load: 'Load', mounting: 'Mounting', weight: 'Weight', leadTime: 'Lead time', fits: 'Fits', toConfirm: 'To confirm' },
   proof: {
     label: 'Built right', title: 'Numbers we stand behind',

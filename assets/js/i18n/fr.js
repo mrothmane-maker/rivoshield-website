@@ -51,7 +51,7 @@ export default {
   status: { available: 'Disponible', soon: 'Bientôt', request: 'Sur demande' },
   fit: { fits: 'Compatible {vehicle}', check: 'Compatibilité {vehicle} confirmée avant fabrication', made: 'Fabriqué sur commande', requires: 'Se monte sur la galerie' },
   price: { onQuote: 'Prix sur devis' },
-  btn: { add: 'Ajouter', added: 'Ajouté', remove: 'Retirer', view: 'Voir le produit', details: 'Détails', save: 'Enregistrer', saved: 'Enregistré', back: 'Retour', next: 'Suivant', share: 'Copier le lien', whatsapp: 'Recevoir mon devis gratuit', clear: 'Effacer', retry: 'Réessayer' },
+  btn: { prev: 'Précédent', close: 'Fermer', add: 'Ajouter', added: 'Ajouté', remove: 'Retirer', view: 'Voir le produit', details: 'Détails', save: 'Enregistrer', saved: 'Enregistré', back: 'Retour', next: 'Suivant', share: 'Copier le lien', whatsapp: 'Recevoir mon devis gratuit', clear: 'Effacer', retry: 'Réessayer' },
   specs: { title: 'Caractéristiques', material: 'Matériau', finish: 'Finition', load: 'Charge', mounting: 'Fixation', weight: 'Poids', leadTime: 'Délai', fits: 'Compatible', toConfirm: 'À confirmer' },
   proof: {
     label: 'Bien construit', title: 'Des chiffres vérifiables',

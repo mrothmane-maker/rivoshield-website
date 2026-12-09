@@ -16,7 +16,7 @@ export class GalleryView {
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.innerHTML = `<img alt=""><button type="button" class="icon-btn" aria-label="Close">${icon('close')}</button>`;
+    box.innerHTML = `<img alt=""><button type="button" class="icon-btn" aria-label="${({ fr: 'Fermer', en: 'Close', ar: 'إغلاق' })[document.documentElement.lang] || 'Close'}">${icon('close')}</button>`;
     const im = box.querySelector('img'); im.src = src; im.alt = alt;
     document.body.appendChild(box);
     const close = () => { release(); box.remove(); };
