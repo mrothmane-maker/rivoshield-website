@@ -70,8 +70,8 @@ export function productCard(p, t, { lazy = true, h = 3 } = {}) {
 </article>`;
 }
 
-export function vehicleCard(v, t, { tag = 'button', href = '' } = {}) {
-  const inner = `<span class="vehicle-card__stage" aria-hidden="true">${vehicleVisual(v, { uid: `vc-${v.id}` })}</span>
+export function vehicleCard(v, t, { tag = 'button', href = '', lazy = true, priority = false } = {}) {
+  const inner = `<span class="vehicle-card__stage" aria-hidden="true">${vehicleVisual(v, { uid: `vc-${v.id}`, lazy, priority })}</span>
     <span class="vehicle-card__name">${esc(vehicleName(v))}</span>
     <span class="vehicle-card__years"><bdi dir="ltr">${esc(v.years)}</bdi>${v.fit === 'confirmed' ? ` · <span class="ok">${icon('check')}<span class="sr-only">${esc(t('picker.confirmed'))}</span></span>` : ''}</span>`;
   return tag === 'a'
@@ -196,4 +196,15 @@ export function quoteSection(t) {
     ${quoteForm(t)}
   </div>
 </section>`;
+}
+
+/** Builder step 1 (truck + paint). Rendered into the page at build time and again by BuilderView. */
+export function builderStep1(t) {
+  return `<div class="builder__step">
+        <h2 tabindex="-1">${esc(t('builder.s1t'))}</h2>
+        <div class="builder__vehicles">${VEHICLES.map((v, i) => vehicleCard(v, t, { lazy: i > 5, priority: i < 2 })).join('')}</div>
+        <p class="rs-field-label" style="margin-top:var(--space-4)">${esc(t('builder.colorT'))}</p>
+        <div data-builder-swatches></div>
+        <div class="builder__nav"><span></span>${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="2"' })}</div>
+      </div>`;
 }

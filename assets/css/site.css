@@ -190,9 +190,10 @@ button { font: inherit; color: inherit; }
 .lead { font-size: 19px; line-height: 30px; }
 .note { display: flex; align-items: center; gap: 8px; color: var(--accent-text); font: 600 14px/20px var(--font-tech); letter-spacing: .04em; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: var(--space-4) 0 0; font: 500 13px/18px var(--font-tech); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.crumbs li { display: inline-flex; align-items: center; }
 .crumbs li + li::before { content: "/"; margin-inline-end: 6px; color: var(--border-strong); }
-.crumbs a { color: var(--ink-muted); text-decoration: none; }
-.crumbs a:hover { color: var(--accent-text); }
+.crumbs a { display: inline-block; padding: 4px 0; color: var(--ink-muted); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 2px) / 0% 1.5px no-repeat; transition: background-size .3s var(--ease-cut), color .2s; }
+.crumbs a:hover { color: var(--ink); background-size: 100% 1.5px; }
 .crumbs [aria-current] { color: var(--ink); }
 
 /* ---------- Hero: the plate around the headline is laser-cut on arrival ---------- */
@@ -221,6 +222,7 @@ button { font: inherit; color: inherit; }
 .hero__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(42px, 6.4vw, 92px); line-height: .94; letter-spacing: -0.03em; max-width: 13ch; margin: var(--space-3) auto 0; text-wrap: balance; }
 .hero__sub { font: 400 18px/28px var(--font-sans); max-width: 620px; margin: var(--space-4) auto var(--space-5); color: rgba(255,255,255,.9); text-wrap: pretty; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+.about-grid .hero__ctas, .vehicle-hero .hero__ctas { justify-content: flex-start; margin-top: var(--space-5); }
 .hero__foot { position: absolute; left: 0; right: 0; bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 500 12px/16px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); }
 .hero__coord { font-variant-numeric: tabular-nums; }
 .hero__caption { margin-inline-end: auto; }
@@ -624,8 +626,10 @@ a.set-row:hover, button.set-row:hover { background: color-mix(in srgb, var(--ink
 .stepper { display: flex; gap: var(--space-3); list-style: none; margin: 0 0 var(--space-4); padding: 0; counter-reset: s; }
 .stepper li { flex: 1; position: relative; }
 .stepper li + li::before { content: ""; position: absolute; top: 22px; inset-inline-start: calc(-1 * var(--space-3)); width: var(--space-3); border-top: 1.5px dashed var(--border-strong); }
-.stepper button { width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); background: var(--surface-raised); border: 0; border-bottom: 3px solid var(--border); cursor: pointer; font: 600 14px/20px var(--font-tech); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); transition: border-color .3s, color .3s; }
-.stepper__num { --c: 6px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--surface-sunken); font-weight: 600; }
+.stepper button { width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); background: var(--surface-raised); border: 0; border-bottom: 3px solid var(--border); cursor: pointer; font: 600 14px/20px var(--font-tech); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); transition: border-color .3s, color .3s, background-size .35s var(--ease-cut); background-image: linear-gradient(var(--brand-brown), var(--brand-brown)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 3px; }
+.stepper button:hover { color: var(--ink); background-size: 100% 3px; }
+.stepper__num { --c: 6px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--surface-sunken); font-weight: 600; transition: translate .25s var(--ease-settle); }
+.stepper button:hover .stepper__num { translate: 0 -2px; }
 .stepper button[aria-current] { color: var(--ink); border-bottom-color: var(--brand-brown); }
 .stepper button[aria-current] .stepper__num { background: var(--brown-ui); color: #fff; }
 .stepper button.is-done .stepper__num { background: var(--brand-tint); color: var(--success); }
@@ -767,6 +771,8 @@ html.motion-alive .rs-pending { animation-play-state: paused; }
   .hero__title { font-size: clamp(38px, 11vw, 46px); line-height: .98; }
   .hero__sub { font-size: 16px; line-height: 24px; margin: var(--space-3) auto var(--space-4); }
   .hero__ctas { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero__label > span:last-child { display: block; margin-top: 6px; }
+  .hero__label-sep { display: none; }
   .hero__caption { display: none; }
   .vehicle-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
   .vehicle-card { padding: var(--space-2); }

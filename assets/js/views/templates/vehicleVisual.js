@@ -24,10 +24,10 @@ export function brandMark(v, cls = '') {
  * size: '' (1200x900) or 'sm' (600x450); photos are B&W on a black studio, baked in. lazy: lazy-load below the fold.
  * withBrand: draw the logo top right. Extra attributes go on the wrapper.
  */
-export function vehicleVisual(v, { size = 'sm', lazy = true, withBrand = true, uid = '', cls = '' } = {}) {
+export function vehicleVisual(v, { size = 'sm', lazy = true, withBrand = true, uid = '', cls = '', priority = false } = {}) {
   const name = vehicleName(v);
   const media = v && v.photo
-    ? `<img class="vstudio__img" src="${vehiclePhoto(v, size)}" alt="${escA(name)}" width="${size === 'sm' ? 600 : 1200}" height="${size === 'sm' ? 450 : 900}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`
+    ? `<img class="vstudio__img" src="${vehiclePhoto(v, size)}" alt="${escA(name)}" width="${size === 'sm' ? 600 : 1200}" height="${size === 'sm' ? 450 : 900}"${lazy ? ' loading="lazy" decoding="async"' : ''}${priority ? ' fetchpriority="high"' : ''}>`
     : `<span class="vstudio__svg">${renderTruck({ vehicle: v, uid: uid || `vv-${v?.id}`, label: name })}</span>`;
   return `<span class="vstudio ${cls}">${media}${withBrand ? brandMark(v, 'vstudio__brand') : ''}</span>`;
 }

@@ -6,7 +6,7 @@ import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
 import { esc, btn, sectionHead } from './layout.js';
-import { productCard, vehicleCard, proofStrip, processSteps, processDrawing, cutFrame, faqList, gallery, quoteSection, quoteForm, specTable, statusChip, img, partsFor, paintSwatches } from './components.js';
+import { productCard, vehicleCard, proofStrip, processSteps, processDrawing, cutFrame, faqList, gallery, quoteSection, quoteForm, specTable, statusChip, img, partsFor, paintSwatches, builderStep1 } from './components.js';
 
 const HERO_PARTS = ['rack', 'frontBumper', 'rearBumper', 'lightbar'];
 
@@ -30,7 +30,7 @@ export function home(t, { shots = [] } = {}) {
   <div class="container hero__inner">
     <div class="hero__plate" data-cut="hero">
       ${cutFrame('hero')}
-      <p class="rs-label hero__label">${esc(t('hero.label'))}</p>
+      <p class="rs-label hero__label">${t('hero.label').split(' · ').map((x) => `<span>${esc(x)}</span>`).join('<span class="hero__label-sep" aria-hidden="true"> · </span>')}</p>
       <h1 class="hero__title">${esc(t('hero.title'))}</h1>
       <p class="hero__sub">${esc(t('hero.sub'))}</p>
       <div class="hero__ctas">
@@ -212,7 +212,7 @@ export function vehiclesIndex(t) {
 ${crumbs(t, [[t('nav.vehicles')]])}
 <section class="section section--top"><div class="container">
   <header class="page-head" data-reveal><p class="rs-label">${esc(t('nav.vehicles'))}</p><h1 class="page-title">${esc(t('mega.byVehicle'))}</h1><p class="section-intro">${esc(t('picker.intro'))}</p></header>
-  <div class="vehicle-grid">${VEHICLES.map((v) => vehicleCard(v, t, { tag: 'a', href: t.url(`/vehicles/${v.id}.html`) })).join('')}</div>
+  <div class="vehicle-grid">${VEHICLES.map((v, i) => vehicleCard(v, t, { tag: 'a', href: t.url(`/vehicles/${v.id}.html`), lazy: i > 3, priority: i < 2 })).join('')}</div>
 </div></section>`;
 }
 
@@ -230,9 +230,7 @@ export function builder(t) {
         <div class="stage__truck" data-stage-truck>${renderTruck({ vehicle: VEHICLES[0], ghost: true, uid: 'bs', label: '' })}</div>
         <div class="stage__ground" aria-hidden="true"></div>
       </div>
-      <div class="builder__panel" data-builder-panel>
-        <noscript><p>${esc(t('builder.pickFirst'))}</p></noscript>
-      </div>
+      <div class="builder__panel" data-builder-panel>${builderStep1(t)}</div>
     </div>
   </div>
 </section>`;

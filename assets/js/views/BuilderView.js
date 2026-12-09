@@ -4,7 +4,7 @@ import { VEHICLES, vehicleName, PAINTS } from '../data/vehicles.js';
 import { PRODUCTS, CATEGORIES, productById, formatPrice } from '../data/products.js';
 import { icon } from './templates/icons.js';
 import { esc, btn } from './templates/layout.js';
-import { vehicleCard, paintSwatches, partsFor, quoteForm } from './templates/components.js';
+import { paintSwatches, partsFor, quoteForm, builderStep1 } from './templates/components.js';
 
 /** Three-step builder: truck → parts → send. The truck on the left follows every choice. */
 export class BuilderView {
@@ -71,13 +71,9 @@ export class BuilderView {
     this.renderStepButtons();
     let html = '';
     if (this.step === 1) {
-      html = `<div class="builder__step">
-        <h2 tabindex="-1">${esc(t('builder.s1t'))}</h2>
-        <div class="builder__vehicles">${VEHICLES.map((v) => vehicleCard(v, t)).join('')}</div>
-        <p class="rs-field-label" style="margin-top:var(--space-4)">${esc(t('builder.colorT'))}</p>
-        <div data-builder-swatches></div>
-        <div class="builder__nav"><span></span>${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="2"' })}</div>
-      </div>`;
+      // the page already holds step 1 from the build: keep those nodes (no second paint of the photos)
+      if (!this.rendered && qs('.builder__step', this.panel)) { this.rendered = true; this.syncStep1(); return; }
+      html = builderStep1(t);
     } else if (this.step === 2) {
       html = `<div class="builder__step"><h2 tabindex="-1">${esc(t('builder.s2t'))}</h2>
         ${CATEGORIES.filter((c) => c.id !== 'custom').map((c) => `<div class="builder__group"><h3>${esc(t.pick(c.name))}</h3>
@@ -105,6 +101,7 @@ export class BuilderView {
         <div class="builder__nav">${btn(t('btn.back'), '', { variant: 'outline', size: 'sm', attrs: 'data-go="2"' })}<span></span></div>
       </div>`;
     }
+    this.rendered = true;
     this.panel.innerHTML = html;
     if (this.step === 1) this.syncStep1();
     if (this.step === 2) this.syncStep2();
