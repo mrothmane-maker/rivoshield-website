@@ -92,6 +92,7 @@ export default {
   },
   collections: {
     label: 'Catalogue', title: 'All products', intro: 'Racks, bumpers, canopies and add-ons. Filter by your truck.',
+    filterBtn: 'Filter',
     filters: 'Filters', vehicle: 'Pickup', anyVehicle: 'All pickups', category: 'Range', interest: 'Use', status: 'Availability',
     all: 'All', sort: 'Sort', sortFeatured: 'Featured', sortName: 'Name, A to Z', sortStatus: 'Available first',
     results: '{n} products', none: 'No product matches. Clear the filters or ask us on WhatsApp.',

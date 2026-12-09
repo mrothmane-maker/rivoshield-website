@@ -2,6 +2,7 @@
 const S = (d, extra = '') => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" ${extra}>${d}</svg>`;
 
 export const ICONS = {
+  sliders: S('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><rect x="14" y="4.5" width="4" height="5"/><rect x="8" y="14.5" width="4" height="5"/>'),
   search: S('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
   user: S('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1.5C4 16.5 7.5 14 12 14s8 2.5 8 5.5V21"/>'),
   bag: S('<path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),

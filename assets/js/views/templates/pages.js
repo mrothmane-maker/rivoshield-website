@@ -98,7 +98,8 @@ ${crumbs(t, c ? [[t('collections.title'), t.url('/collections.html')], [title]] 
   <div class="container">
     <header class="page-head" data-reveal><p class="rs-label">${esc(t('collections.label'))}</p><h1 class="page-title">${esc(title)}</h1><p class="section-intro">${esc(t('collections.intro'))}</p></header>
     <div class="shop" data-shop data-preset-cat="${cat || ''}">
-      <aside class="shop__filters rs-card rs-fasteners" data-filters aria-label="${esc(t('collections.filters'))}">
+      <button type="button" class="shop__toggle rs-btn rs-btn--outline rs-btn--sm" data-filters-toggle aria-expanded="false" aria-controls="shop-filters">${icon('sliders')}<span data-filters-label>${esc(t('collections.filterBtn'))}</span></button>
+      <aside class="shop__filters rs-card rs-fasteners" id="shop-filters" data-filters aria-label="${esc(t('collections.filters'))}">
         <div class="field"><label class="rs-field-label" for="f-vehicle">${esc(t('collections.vehicle'))}</label>
           <select class="rs-input" id="f-vehicle" data-filter="vehicle"><option value="">${esc(t('collections.anyVehicle'))}</option>${VEHICLES.map((v) => `<option value="${v.id}">${esc(vehicleName(v))}</option>`).join('')}</select></div>
         <fieldset class="field"><legend class="rs-field-label">${esc(t('collections.category'))}</legend><div class="chip-radios">
@@ -225,8 +226,8 @@ export function builder(t) {
       ${[1, 2, 3].map((i) => `<li><button type="button" data-step-btn="${i}"${i === 1 ? ' aria-current="step"' : ''}><span class="stepper__num rs-chamfer">${i}</span><span>${esc(t(`builder.s${i}`))}</span></button></li>`).join('')}
     </ol>
     <div class="builder" data-builder>
-      <div class="builder__stage stage rs-card rs-fasteners">
-        <div class="stage__meta" role="status" aria-live="polite"><span class="rs-label" data-stage-name>${esc(t('builder.pickFirst'))}</span><span class="stage__count" data-stage-count></span></div>
+      <div class="builder__stage stage rs-card rs-fasteners" data-stage>
+        <div class="stage__meta"><span class="stage__photo" data-stage-photo aria-hidden="true"></span><span class="rs-label" data-stage-name role="status" aria-live="polite">${esc(t('builder.pickFirst'))}</span><span class="stage__count" data-stage-count></span></div>
         <div class="stage__truck" data-stage-truck>${renderTruck({ vehicle: VEHICLES[0], ghost: true, uid: 'bs', label: '' })}</div>
         <div class="stage__ground" aria-hidden="true"></div>
       </div>

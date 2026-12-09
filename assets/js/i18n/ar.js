@@ -92,6 +92,7 @@ export default {
   },
   collections: {
     label: 'الكتالوج', title: 'كل المنتجات', intro: 'حمالات ومصدات وأغطية وإضافات. صفِّ حسب سيارتك.',
+    filterBtn: 'تصفية',
     filters: 'التصفية', vehicle: 'السيارة', anyVehicle: 'كل السيارات', category: 'الفئة', interest: 'الاستعمال', status: 'التوفر',
     all: 'الكل', sort: 'ترتيب', sortFeatured: 'المميزة', sortName: 'الاسم', sortStatus: 'المتوفر أولاً',
     results: '{n} منتجات', none: 'لا توجد منتجات. امسح التصفية أو اسألنا عبر واتساب.',

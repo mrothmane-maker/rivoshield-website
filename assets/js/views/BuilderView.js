@@ -5,6 +5,7 @@ import { PRODUCTS, CATEGORIES, productById, formatPrice } from '../data/products
 import { icon } from './templates/icons.js';
 import { esc, btn } from './templates/layout.js';
 import { paintSwatches, partsFor, quoteForm, builderStep1 } from './templates/components.js';
+import { vehicleVisual } from './templates/vehicleVisual.js';
 
 /** Three-step builder: truck → parts → send. The truck on the left follows every choice. */
 export class BuilderView {
@@ -56,6 +57,10 @@ export class BuilderView {
     const v = this.garage.vehicle;
     const { t } = this;
     mountTruck(this.stageTruck, { vehicle: v || VEHICLES[0], paint: this.garage.currentPaint, parts: v ? partsFor(this.setup.items) : [], ghost: !v, uid: 'bs', drive: drive && !!v ? true : 'auto', label: v ? vehicleName(v) : '' });
+    const stage = qs('[data-stage]', this.root);
+    stage?.classList.toggle('has-vehicle', !!v);
+    const photo = qs('[data-stage-photo]', this.root);
+    if (photo && photo.dataset.v !== (v?.id || '')) { photo.dataset.v = v?.id || ''; photo.innerHTML = v ? vehicleVisual(v, { size: 'sm', lazy: false, withBrand: true }) : ''; }
     qs('[data-stage-name]', this.root).textContent = v ? `${vehicleName(v)} · ${t.pick(PAINTS[this.garage.currentPaint]?.label)}` : t('builder.pickFirst');
     qs('[data-stage-count]', this.root).textContent = v ? t('rail.parts_n', { n: this.setup.count }) : '';
   }

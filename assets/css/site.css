@@ -268,6 +268,12 @@ button { font: inherit; color: inherit; }
 .stage__truck svg { width: 100%; height: auto; }
 .stage__ground { height: 2px; margin: -6px 6% 0; border-top: 1.5px dashed var(--border-strong); }
 .stage__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.stage__meta [data-stage-name] { flex: 1; min-width: 0; }
+.stage__photo { display: none; width: 112px; flex: none; }
+.has-vehicle .stage__photo { display: block; animation: stepIn .45s cubic-bezier(.2,.7,.2,1); }
+.stage__photo .vstudio { --c: 10px; display: block; aspect-ratio: 4 / 3; clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.stage__photo .vstudio__brand { transform: scale(.6); transform-origin: top right; }
+.shop__toggle { display: none; }
 .stage__count { font: 600 13px/16px var(--font-tech); letter-spacing: .1em; color: var(--ink-muted); text-transform: uppercase; }
 .is-driving .rs-truck { animation: driveIn 1.4s cubic-bezier(.2,.75,.25,1) both; }
 .is-driving .rs-wheel { animation: spin .7s linear 2 both; }
@@ -437,11 +443,11 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
 .chip-checks, .chip-radios { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-check { position: relative; cursor: pointer; }
 .chip-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.chip-check .rs-chip { min-height: 36px; padding: 8px 12px; transition: background-color .2s; }
+.chip-check .rs-chip { min-height: 36px; padding: 8px 12px; transition: background-color .2s, color .2s, translate .25s var(--ease-settle); }
 .chip-check input:checked + .rs-chip { background: var(--brown-ui); color: #fff; }
 .chip-check input:focus-visible + .rs-chip { outline: 3px solid var(--blue-text); outline-offset: 2px; }
-.chip-check:hover .rs-chip { background: var(--border); }
-.chip-check input:checked:hover + .rs-chip { background: var(--brown-ui-hover); }
+.chip-check:hover .rs-chip { background: var(--brand-tint); color: var(--ink); translate: 0 -2px; }
+.chip-check input:checked:hover + .rs-chip { background: var(--brown-ui-hover); color: #fff; }
 .quote-form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .quote-form__reassure { margin: 0; color: var(--ink-muted); font-size: 14px; }
 .quote-form__feedback .notice { padding: var(--space-3); background: var(--brand-tint); border-inline-start: 3px solid var(--success); }
@@ -643,13 +649,16 @@ a.set-row:hover, button.set-row:hover { background: color-mix(in srgb, var(--ink
 .stepper { display: flex; gap: var(--space-3); list-style: none; margin: 0 0 var(--space-4); padding: 0; counter-reset: s; }
 .stepper li { flex: 1; position: relative; }
 .stepper li + li::before { content: ""; position: absolute; top: 22px; inset-inline-start: calc(-1 * var(--space-3)); width: var(--space-3); border-top: 1.5px dashed var(--border-strong); }
-.stepper button { width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); background: var(--surface-raised); border: 0; border-bottom: 3px solid var(--border); cursor: pointer; font: 600 14px/20px var(--font-tech); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); transition: border-color .3s, color .3s, background-size .35s var(--ease-cut); background-image: linear-gradient(var(--brand-brown), var(--brand-brown)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 3px; }
-.stepper button:hover { color: var(--ink); background-size: 100% 3px; }
+.stepper button { --c: 8px; width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); background: var(--surface-raised); border: 0; border-bottom: 3px solid var(--border); cursor: pointer; font: 600 14px/20px var(--font-tech); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); transition: border-color .3s, color .3s, background-color .3s, background-size .35s var(--ease-cut); background-image: linear-gradient(var(--brand-brown), var(--brand-brown)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 3px; }
+.stepper button:hover { color: var(--ink); background-size: 100% 3px; background-color: var(--surface-sunken); }
+.stepper button[aria-current]:hover .stepper__num { background: var(--brown-ui-hover); }
 .stepper__num { --c: 6px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--surface-sunken); font-weight: 600; transition: translate .25s var(--ease-settle); }
 .stepper button:hover .stepper__num { translate: 0 -2px; }
 .stepper button[aria-current] { color: var(--ink); border-bottom-color: var(--brand-brown); }
 .stepper button[aria-current] .stepper__num { background: var(--brown-ui); color: #fff; }
 .stepper button.is-done .stepper__num { background: var(--brand-tint); color: var(--success); }
+.stepper button[aria-current] .stepper__num { background: var(--brown-ui); color: #fff; }
+.stepper button[aria-current]:hover .stepper__num { background: var(--brown-ui-hover); }
 .builder { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--space-5); align-items: start; }
 .builder__stage { position: sticky; top: 96px; padding: var(--space-4); }
 .builder__stage .stage__truck { padding: var(--space-4) 0 0; min-height: 240px; display: grid; align-items: end; }
@@ -730,7 +739,8 @@ html.motion-alive .rs-pending { animation-play-state: paused; }
   .hdr__link { font-size: 15px; }
   .hdr { gap: var(--space-3); }
   .hdr__search { min-width: 0; width: 44px; height: 44px; flex: none; padding: 0; justify-content: center; box-shadow: none; }
-  .hdr__search:hover { box-shadow: none; }
+  .hdr__search:hover { box-shadow: none; background: var(--brand-tint); }
+  .hdr__search { --c: 8px; clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); transition: background-color .2s; }
   .hdr__search .ico { margin: 0; width: 22px; height: 22px; }
   .hdr__search span, .hdr__search kbd { display: none; }
   .garage-chip__text small { display: none; }
@@ -812,6 +822,13 @@ html.motion-alive .rs-pending { animation-play-state: paused; }
   .builder__stage .stage__truck { height: 64px; }
   .builder__stage .stage__truck svg { width: 100%; height: 100%; }
   .builder__stage .stage__ground { display: none; }
+  .builder__stage:not(.has-vehicle) { grid-template-columns: 1fr; padding-block: 10px; }
+  .builder__stage:not(.has-vehicle) .stage__truck { display: none; }
+  .builder__stage .stage__photo { display: none; }
+  .builder__vehicles { scroll-margin-top: 140px; }
+  .shop__toggle { display: inline-flex; justify-self: start; }
+  .shop__filters { display: none; }
+  .shop__filters.is-open { display: grid; }
 }
 
 @media (prefers-reduced-motion: reduce) {

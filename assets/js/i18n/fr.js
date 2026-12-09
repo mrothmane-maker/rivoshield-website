@@ -92,6 +92,7 @@ export default {
   },
   collections: {
     label: 'Catalogue', title: 'Tous les produits', intro: 'Galeries, pare-chocs, hard-tops et accessoires. Filtrez par pick-up.',
+    filterBtn: 'Filtrer',
     filters: 'Filtres', vehicle: 'Pick-up', anyVehicle: 'Tous les pick-ups', category: 'Gamme', interest: 'Usage', status: 'Disponibilité',
     all: 'Tout', sort: 'Trier', sortFeatured: 'En avant', sortName: 'Nom de A à Z', sortStatus: 'Disponibles d’abord',
     results: '{n} produits', none: 'Aucun produit. Effacez les filtres ou demandez-nous sur WhatsApp.',

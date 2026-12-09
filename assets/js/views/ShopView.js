@@ -24,8 +24,23 @@ export class ShopView {
       qsa('[data-filter]', root).forEach((el) => { if (el.type === 'radio') el.checked = el.value === ''; else if (el.dataset.filter !== 'vehicle' && el.dataset.filter !== 'sort') el.value = ''; });
       this.apply(true);
     });
+    this.toggle = qs('[data-filters-toggle]', root);
+    this.filters = qs('[data-filters]', root);
+    on(this.toggle, 'click', () => {
+      const open = this.toggle.getAttribute('aria-expanded') !== 'true';
+      this.toggle.setAttribute('aria-expanded', String(open));
+      this.filters.classList.toggle('is-open', open);
+      if (open) qs('select, input', this.filters)?.focus({ preventScroll: true });
+    });
     garage.subscribe(() => { const sel = qs('[data-filter="vehicle"]', root); if (sel && garage.vehicleId) sel.value = garage.vehicleId; });
     this.apply(false);
+  }
+  updateToggle() {
+    const label = qs('[data-filters-label]', this.root);
+    if (!label) return;
+    const v = this.values();
+    const n = ['vehicle', 'cat', 'interest', 'status'].filter((k) => v[k]).length;
+    label.textContent = n ? `${this.t('collections.filterBtn')} (${n})` : this.t('collections.filterBtn');
   }
   values() {
     const v = {};
@@ -39,6 +54,7 @@ export class ShopView {
     this.apply(true);
   }
   apply(animate) {
+    this.updateToggle?.();
     const f = this.values();
     const list = CatalogModel.filter(f, this.t);
     const ids = new Set(list.map((p) => p.id));

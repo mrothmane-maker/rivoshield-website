@@ -33,10 +33,10 @@
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
   <link rel="preload" href="/assets/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxgnayyw">
-  <link rel="stylesheet" href="/assets/css/components.css?v=mxgnayyw">
-  <link rel="stylesheet" href="/assets/css/site.css?v=mxgnayyw">
-  <link rel="modulepreload" href="/assets/js/app.js?v=mxgnayyw">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxgoqm22">
+  <link rel="stylesheet" href="/assets/css/components.css?v=mxgoqm22">
+  <link rel="stylesheet" href="/assets/css/site.css?v=mxgoqm22">
+  <link rel="modulepreload" href="/assets/js/app.js?v=mxgoqm22">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://rivoshield.com/#org","name":"RIVOSHIELD","url":"https://rivoshield.com","logo":"https://rivoshield.com/assets/img/logo/rivoshield-logo-light-bg.png","description":"Pickup truck luggage racks, bumpers and canopies. Designed in SolidWorks, built in Morocco.","contactPoint":{"@type":"ContactPoint","telephone":"+212625028762","contactType":"sales","areaServed":"MA","availableLanguage":["fr","ar","en"]},"sameAs":["https://www.instagram.com/rivoshield","https://www.facebook.com/profile.php?id=61575867934991"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rivoshield.com/en/"},{"@type":"ListItem","position":2,"name":"Hard-top canopies","item":"https://rivoshield.com/en/canopies.html"}]}]}</script>
 </head>
 <body data-page="collections" data-cat="canopies" id="top">
@@ -155,7 +155,8 @@
   <div class="container">
     <header class="page-head" data-reveal><p class="rs-label">Catalogue</p><h1 class="page-title">Hard-top canopies</h1><p class="section-intro">Racks, bumpers, canopies and add-ons. Filter by your truck.</p></header>
     <div class="shop" data-shop data-preset-cat="canopies">
-      <aside class="shop__filters rs-card rs-fasteners" data-filters aria-label="Filters">
+      <button type="button" class="shop__toggle rs-btn rs-btn--outline rs-btn--sm" data-filters-toggle aria-expanded="false" aria-controls="shop-filters"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" ><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><rect x="14" y="4.5" width="4" height="5"/><rect x="8" y="14.5" width="4" height="5"/></svg><span data-filters-label>Filter</span></button>
+      <aside class="shop__filters rs-card rs-fasteners" id="shop-filters" data-filters aria-label="Filters">
         <div class="field"><label class="rs-field-label" for="f-vehicle">Pickup</label>
           <select class="rs-input" id="f-vehicle" data-filter="vehicle"><option value="">All pickups</option><option value="toyota-hilux">Toyota Hilux</option><option value="toyota-lc79">Toyota Land Cruiser 79</option><option value="ford-ranger">Ford Ranger</option><option value="isuzu-dmax">Isuzu D-Max</option><option value="mitsubishi-l200">Mitsubishi L200 / Triton</option><option value="nissan-navara">Nissan Navara</option><option value="volkswagen-amarok">Volkswagen Amarok</option><option value="mazda-bt50">Mazda BT-50</option><option value="peugeot-landtrek">Peugeot Landtrek</option><option value="gwm-poer">GWM Cannon Alpha / Poer</option><option value="kia-tasman">KIA Tasman</option><option value="byd-shark">BYD Shark 6</option><option value="jac-t8">JAC T9 / T8</option><option value="ldv-t60">LDV Terron 9 / T60</option><option value="ram-1500">RAM 1500</option><option value="ford-f150">Ford F-150</option><option value="chevrolet-silverado">Chevrolet Silverado</option><option value="chery-stockman">Chery Stockman</option><option value="fiat-titano">Fiat Titano</option></select></div>
         <fieldset class="field"><legend class="rs-field-label">Range</legend><div class="chip-radios">
@@ -963,6 +964,6 @@
   <div class="modal__panel rs-card rs-fasteners" role="dialog" aria-modal="true" aria-labelledby="auth-title" data-auth-root></div>
 </div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=mxgnayyw"></script>
+<script type="module" src="/assets/js/app.js?v=mxgoqm22"></script>
 </body>
 </html>
