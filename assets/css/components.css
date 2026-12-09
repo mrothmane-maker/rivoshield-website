@@ -1,5 +1,5 @@
 /* RIVOSHIELD shared styles: chamfered plates with fastener dots.
-   Load after tokens.css. Fonts: Google Fonts link in README. */
+   Load after tokens.css (which holds the self-hosted @font-face rules). */
 
 /* ---------- Chamfer: 45° cut on all four corners ---------- */
 .rs-chamfer, .rs-btn, .rs-card, .rs-input, .rs-chip {
@@ -23,47 +23,55 @@
                        var(--fi) calc(100% - var(--fi)), calc(100% - var(--fi)) calc(100% - var(--fi));
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons ----------
+   Default plate is brown (brown-ui, white label). Blue (.rs-btn--blue) is for ONE special action per screen.
+   Hover = "the cut": a laser line runs along the bottom edge, the plate darkens and the arrow steps forward. */
 .rs-btn {
+  --laser: rgba(255,255,255,.85);
   position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: var(--control-height); padding: 0 var(--space-5);
-  font-family: var(--font-tech); font-size: 15px; line-height: 20px; font-weight: 600;
+  font-family: var(--font-tech); font-size: 14px; line-height: 20px; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-  border: 0; cursor: pointer; color: var(--on-brand); background: var(--brand-blue);
+  border: 0; cursor: pointer; color: var(--on-brand); background-color: var(--brown-ui);
+  background-image: linear-gradient(var(--laser), var(--laser)); background-repeat: no-repeat;
+  background-size: 0% 2px; background-position: left calc(100% - 5px);
   overflow: hidden; -webkit-tap-highlight-color: transparent;
-  transition: background-color .2s ease, transform .35s cubic-bezier(.34,1.56,.64,1), filter .2s ease;
+  transition: background-color .2s ease, background-size .45s var(--ease-cut, ease), transform .3s var(--ease-settle, ease);
 }
-.rs-btn:hover { background: var(--brand-blue-hover); }
-/* press: the plate sinks a little, then springs back (transition above) */
-.rs-btn:active { transform: scale(.955); transition-duration: .08s; filter: brightness(1.08); }
-/* light sweep on hover */
-.rs-btn:not(.rs-btn--outline):not(.is-added)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%) no-repeat;
-  background-size: 250% 100%; background-position: 130% 0; transition: background-position .7s ease; }
-.rs-btn:not(.rs-btn--outline):not(.is-added):hover::before { background-position: -30% 0; }
+[dir="rtl"] .rs-btn { background-position: right calc(100% - 5px); }
+.rs-btn .ico { transition: transform .3s var(--ease-settle, ease); }
+.rs-btn:hover { background-color: var(--brown-ui-hover); background-size: 100% 2px; }
+.rs-btn:hover .ico:last-child:not(:first-child) { transform: translateX(4px); }
+[dir="rtl"] .rs-btn:hover .ico:last-child:not(:first-child) { transform: scaleX(-1) translateX(4px); }
+.rs-btn:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
 /* ripple from the press point (assets/js/views/ButtonFxView.js) */
-.rs-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,255,255,.18) 45%, transparent 70%);
-  animation: rsRipple .65s cubic-bezier(.2,.7,.2,1) forwards; }
-.rs-btn--outline .rs-ripple { background: radial-gradient(circle, rgba(0,112,187,.4), rgba(0,112,187,.12) 45%, transparent 70%); }
+.rs-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.4), rgba(255,255,255,.12) 45%, transparent 70%);
+  animation: rsRipple .6s var(--ease-settle, ease) forwards; }
+.rs-btn--outline .rs-ripple { background: radial-gradient(circle, rgba(150,121,105,.45), rgba(150,121,105,.12) 45%, transparent 70%); }
 @keyframes rsRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(var(--rs, 30)); opacity: 0; } }
 .rs-btn:focus-visible { outline: 3px solid var(--blue-text); outline-offset: 3px; }
-.rs-btn--blue { background: var(--brand-blue); }
-.rs-btn--blue:hover { background: var(--brand-blue-hover); }
+.rs-btn--blue { background-color: var(--brand-blue); }
+.rs-btn--blue:hover { background-color: var(--brand-blue-hover); }
 /* outline: border drawn as an outer plate, inner plate in surface colour */
-.rs-btn--outline { background: var(--border-strong); color: var(--ink); }
+.rs-btn--outline { --laser: var(--accent-text); background-color: var(--border-strong); color: var(--ink); }
 .rs-btn--outline::before {
-  content: ""; position: absolute; inset: 2px; z-index: -1; background: var(--surface);
+  content: ""; position: absolute; inset: 1.5px; z-index: -1; background-color: var(--surface);
+  background-image: linear-gradient(var(--laser), var(--laser)); background-repeat: no-repeat; background-size: 0% 2px; background-position: left calc(100% - 4px);
+  transition: background-color .2s ease, background-size .45s var(--ease-cut, ease);
   clip-path: polygon(calc(var(--c) - 1px) 0, calc(100% - var(--c) + 1px) 0, 100% calc(var(--c) - 1px), 100% calc(100% - var(--c) + 1px),
                      calc(100% - var(--c) + 1px) 100%, calc(var(--c) - 1px) 100%, 0 calc(100% - var(--c) + 1px), 0 calc(var(--c) - 1px));
 }
-.rs-btn--outline:hover { background: var(--ink); }
+.rs-btn--outline:hover { background-color: var(--brand-brown); }
+.rs-btn--outline:hover::before { background-color: var(--brand-tint); background-size: 100% 2px; }
+[dir="rtl"] .rs-btn--outline::before { background-position: right calc(100% - 4px); }
+.rs-btn--outline { background-image: none; }
 .rs-btn--outline.rs-fasteners::after { --dot: var(--fastener); }
-.rs-btn--on-photo.rs-btn--outline::before { background: rgba(13,11,10,.35); }
-.rs-btn--on-photo.rs-btn--outline { color: #fff; background: rgba(255,255,255,.7); }
-.rs-btn--on-photo.rs-btn--outline.rs-fasteners::after { --dot: #fff; }
-.rs-btn--sm { --c: var(--chamfer-sm); min-height: 40px; padding: 0 22px; font-size: 13px; }
+.rs-btn--on-photo.rs-btn--outline::before { background-color: rgba(20,17,15,.8); }
+.rs-btn--on-photo.rs-btn--outline:hover::before { background-color: rgba(20,17,15,.95); }
+.rs-btn--on-photo.rs-btn--outline { --laser: #fff; color: #fff; background-color: rgba(255,255,255,.75); }
+.rs-btn--sm { --c: var(--chamfer-sm); min-height: 44px; padding: 0 20px; font-size: 13px; }
 
 /* ---------- Cards ---------- */
 .rs-card {
@@ -95,7 +103,7 @@
   color: var(--accent-text); margin: 0 0 var(--space-2); }
 .rs-label::before { content: "+"; color: var(--brand-blue); font-size: 18px; margin-right: 8px; font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card { transition: none; } .rs-ripple { display: none; } .rs-btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card, .rs-btn .ico, .rs-btn--outline::before { transition: none; } .rs-ripple { display: none; } .rs-btn:active { transform: none; } }
 
 /* ---------- Chamfer outline ----------
    Plates with an inset outline (box-shadow) lose it where clip-path cuts the corners.

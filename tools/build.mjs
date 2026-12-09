@@ -28,7 +28,7 @@ function pageList() {
       id: 'collections', path: `/${c.slug}.html`, file: `${c.slug}.html`, nav: 'products', data: { cat: c.id },
       render: (t) => pages.collections(t, { cat: c.id }),
       title: (t) => `${t.pick(c.name)} | RIVOSHIELD`,
-      desc: (t) => `${t.pick(c.name)} – ${t('meta.collectionsDesc')}`, priority: '0.9',
+      desc: (t) => t('meta.categoryDesc', { name: t.pick(c.name) }), priority: '0.9',
     })),
     ...PRODUCTS.map((p) => ({
       id: 'product', path: `/products/${p.id}.html`, file: `products/${p.id}.html`, nav: 'products', data: { product: p.id }, product: p,
@@ -115,7 +115,7 @@ function head(t, page) {
   <meta property="og:image" content="${image}">
   <meta property="og:locale" content="${{ fr: 'fr_MA', en: 'en_US', ar: 'ar_MA' }[t.lang]}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3ede4" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/icon-96.png" type="image/png" sizes="96x96">
@@ -125,9 +125,8 @@ function head(t, page) {
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <link rel="manifest" href="/site.webmanifest">
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+  <link rel="preload" href="/assets/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/${t.lang === 'ar' ? 'ReadexPro-arabic' : 'ReadexPro-latin'}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=${VERSION}">
   <link rel="stylesheet" href="/assets/css/components.css?v=${VERSION}">
   <link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">
@@ -140,7 +139,7 @@ function renderPage(t, page) {
   const data = Object.entries(page.data || {}).map(([k, v]) => ` data-${k}="${v}"`).join('');
   return `${head(t, page)}
 <body data-page="${page.id}"${data} id="top">
-<div class="bg-fx" data-bg-fx aria-hidden="true"><span class="bg-fx__blob bg-fx__blob--a" data-bg-blob></span><span class="bg-fx__blob bg-fx__blob--b" data-bg-blob></span><span class="bg-fx__trail" data-bg-trail></span><span class="bg-fx__glow" data-bg-glow></span><canvas class="bg-fx__mesh" data-bg-mesh></canvas></div>
+<div class="bg-fx" data-bg-fx aria-hidden="true"><canvas class="bg-fx__mesh" data-bg-mesh></canvas></div>
 ${header(t, page)}
 <main id="main">
 ${page.render(t)}
@@ -170,7 +169,7 @@ for (const lang of LANG_ORDER) {
 // 404 (GitHub Pages serves the root one for every missing URL)
 {
   const t = makeT(DEFAULT_LANG);
-  const page = { id: '404', path: '/404.html', nav: '', render: (tt) => pages.notFound(tt), title: (tt) => `${tt('notFound.title')} | RIVOSHIELD`, desc: (tt) => tt('notFound.text'), noindex: true };
+  const page = { id: '404', path: '/404.html', nav: '', render: (tt) => pages.notFound(tt), title: (tt) => `${tt('notFound.title')} | RIVOSHIELD`, desc: (tt) => tt('meta.notFoundDesc'), noindex: true };
   write('404.html', renderPage(t, page));
 }
 

@@ -52,7 +52,7 @@ function megaMenu(t) {
   const ints = INTERESTS.map((i) => `<a class="mega-tile" href="${t.url(`/collections.html?interest=${i.id}`)}">${icon('truck')}<span>${esc(t.pick(i.name))}</span><small>${PRODUCTS.filter((p) => p.interests.includes(i.id)).length}</small></a>`).join('');
   const accs = acc.concat(main.filter((p) => p.cat === 'custom')).map((p) => `<a class="mega-tile" href="${t.url(`/products/${p.id}.html`)}">${icon('plus')}<span>${esc(t.pick(p.name))}</span><small>${esc(t(`status.${p.status}`))}</small></a>`).join('');
 
-  return `<div class="mega" id="mega" data-mega hidden>
+  return `<div class="mega" id="mega" data-mega data-lenis-prevent hidden>
     <div class="mega__inner container">
       <div class="mega__tabs" role="tablist">
         ${tabs.map(([id, label, count], i) => `<button type="button" role="tab" class="mega__tab" data-mega-tab="${id}" aria-selected="${i === 0}">
@@ -81,7 +81,7 @@ export function header(t, page) {
     ['about', t.url('/about.html'), t('nav.workshop')],
   ];
   const mobileNav = [...nav, ['contact', t.url('/contact.html'), t('nav.contact')]];
-  return `<a class="skip-link" href="#main">Skip to content</a>
+  return `<a class="skip-link" href="#main">${esc(t('header.skip'))}</a>
 <header class="site-header" data-header>
   <div class="container hdr">
     <button type="button" class="icon-btn hdr__burger" data-menu-open aria-label="${esc(t('header.menu'))}" aria-controls="mobile-menu" aria-expanded="false">${icon('menu')}</button>
@@ -93,10 +93,11 @@ export function header(t, page) {
       <ul>${nav.map(([id, href, label, mega]) => `<li><a href="${href}" class="hdr__link${page.nav === id ? ' is-active' : ''}"${page.nav === id ? ' aria-current="page"' : ''}${mega ? ` data-mega-open="${mega}" aria-haspopup="true" aria-expanded="false" aria-controls="mega"` : ''}>${esc(label)}</a></li>`).join('')}</ul>
     </nav>
     <div class="hdr__actions">
-      <button type="button" class="garage-chip" data-garage-chip aria-label="${esc(t('header.myTruck'))}">
+      <button type="button" class="garage-chip" data-garage-chip>
         <span class="garage-chip__icon" aria-hidden="true">${icon('pickup')}</span>
         <span class="garage-chip__text"><strong data-garage-name>${esc(t('header.chooseTruck'))}</strong></span>
       </button>
+      <a class="icon-btn hdr__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(CONFIG.whatsappDisplay)}">${icon('whatsapp')}</a>
       <a class="icon-btn" href="${t.url('/account.html')}" data-account-btn aria-label="${esc(t('header.account'))}">${icon('user')}<span class="icon-btn__dot" data-account-dot hidden></span></a>
       <button type="button" class="icon-btn" data-setup-open aria-label="${esc(t('header.setup'))}">${icon('bag')}<span class="badge" data-setup-count hidden>0</span></button>
       <span class="hdr__sep" aria-hidden="true"></span>
@@ -107,11 +108,16 @@ export function header(t, page) {
   ${megaMenu(t)}
 </header>
 <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-  <div class="mobile-menu__panel">
+  <div class="mobile-menu__panel" data-lenis-prevent>
     <div class="mobile-menu__top">${logo(t, 32)}<button type="button" class="icon-btn" data-menu-close aria-label="${esc(t('header.close'))}">${icon('close')}</button></div>
-    <nav aria-label="Mobile"><ul>${mobileNav.map(([id, href, label]) => `<li><a href="${href}"${page.nav === id ? ' aria-current="page"' : ''}>${esc(label)}${icon('chevron')}</a></li>`).join('')}
-      <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}${icon('chevron')}</a></li></ul></nav>
-    <div class="mobile-menu__foot">${langSwitch(t, page)}<button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('top.theme'))}">${icon('sun')}${icon('moon')}</button><a class="topbar__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></div>
+    <div class="mobile-menu__tools">
+      <button type="button" class="mobile-menu__tool" data-search-open data-menu-close>${icon('search')}<span>${esc(t('header.searchShort'))}</span></button>
+      <button type="button" class="mobile-menu__tool" data-setup-open data-menu-close>${icon('bag')}<span>${esc(t('header.setup'))}</span><span class="badge" data-setup-count hidden>0</span></button>
+      <a class="mobile-menu__tool" href="${t.url('/account.html')}">${icon('user')}<span>${esc(t('header.account'))}</span></a>
+    </div>
+    <nav aria-label="Mobile"><ul>${mobileNav.map(([id, href, label]) => `<li><a href="${href}"${page.nav === id ? ' aria-current="page"' : ''}>${esc(label)}${icon('chevron')}</a></li>`).join('')}</ul></nav>
+    <div class="mobile-menu__foot">${langSwitch(t, page)}<button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('top.theme'))}">${icon('sun')}${icon('moon')}</button></div>
+    <a class="rs-btn rs-btn--blue rs-fasteners mobile-menu__wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}<span dir="ltr">${esc(CONFIG.whatsappDisplay)}</span></a>
   </div>
 </div>`;
 }
@@ -123,7 +129,7 @@ export function overlays(t) {
   <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <header class="drawer__head"><h2 id="drawer-title">${esc(t('header.setup'))}</h2><button type="button" class="icon-btn" data-drawer-close aria-label="${esc(t('header.close'))}">${icon('close')}</button></header>
     <div class="drawer__stage" data-drawer-truck></div>
-    <div class="drawer__body" data-drawer-body></div>
+    <div class="drawer__body" data-drawer-body data-lenis-prevent></div>
     <footer class="drawer__foot">
       ${btn(t('rail.go'), t.url('/builder.html'), { size: 'sm', variant: 'outline', attrs: 'data-drawer-builder' })}
       ${btn(t('btn.whatsapp'), t.url('/builder.html#send'), { variant: 'blue', size: 'sm', ico: 'whatsapp', attrs: 'data-drawer-send' })}
@@ -134,7 +140,7 @@ export function overlays(t) {
   <div class="search__veil" data-search-close></div>
   <div class="search__panel rs-card" role="dialog" aria-modal="true" aria-label="${esc(t('header.searchHint'))}">
     <label class="search__field">${icon('search')}<input type="search" data-search-input placeholder="${esc(t('header.searchHint'))}" autocomplete="off"><kbd data-search-close>Esc</kbd></label>
-    <ul class="search__results" data-search-results role="listbox"></ul>
+    <ul class="search__results" data-search-results role="listbox" data-lenis-prevent></ul>
   </div>
 </div>
 <div class="modal" data-auth-modal hidden>
@@ -150,7 +156,7 @@ export function footer(t, page) {
   <div class="container">
     <div class="footer__cols">
       <div class="footer__brand">${logo(t, 44)}<p>${esc(t('footer.about'))}</p>
-        <a class="rs-btn rs-btn--sm rs-fasteners" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp</a></div>
+        <a class="rs-btn rs-btn--sm rs-btn--outline rs-fasteners" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp</a></div>
       <div><h3>${esc(t('footer.products'))}</h3><ul>${CATEGORIES.map((c) => `<li><a href="${t.url(`/${c.slug}.html`)}">${esc(t.pick(c.name))}</a></li>`).join('')}</ul></div>
       <div><h3>${esc(t('nav.vehicles'))}</h3><ul>${VEHICLES.filter((v) => v.popular).map((v) => `<li><a href="${t.url(`/vehicles/${v.id}.html`)}">${esc(vehicleName(v))}</a></li>`).join('')}</ul></div>
       <div><h3>${esc(t('footer.company'))}</h3><ul>
@@ -169,7 +175,7 @@ export function footer(t, page) {
     <div class="footer__base">
       <span>© ${year} RIVOSHIELD. ${esc(t('footer.rights'))}</span>
       ${langSwitch(t, page)}
-      <a href="#top" class="link-arrow" data-to-top>${esc(t('footer.top'))} ↑</a>
+      <a href="#top" class="link-arrow" data-to-top>${esc(t('footer.top'))}</a>
     </div>
   </div>
 </footer>`;

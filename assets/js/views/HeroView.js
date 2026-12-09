@@ -19,11 +19,7 @@ export class HeroView {
     const start = () => (CONFIG.heroClips ? this.local() : this.youtube());
     if (document.readyState === 'complete') setTimeout(start, 300); else window.addEventListener('load', () => setTimeout(start, 300), { once: true });
     this.pauseBtn?.addEventListener('click', () => this.toggle());
-    // Parallax on the poster/video while scrolling the hero
-    window.addEventListener('scroll', () => {
-      const y = Math.min(window.scrollY, 900);
-      this.media.style.transform = `translateY(${y * 0.25}px)`;
-    }, { passive: true });
+    // parallax while scrolling the hero lives in the motion module (ScrollTrigger)
   }
   local() {
     const n = CONFIG.heroClips;
@@ -44,7 +40,7 @@ export class HeroView {
     this.next = () => { if (!this.queue.length) this.queue = shuffle(this.current); return this.queue.shift(); };
     const make = () => {
       const v = document.createElement('video');
-      Object.assign(v, { muted: true, playsInline: true, preload: 'auto' });
+      Object.assign(v, { muted: true, playsInline: true, preload: 'none' });
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       this.media.appendChild(v);
       return v;
@@ -70,12 +66,20 @@ export class HeroView {
       v.addEventListener('ended', () => { if (v === this.video) swap(); });
     });
     const first = this.layers[0];
-    load(first); load(this.layers[1]);
+    first.preload = 'auto';
+    load(first);
+    // the second clip is fetched only once the first one plays (never competes with the first paint)
+    first.addEventListener('playing', () => { const b = this.layers[1]; b.preload = 'auto'; load(b); }, { once: true });
     first.classList.add('is-front');
     this.video = first; this.current = +first.dataset.clip;
     first.poster = qs('[data-hero-poster]', this.root)?.currentSrc || CONFIG.heroPoster;
     first.addEventListener('playing', () => this.media.classList.add('is-playing'), { once: true });
     first.play().catch(() => {});
+    // off screen the clip stops (no decoding nobody sees); it resumes when the hero comes back
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+      if (!this.video || !this.playing) return;
+      if (e.isIntersecting) this.video.play().catch(() => {}); else this.video.pause();
+    }).observe(this.root);
   }
   youtube() {
     const id = CONFIG.youtubeId;
@@ -108,6 +112,6 @@ export class HeroView {
     if (this.video) this.playing ? this.video.play() : this.video.pause();
     if (this.iframe) this.iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: this.playing ? 'playVideo' : 'pauseVideo', args: [] }), '*');
     this.pauseBtn.innerHTML = icon(this.playing ? 'pause' : 'play');
-    this.pauseBtn.setAttribute('aria-label', this.playing ? 'Pause video' : 'Play video');
+    this.pauseBtn.setAttribute('aria-label', this.playing ? this.pauseBtn.dataset.labelPause : this.pauseBtn.dataset.labelPlay);
   }
 }

@@ -26,5 +26,5 @@ export function trapFocus(container, onEscape) {
   };
   document.addEventListener('keydown', handler);
   setTimeout(() => qsa(sel, container).find((el) => el.offsetParent !== null)?.focus(), 30);
-  return () => { document.removeEventListener('keydown', handler); prev?.focus?.(); };
+  return (keepFocus) => { document.removeEventListener('keydown', handler); if (!keepFocus) prev?.focus?.(); };
 }

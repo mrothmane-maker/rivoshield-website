@@ -6,7 +6,7 @@ import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
 import { esc, btn, sectionHead } from './layout.js';
-import { productCard, vehicleCard, proofStrip, processSteps, faqList, gallery, quoteSection, quoteForm, specTable, statusChip, img, partsFor, paintSwatches } from './components.js';
+import { productCard, vehicleCard, proofStrip, processSteps, processDrawing, cutFrame, faqList, gallery, quoteSection, quoteForm, specTable, statusChip, img, partsFor, paintSwatches } from './components.js';
 
 const HERO_PARTS = ['rack', 'frontBumper', 'rearBumper', 'lightbar'];
 
@@ -18,30 +18,31 @@ function crumbs(t, items) {
 }
 
 export function home(t, { shots = [] } = {}) {
-  const words = t('hero.title').split(' ');
   return `
 <section class="hero" data-hero>
   <div class="hero__media" data-hero-media aria-hidden="true">
-    ${CONFIG.heroClips ? `<img class="hero__poster" alt="" width="1280" height="720" fetchpriority="high" data-hero-poster>
+    ${CONFIG.heroClips ? `<img class="hero__poster" alt="" width="1280" height="720" fetchpriority="high" decoding="async" data-hero-poster>
     <script>(function(){var n=${CONFIG.heroClips},i=Math.floor(Math.random()*n),s=matchMedia('(max-width: 760px)').matches?'-sm':'';window.__rsHeroFirst=i;document.currentScript.previousElementSibling.src='/assets/video/clips/'+String(i+1).padStart(2,'0')+s+'.jpg';})();</script>
     <noscript><img class="hero__poster" src="/assets/video/clips/01.jpg" alt="" width="1280" height="720"></noscript>`
       : `<img class="hero__poster" src="${CONFIG.heroPoster}" alt="" width="1600" height="900" fetchpriority="high">`}
   </div>
   <div class="hero__veil"></div>
-  <div class="hero__grid" aria-hidden="true"></div>
   <div class="container hero__inner">
-    <p class="rs-label hero__label">${esc(t('hero.label'))}</p>
-    <h1 class="hero__title">${words.map((w, i) => `<span class="hero__word" style="--i:${i}">${esc(w)}</span>`).join(' ')}</h1>
-    <p class="hero__sub">${esc(t('hero.sub'))}</p>
-    <div class="hero__ctas">
-      ${btn(t('hero.cta1'), '#picker', { ico: 'arrow' })}
-      ${btn(t('hero.cta2'), t.url('/collections.html'), { variant: 'outline', attrs: 'data-on-photo' }).replace('rs-btn--outline', 'rs-btn--outline rs-btn--on-photo')}
+    <div class="hero__plate" data-cut="hero">
+      ${cutFrame('hero')}
+      <p class="rs-label hero__label">${esc(t('hero.label'))}</p>
+      <h1 class="hero__title">${esc(t('hero.title'))}</h1>
+      <p class="hero__sub">${esc(t('hero.sub'))}</p>
+      <div class="hero__ctas">
+        ${btn(t('hero.cta1'), '#picker', { ico: 'arrow' })}
+        ${btn(t('hero.cta2'), t.url('/collections.html'), { variant: 'outline' }).replace('rs-btn--outline', 'rs-btn--outline rs-btn--on-photo')}
+      </div>
     </div>
   </div>
   <div class="container hero__foot">
-    <span class="hero__caption">${esc(t('hero.caption'))}</span>
-    <a class="hero__scroll" href="#picker"><span>${esc(t('hero.scroll'))}</span><i></i></a>
-    <button type="button" class="icon-btn hero__pause" data-hero-pause aria-label="Pause video">${icon('pause')}</button>
+    <span class="hero__coord" dir="ltr">32.24° N · 7.95° W</span>
+    <span class="hero__caption">${esc(t('hero.where'))}</span>
+    <button type="button" class="icon-btn hero__pause" data-hero-pause aria-label="${esc(t('hero.pause'))}" data-label-play="${esc(t('hero.play'))}" data-label-pause="${esc(t('hero.pause'))}">${icon('pause')}</button>
   </div>
 </section>
 
@@ -57,9 +58,9 @@ export function home(t, { shots = [] } = {}) {
   <div class="container">
     <div class="section-head-row">
       ${sectionHead(t('products.label'), t('products.title'), t('products.intro'))}
-      <a class="link-arrow" href="${t.url('/collections.html')}">${esc(t('products.all'))} →</a>
+      <a class="link-arrow" href="${t.url('/collections.html')}">${esc(t('products.all'))}${icon('arrow')}</a>
     </div>
-    <div class="cat-tabs" role="tablist" data-cat-tabs>
+    <div class="cat-tabs" role="tablist" aria-label="${esc(t('collections.category'))}" data-cat-tabs>
       <button type="button" role="tab" aria-selected="true" data-cat-tab="all">${esc(t('collections.all'))}</button>
       ${CATEGORIES.map((c) => `<button type="button" role="tab" aria-selected="false" data-cat-tab="${c.id}">${icon(c.icon)}${esc(t.pick(c.short))}</button>`).join('')}
     </div>
@@ -68,11 +69,11 @@ export function home(t, { shots = [] } = {}) {
   </div>
 </section>
 
-<section class="section">
+<section class="section section--process" id="process">
   <div class="container">
-    ${sectionHead(t('proof.label'), t('proof.title'))}
+    ${sectionHead(t('process.label'), t('process.title'), t('process.intro'))}
+    ${processDrawing(t)}
     ${proofStrip(t)}
-    <div class="process-wrap">${sectionHead(t('process.label'), t('process.title'))}${processSteps(t)}</div>
   </div>
 </section>
 
@@ -135,6 +136,8 @@ export function product(t, p) {
         <div class="pgallery__thumbs">${p.images.map((im, i) => `<button type="button" class="pgallery__thumb rs-chamfer" data-pgallery-thumb="${im}" aria-pressed="${i === 0}">${img(im, `${t.pick(p.name)} ${i + 1}`, { size: 'sm' })}</button>`).join('')}</div>
       </div>`
     : '';
+  const verified = VEHICLES.filter((v) => v.fit === 'confirmed').map(vehicleName);
+  const fitDefault = t('product.fitDefault', { list: verified.join(t.lang === 'ar' ? ' و' : t.lang === 'en' ? ' and ' : ' et ') });
   const stage = p.acc ? `<div class="pstage rs-card rs-fasteners" data-pstage data-parts="${partsFor([p.id]).join(' ')}" data-acc="${p.acc}">
       <div class="pstage__truck" data-pstage-truck>${renderTruck({ vehicle: VEHICLES[0], parts: partsFor([p.id]), highlight: p.acc, uid: 'ps', label: t.pick(p.name) })}</div>
       <p class="pstage__cap" data-pstage-cap>${esc(t('product.illustration', { vehicle: vehicleName(VEHICLES[0]) }))}</p>
@@ -150,18 +153,19 @@ ${crumbs(t, [[t('collections.title'), t.url('/collections.html')], [t.pick(cat.n
       <h1 class="page-title">${esc(t.pick(p.name))}</h1>
       <div class="product-meta">${statusChip(p, t)}<span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span></div>
       <p class="lead">${esc(t.pick(p.short))}</p>
-      <p>${esc(t.pick(p.desc))}</p>
-      ${p.requires?.length ? `<p class="note">${icon('rack')} ${esc(t('fit.requires'))}</p>` : ''}
       <div class="fit-box rs-card" data-fit-box>
+        <p class="fit-box__q">${icon('pickup')}<span>${esc(t('product.fitQ'))}</span></p>
         <label class="rs-field-label" for="fit-vehicle">${esc(t('product.fitOn'))}</label>
         <select class="rs-input" id="fit-vehicle" data-fit-select><option value="">${esc(t('header.chooseTruck'))}</option>${VEHICLES.map((v) => `<option value="${v.id}">${esc(vehicleName(v))} (${esc(v.years)})</option>`).join('')}</select>
-        <p class="fit-box__result" data-fit-result aria-live="polite"></p>
+        <p class="fit-box__result" data-fit-result data-default="${esc(fitDefault)}" aria-live="polite">${esc(fitDefault)}</p>
       </div>
       <div class="product-actions">
-        ${btn(t('btn.add'), '', { attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"`, ico: 'plus' })}
+        <a class="rs-btn rs-btn--blue rs-fasteners" data-ask-whatsapp="${p.id}" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`RIVOSHIELD: ${t.pick(p.name)}`)}" target="_blank" rel="noopener">${icon('whatsapp')}${esc(t('product.quote'))}</a>
+        ${btn(t('btn.add'), '', { variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"`, ico: 'plus' })}
         <button type="button" class="icon-btn fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="${esc(t('btn.save'))}">${icon('heart')}</button>
-        <a class="link-arrow" data-ask-whatsapp="${p.id}" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`RIVOSHIELD – ${t.pick(p.name)}`)}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(t('product.ask'))}</a>
       </div>
+      <p>${esc(t.pick(p.desc))}</p>
+      ${p.requires?.length ? `<p class="note">${icon('rack')} ${esc(t('fit.requires'))}</p>` : ''}
       ${specTable(p, t)}
     </div>
   </div>
@@ -300,10 +304,14 @@ export function account(t) {
 export function notFound(t) {
   return `
 <section class="section section--top notfound">
-  <div class="container narrow">
-    <div class="stage__truck is-driving">${renderTruck({ vehicle: VEHICLES[0], parts: ['rack'], uid: 'nf', label: '' })}</div>
-    <p class="rs-label">404</p><h1 class="page-title">${esc(t('notFound.title'))}</h1><p class="section-intro">${esc(t('notFound.text'))}</p>
-    ${btn(t('notFound.home'), t.url('/'), { ico: 'arrow' })}
+  <div class="container notfound__grid">
+    <div class="pk" aria-hidden="true"><span class="pk__top">RS</span><span class="pk__num">???<small>km</small></span></div>
+    <div>
+      <p class="rs-label">404 · ${esc(t('notFound.label'))}</p>
+      <h1 class="page-title">${esc(t('notFound.title'))}</h1>
+      <p class="section-intro">${esc(t('notFound.text'))}</p>
+      <div class="notfound__ctas">${btn(t('notFound.home'), t.url('/'), { ico: 'arrow' })}${btn(t('notFound.products'), t.url('/collections.html'), { variant: 'outline' })}</div>
+    </div>
   </div>
 </section>`;
 }

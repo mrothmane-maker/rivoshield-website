@@ -93,7 +93,7 @@ export class AccountView {
     const quotes = userData.data.quotes;
     return `
       ${this.card(t('account.garage'), v ? `<div class="stage"><div class="stage__truck">${renderTruck({ vehicle: v, paint: garage.currentPaint, parts: [], uid: 'acc' })}</div></div>
-        <p><strong>${esc(vehicleName(v))}</strong> · ${esc(v.years)} · ${esc(t.pick(PAINTS[garage.currentPaint]?.label))}</p>
+        <p><strong>${esc(vehicleName(v))}</strong> · <bdi dir="ltr">${esc(v.years)}</bdi> · ${esc(t.pick(PAINTS[garage.currentPaint]?.label))}</p>
         ${btn(t('account.open'), t.url('/builder.html#parts'), { size: 'sm', ico: 'arrow' })}`
         : `<p class="empty-state">${esc(t('account.noTruck'))}</p>${btn(t('header.chooseTruck'), t.url('/builder.html'), { size: 'sm', ico: 'arrow' })}`)}
       ${this.card(t('account.setup'), setup.count ? `<ul class="summary">${setup.products.map((p) => `<li><span>${esc(t.pick(p.name))}</span><span>${esc(t(`status.${p.status}`))}</span></li>`).join('')}</ul>${btn(t('btn.whatsapp'), t.url('/builder.html#send'), { size: 'sm', variant: 'blue', ico: 'whatsapp' })}`
@@ -101,7 +101,7 @@ export class AccountView {
       ${this.card(t('account.favorites'), favs.length ? `<div class="product-grid product-grid--shop">${favs.map((p) => productCard(p, t)).join('')}</div>` : `<p class="empty-state">${esc(t('account.noFav'))}</p>`)}
       ${this.card(t('account.quotes'), quotes.length ? `<ul class="quote-history">${quotes.map((q) => {
         const qv = VEHICLES.find((x) => x.id === q.truckId);
-        return `<li><span><strong>${esc(qv ? vehicleName(qv) : t('quote.other'))}</strong> — ${esc(q.parts.map((id) => t.pick(productById(id)?.name)).join(', ') || '—')}</span><time datetime="${esc(q.date)}">${esc(new Date(q.date).toLocaleDateString(t.lang))}</time></li>`;
+        return `<li><span><strong>${esc(qv ? vehicleName(qv) : t('quote.other'))}</strong>: ${esc(q.parts.map((id) => t.pick(productById(id)?.name)).join(', ') || '—')}</span><time datetime="${esc(q.date)}">${esc(new Date(q.date).toLocaleDateString(t.lang))}</time></li>`;
       }).join('')}</ul>` : `<p class="empty-state">${esc(t('account.noQuotes'))}</p>`)}`;
   }
   profile(u) {
@@ -118,7 +118,7 @@ export class AccountView {
           <button type="submit" class="rs-btn rs-btn--sm rs-fasteners">${esc(t('settings.save'))}</button></div>
           <p class="auth__msg" data-msg="name" role="status"></p>
         </form>
-        ${this.row({ ico: 'mail', title: u.email || '—', hint: u.local ? t('auth.localMode') : u.verified === false ? t('settings.profile.unverified') : t('settings.profile.verified'),
+        ${this.row({ ico: 'mail', title: u.email || '-', hint: u.local ? t('auth.localMode') : u.verified === false ? t('settings.profile.unverified') : t('settings.profile.verified'),
           action: !u.local && u.verified === false ? `<span class="set-row__action">${esc(t('settings.profile.resend'))}</span>` : '', attrs: !u.local && u.verified === false ? 'data-act="verify"' : '' })}
         ${u.created ? this.row({ ico: 'user', title: t('account.since', { date: this.date(u.created) }) }) : ''}
         <p class="auth__msg" data-msg="verify" role="status"></p>`)}

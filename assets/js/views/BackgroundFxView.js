@@ -1,25 +1,20 @@
 /**
- * Interactive background, light and dark theme, three layers:
- *  1. an animated gradient: a grey and a blue "cloud" orbit slowly and get pushed by the swipe
- *     of the mouse / finger (spring physics), plus a light that follows the pointer;
- *  2. a 3D wireframe scene on a canvas (own tiny perspective projection, no library):
- *     a mountain range (faint green summits) and a winding road along the valley: asphalt, blue edges,
- *     shoulder lines and a dashed centre line that rolls toward you; the camera follows its curves, and floating RIVOSHIELD
- *     objects (off-road wheel, luggage rack, hex bolt + nut, laser-cut plate). The camera and the
- *     objects turn with the pointer (parallax); a swipe or a scroll pushes the landscape;
- *  3. a fine grain (CSS) so the gradient never bands.
+ * Background: "the drawing of the piste". A wireframe valley (own tiny perspective projection, no
+ * library) with a winding road whose dashed centre line rolls toward you, plus floating RIVOSHIELD
+ * parts drawn as line work (off-road wheel, luggage rack, hex bolt, laser-cut plate). The camera
+ * turns a little with the pointer; scrolling pushes the road forward.
  *
- * Performance: one requestAnimationFrame loop; terrain heights are computed once per row and
- * cached; lines are drawn in batched strokes; the canvas resolution is capped. Nothing runs in a
- * hidden tab. With "reduce motion" a single still frame is drawn.
+ * Performance: runs on the shared clock (core/clock.js, GSAP's ticker once loaded), 30 fps on
+ * phones with a coarser grid, nothing in a hidden tab, a single still frame with "reduce motion".
  */
+import { clock } from '../core/clock.js';
 const TAU = Math.PI * 2;
 const ROWS = 42, COLS = 58, DZ = 1.6, Z0 = 1.6, XS = 1.55;
 const ZMAX = Z0 + (ROWS - 1) * DZ;
-const BLUE = '0,112,187';          // RIVOSHIELD blue #0070BB
+const ACCENT = '150,121,105';      // brand brown #967969: road edges, contour lines, part details
 const PALETTE = {
-  dark: { line: '215,215,215', a: 1, blue: 1.15, green: '74,214,120', ga: 1.25, asphalt: '6,7,9', asA: 0.55, dash: '240,240,240' },
-  light: { line: '52,44,38', a: 0.9, blue: 0.95, green: '22,140,70', ga: 1.1, asphalt: '120,112,104', asA: 0.16, dash: '255,255,255' },
+  dark: { line: '214,200,189', a: 0.95, blue: 1.35, green: '194,170,155', ga: 1.1, asphalt: '9,7,6', asA: 0.5, dash: '236,226,218' },
+  light: { line: '60,47,39', a: 0.9, blue: 1.1, green: '110,84,70', ga: 1.1, asphalt: '120,104,92', asA: 0.14, dash: '255,255,255' },
 };
 const RW = 2.3;                   // road half width (two lanes)
 /** Road centre (world x) at a world row: long, gentle curves through the valley. */
@@ -143,120 +138,67 @@ export class BackgroundFxView {
   constructor(prefs) {
     this.root = document.querySelector('[data-bg-fx]');
     if (!this.root) return;
-    this.glow = this.root.querySelector('[data-bg-glow]');
-    this.trail = this.root.querySelector('[data-bg-trail]');
-    this.blobs = [...this.root.querySelectorAll('[data-bg-blob]')];
     this.canvas = this.root.querySelector('[data-bg-mesh]');
     this.ctx = this.canvas?.getContext('2d');
+    if (!this.ctx) return;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const w = window.innerWidth, h = window.innerHeight;
-    this.target = { x: w * 0.5, y: h * 0.28 };
-    this.pos = { ...this.target };
-    this.tpos = { ...this.target };
     this.ptr = { x: 0, y: 0 };          // pointer, -1..1, smoothed into this.look
     this.look = { x: 0, y: 0 };
-    this.impulse = { x: 0, y: 0 };      // pointer movement accumulated since the last frame
-    this.last = null;
     this.lastInput = 0;
     this.travel = 0; this.boost = 0;    // forward motion of the landscape
-    this.side = 0; this.sideV = 0;      // sideways push (spring)
-    this.spin = 0;
-    this.blobState = this.blobs.map(() => ({ x: 0, y: 0, vx: 0, vy: 0 }));
+    this.side = 0; this.sideV = 0; this.pushX = 0;
+    this.spin = 0; this.time = 0; this.skip = 0;
     this.rows = new Map();
-    this.frame = 0; this.prev = 0;
     this.scrollY = window.scrollY;
+    this.tick = this.tick.bind(this);
 
-    const onPoint = (x, y) => {
-      if (this.last) { this.impulse.x += x - this.last.x; this.impulse.y += y - this.last.y; }
-      this.last = { x, y };
-      this.target.x = x; this.target.y = y;
+    const onPoint = (x, y, dx = 0) => {
       this.ptr.x = (x / window.innerWidth) * 2 - 1; this.ptr.y = (y / window.innerHeight) * 2 - 1;
+      this.pushX += dx;
       this.lastInput = performance.now();
-      this.kick();
     };
-    window.addEventListener('pointermove', (e) => onPoint(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('pointerdown', (e) => { this.last = null; onPoint(e.clientX, e.clientY); }, { passive: true });
-    const onTouch = (e) => { const p = e.touches[0]; if (p) onPoint(p.clientX, p.clientY); };
-    window.addEventListener('touchstart', (e) => { this.last = null; onTouch(e); }, { passive: true });
-    window.addEventListener('touchmove', onTouch, { passive: true });
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY, d = y - this.scrollY; this.scrollY = y;
-      this.boost = Math.max(-14, Math.min(22, this.boost + d * 0.02));
-      this.kick();
-    }, { passive: true });
-    window.addEventListener('resize', () => { this.resize(); this.kick(true); }, { passive: true });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.kick(); });
-    this.reduced.addEventListener?.('change', () => this.kick(true));
-    prefs?.subscribe?.(() => this.kick(true));
+    let lx = null;
+    window.addEventListener('pointermove', (e) => { onPoint(e.clientX, e.clientY, lx === null ? 0 : e.clientX - lx); lx = e.clientX; }, { passive: true });
+    window.addEventListener('resize', () => { this.resize(); this.sync(true); }, { passive: true });
+    document.addEventListener('visibilitychange', () => this.sync());
+    this.reduced.addEventListener?.('change', () => this.sync(true));
+    prefs?.subscribe?.(() => this.sync(true));
+    new MutationObserver(() => this.sync(true)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     this.resize();
-    this.place();
-    this.kick(true);
+    this.sync(true);
   }
 
-  get active() {
-    return !document.hidden;
+  /** Start or stop the frame subscription; redraw once when only a still frame is wanted. */
+  sync(redraw) {
+    this.pal = PALETTE[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
+    const run = !document.hidden && !this.reduced.matches;
+    if (run) clock.add(this.tick); else clock.remove(this.tick);
+    if (!run && redraw) requestAnimationFrame(() => this.draw());
   }
 
   resize() {
-    if (!this.canvas) return;
     const W = window.innerWidth, H = Math.max(window.innerHeight, document.documentElement.clientHeight);
     // Phones: ignore the small height changes of the address bar (no flicker while scrolling)
     if (this.W === W && this.H && Math.abs(this.H - H) < 140) return;
     this.W = W; this.H = H;
-    this.dpr = Math.min(window.devicePixelRatio || 1, W < 760 ? 1.5 : 1.25);
+    this.phone = W < 760;
+    this.dpr = this.phone ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
     this.canvas.width = Math.round(W * this.dpr);
     this.canvas.height = Math.round(H * this.dpr);
     this.canvas.style.height = H + 'px';
   }
 
-  kick(force) {
-    if (!this.active) return;
-    this.pal = PALETTE[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
-    if (this.reduced.matches) { if (force || !this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.still(); }); return; }
-    if (!this.frame) { this.prev = 0; this.frame = requestAnimationFrame((t) => this.tick(t)); }
-  }
-
-  /** Reduce motion: one still frame. */
-  still() {
-    this.pos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.28 };
-    this.tpos = { ...this.pos };
-    this.place();
-    this.draw();
-  }
-
-  place() {
-    const tf = (x, y) => `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-    this.glow.style.transform = tf(this.pos.x, this.pos.y);
-    this.trail.style.transform = tf(this.tpos.x, this.tpos.y);
-  }
-
-  tick(now) {
-    this.frame = 0;
-    if (!this.active || this.reduced.matches) return;
-    const dt = this.prev ? Math.min(0.05, (now - this.prev) / 1000) : 1 / 60;
-    this.prev = now;
-    const W = window.innerWidth, H = window.innerHeight, s = now / 1000;
+  tick(now, dt) {
+    // phones: 30 fps is plenty for a background and halves the cost
+    if (this.phone && (this.skip ^= 1)) return;
+    if (this.phone) dt *= 2;
+    const s = now / 1000;
     this.time = s;
-
-    // ---- pointer light (quick) + trail (slow); slow drift when nobody touches anything
-    const idle = now - this.lastInput > 4000;
-    if (idle) {
-      this.target.x = W * (0.5 + 0.28 * Math.sin(s * 0.17));
-      this.target.y = H * (0.38 + 0.22 * Math.sin(s * 0.23 + 1.3));
-      this.ptr.x = Math.sin(s * 0.11) * 0.35; this.ptr.y = Math.sin(s * 0.09 + 1) * 0.25;
-    }
-    const f = 60 * dt;
-    const k = 1 - Math.pow(1 - (idle ? 0.02 : 0.12), f), kt = 1 - Math.pow(1 - (idle ? 0.012 : 0.045), f);
-    this.pos.x += (this.target.x - this.pos.x) * k; this.pos.y += (this.target.y - this.pos.y) * k;
-    this.tpos.x += (this.target.x - this.tpos.x) * kt; this.tpos.y += (this.target.y - this.tpos.y) * kt;
-    this.place();
-
-    // ---- swipe → momentum
-    const ix = this.impulse.x, iy = this.impulse.y;
-    this.impulse.x = this.impulse.y = 0;
-    const speed = Math.hypot(ix, iy);
-    this.boost = Math.max(-14, Math.min(22, this.boost + speed * 0.012));
+    const y = window.scrollY, dy = y - this.scrollY; this.scrollY = y;
+    if (dy) this.boost = Math.max(-14, Math.min(22, this.boost + dy * 0.02));
+    if (now - this.lastInput > 4000) { this.ptr.x = Math.sin(s * 0.11) * 0.35; this.ptr.y = Math.sin(s * 0.09 + 1) * 0.25; }
+    const f = 60 * dt, ix = this.pushX; this.pushX = 0;
+    this.boost = Math.max(-14, Math.min(22, this.boost + Math.abs(ix) * 0.012));
     this.boost *= Math.exp(-dt * 1.4);
     this.travel += (0.55 + this.boost) * dt;
     this.sideV += -ix * 0.02 - (this.side * 9 + this.sideV * 4) * dt;
@@ -264,25 +206,7 @@ export class BackgroundFxView {
     this.spin += (0.55 + this.boost) * dt / 1.3;
     const lk = 1 - Math.pow(1 - 0.05, f);
     this.look.x += (this.ptr.x - this.look.x) * lk; this.look.y += (this.ptr.y - this.look.y) * lk;
-
-    // ---- animated gradient: grey clouds orbit and are pushed by the swipe (springs)
-    const orbits = [
-      { cx: 0.22, cy: 0.18, rx: 0.16, ry: 0.12, sp: 0.07, ph: 0, push: 0.9 },
-      { cx: 0.8, cy: 0.78, rx: 0.18, ry: 0.14, sp: 0.05, ph: 2.1, push: -0.7 },
-    ];
-    this.blobs.forEach((el, i) => {
-      const o = orbits[i % 2], st = this.blobState[i];
-      st.vx += ix * o.push * 3 - (st.x * 12 + st.vx * 7) * dt;
-      st.vy += iy * o.push * 3 - (st.y * 12 + st.vy * 7) * dt;
-      st.x += st.vx * dt; st.y += st.vy * dt;
-      const x = W * (o.cx + o.rx * Math.sin(s * o.sp * TAU * 0.25 + o.ph)) + st.x;
-      const y = H * (o.cy + o.ry * Math.cos(s * o.sp * TAU * 0.2 + o.ph)) + st.y;
-      const sc = 1 + 0.08 * Math.sin(s * 0.3 + o.ph);
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${sc.toFixed(3)})`;
-    });
-
     this.draw();
-    this.frame = requestAnimationFrame((t) => this.tick(t));
   }
 
   /** Heights of one terrain row (cached; the landscape scrolls through rows). */
@@ -321,24 +245,30 @@ export class BackgroundFxView {
       alpha.push(amax * smooth(Z0 - DZ * 0.5, Z0 + DZ * 2.5, z) * (1 - smooth(ZMAX * 0.45, ZMAX - DZ, z)));
       dashOn.push(Math.floor(g * 1.5) % 2 === 0);          // ~1 m dash, ~1 m gap
     }
-    // asphalt: one filled band per slice, darker near you
+    // asphalt: slices batched into a few alpha steps (one fill per step instead of one per slice)
+    const STEPS = 6, bucket = (a, cap) => Math.min(STEPS, Math.round((a / cap) * STEPS));
+    const fills = Array.from({ length: STEPS + 1 }, () => new Path2D());
     for (let k = 0; k < N; k++) {
       if (!L[k] || !R[k] || !L[k + 1] || !R[k + 1] || alpha[k] < 0.004) continue;
-      ctx.fillStyle = `rgba(${pal.asphalt},${(pal.asA * Math.min(1, alpha[k] / amax)).toFixed(3)})`;
-      ctx.beginPath(); ctx.moveTo(L[k][0], L[k][1]); ctx.lineTo(R[k][0], R[k][1]); ctx.lineTo(R[k + 1][0], R[k + 1][1]); ctx.lineTo(L[k + 1][0], L[k + 1][1]); ctx.closePath(); ctx.fill();
+      const p = fills[bucket(alpha[k], amax)];
+      p.moveTo(L[k][0], L[k][1]); p.lineTo(R[k][0], R[k][1]); p.lineTo(R[k + 1][0], R[k + 1][1]); p.lineTo(L[k + 1][0], L[k + 1][1]); p.closePath();
     }
+    fills.forEach((p, i) => { if (!i) return; ctx.fillStyle = `rgba(${pal.asphalt},${(pal.asA * i / STEPS).toFixed(3)})`; ctx.fill(p); });
     const strokeLine = (pts, color, mul, cap, width = 1, filter = null) => {
+      const paths = Array.from({ length: STEPS + 1 }, () => new Path2D());
       for (let k = 0; k < N; k++) {
         if (!pts[k] || !pts[k + 1] || (filter && !filter(k))) continue;
         const a = Math.min(cap, alpha[k] * mul);
         if (a < 0.004) continue;
-        ctx.strokeStyle = `rgba(${color},${a.toFixed(3)})`; ctx.lineWidth = width;
-        ctx.beginPath(); ctx.moveTo(pts[k][0], pts[k][1]); ctx.lineTo(pts[k + 1][0], pts[k + 1][1]); ctx.stroke();
+        const p = paths[bucket(a, cap)];
+        p.moveTo(pts[k][0], pts[k][1]); p.lineTo(pts[k + 1][0], pts[k + 1][1]);
       }
+      ctx.lineWidth = width;
+      paths.forEach((p, i) => { if (!i) return; ctx.strokeStyle = `rgba(${color},${(cap * i / STEPS).toFixed(3)})`; ctx.stroke(p); });
     };
     strokeLine(SL, pal.line, 1.1, 0.16); strokeLine(SR, pal.line, 1.1, 0.16);
     const edge = phone ? 0.4 : 0.55;
-    strokeLine(L, BLUE, 3.6 * pal.blue, edge, 1.5); strokeLine(R, BLUE, 3.6 * pal.blue, edge, 1.5);
+    strokeLine(L, ACCENT, 3.6 * pal.blue, edge, 1.5); strokeLine(R, ACCENT, 3.6 * pal.blue, edge, 1.5);
     strokeLine(C, pal.dash, 3.2 * pal.a, phone ? 0.38 : 0.5, 1.5, (k) => dashOn[k]);
     ctx.lineWidth = 1;
   }
@@ -413,7 +343,7 @@ export class BackgroundFxView {
       ctx.stroke();
       // blue: every 7th contour line rolls toward you (stops at the road)
       if ((base + i) % 7 === 0) {
-        ctx.strokeStyle = `rgba(${BLUE},${Math.min(phone ? 0.2 : 0.3, a * (phone ? 1.2 : 1.8) * pal.blue).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${ACCENT},${Math.min(phone ? 0.2 : 0.3, a * (phone ? 1.2 : 1.8) * pal.blue).toFixed(3)})`;
         ctx.beginPath();
         for (let c = 1; c < COLS; c++) {
           const id = i * COLS + c;
@@ -430,7 +360,9 @@ export class BackgroundFxView {
     // ---- floating RIVOSHIELD objects: each one turns with the pointer (parallax) and on its own
     const s = this.time || 0, lx = this.look.x, ly = this.look.y;
     const place = (fx, fy, z) => [camX + ((W * fx - W / 2) / fl) * z, camY - ((H * fy - hy) / fl) * z];
-    const objects = [
+    const objects = phone ? [
+      { lines: wheelLines(this.spin, 1), at: [0.8, 0.46], z: 9, k: 0.8, ry: 1.08 + lx * 0.4, rx: 0.12 - ly * 0.2, rz: 0, bob: 0.4, alpha: 0.12 },
+    ] : [
       // off-road wheel, rolls with the landscape
       { lines: wheelLines(this.spin, 1), at: phone ? [0.8, 0.46] : [0.79, 0.4], z: 9, k: phone ? 0.8 : 1.12,
         ry: 1.08 + lx * 0.4, rx: 0.12 - ly * 0.2, rz: 0, bob: 0.4, alpha: phone ? 0.12 : 0.17 },
@@ -464,7 +396,7 @@ export class BackgroundFxView {
       }
       ctx.strokeStyle = `rgba(${LINE},${(o.alpha * (phone ? 0.8 : 1) * pal.a).toFixed(3)})`;
       ctx.stroke(path);
-      ctx.strokeStyle = `rgba(${BLUE},${((phone ? 0.26 : 0.45) * pal.blue).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${ACCENT},${((phone ? 0.26 : 0.45) * pal.blue).toFixed(3)})`;
       ctx.stroke(bpath);
     }
   }

@@ -14,6 +14,7 @@ import { productById } from '../data/products.js';
 import { vehicleName } from '../data/vehicles.js';
 import { ToastView } from '../views/ToastView.js';
 import { RevealView } from '../views/RevealView.js';
+import { CutView } from '../views/CutView.js';
 import { HeaderView } from '../views/HeaderView.js';
 import { BackgroundFxView } from '../views/BackgroundFxView.js';
 import { ButtonFxView } from '../views/ButtonFxView.js';
@@ -40,7 +41,8 @@ export class AppController {
 
     // Global views
     this.toast = new ToastView(document.querySelector('[data-toasts]'));
-    this.reveal = new RevealView();
+    this.cuts = new CutView();
+    this.reveal = new RevealView(this);
     this.bgFx = new BackgroundFxView(this.prefs);
     this.btnFx = new ButtonFxView();
     this.header = new HeaderView(t, models);

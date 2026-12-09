@@ -44,7 +44,7 @@ export class ProductPageView {
     this.select.value = v?.id || '';
     const fit = CatalogModel.fitFor(this.product, v);
     out.className = `fit-box__result${fit ? ` is-${fit}` : ''}`;
-    out.textContent = !v ? '' : this.t(fit === 'ok' ? 'fit.fits' : 'fit.check', { vehicle: vehicleName(v) });
+    out.textContent = !v ? (out.dataset.default || '') : this.t(fit === 'ok' ? 'fit.fits' : 'fit.check', { vehicle: vehicleName(v) });
     const specFit = qs('[data-spec-fit]', this.root);
     if (specFit && v) specFit.textContent = `${vehicleName(v)} (${v.years})`;
   }

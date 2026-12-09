@@ -35,7 +35,7 @@ export class PickerView {
         <div class="stage"><div class="stage__truck" data-preview-truck></div><div class="stage__ground"></div></div>
         <div>
           <p class="rs-label">${esc(t('picker.selected'))}</p>
-          <h3 class="preview__title">${esc(vehicleName(v))} <small class="muted">${esc(v.years)}</small></h3>
+          <h3 class="preview__title">${esc(vehicleName(v))} <small class="muted"><bdi dir="ltr">${esc(v.years)}</bdi></small></h3>
           <p class="fit-status fit-status--${v.fit}">${icon(v.fit === 'confirmed' ? 'check' : 'cad')} ${esc(t(v.fit === 'confirmed' ? 'picker.confirmed' : 'picker.check'))}</p>
           <dl class="bed-specs">${['length', 'width', 'depth'].map((k) => `<div><dt>${esc(t(`picker.${k}`))}</dt><dd>${bed ? `${esc(bed[k])} <small>mm</small>` : esc(t('specs.toConfirm'))}</dd></div>`).join('')}</dl>
           <p class="rs-field-label">${esc(t('picker.color'))}</p>

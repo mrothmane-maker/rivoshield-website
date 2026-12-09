@@ -29,7 +29,7 @@ export function productMedia(p, t, { vehicle = DEMO_VEHICLE, paint, uid, large =
   if (!p.acc) {
     return `<div class="cad-placeholder" aria-hidden="true">${icon('cad')}<span>SolidWorks · CAD</span></div>`;
   }
-  return renderTruck({ vehicle, paint: paint || 'grey', parts: partsFor([p.id]), highlight: p.acc, uid: uid || `pc-${p.id}`, label: `${t.pick(p.name)} – ${vehicleName(vehicle)}`, className: 'is-product' });
+  return renderTruck({ vehicle, paint: paint || 'grey', parts: partsFor([p.id]), highlight: p.acc, uid: uid || `pc-${p.id}`, label: `${t.pick(p.name)}, ${vehicleName(vehicle)}`, className: 'is-product' });
 }
 
 export function statusChip(p, t) {
@@ -55,7 +55,7 @@ export function productCard(p, t, { lazy = true } = {}) {
       <span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span>
       <span class="product-card__btns">
         <button type="button" class="icon-btn icon-btn--sm fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="${esc(t('btn.save'))}">${icon('heart')}</button>
-        ${btn(t('btn.add'), '', { size: 'sm', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"` })}
+        ${btn(t('btn.add'), '', { size: 'sm', variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"` })}
       </span>
     </footer>
   </div>
@@ -65,7 +65,7 @@ export function productCard(p, t, { lazy = true } = {}) {
 export function vehicleCard(v, t, { tag = 'button', href = '' } = {}) {
   const inner = `<span class="vehicle-card__stage">${vehicleVisual(v, { uid: `vc-${v.id}` })}</span>
     <span class="vehicle-card__name">${esc(vehicleName(v))}</span>
-    <span class="vehicle-card__years">${esc(v.years)}${v.fit === 'confirmed' ? ` · <span class="ok">${icon('check')}</span>` : ''}</span>`;
+    <span class="vehicle-card__years"><bdi dir="ltr">${esc(v.years)}</bdi>${v.fit === 'confirmed' ? ` · <span class="ok">${icon('check')}</span>` : ''}</span>`;
   return tag === 'a'
     ? `<a class="vehicle-card" href="${href}" data-vehicle-card="${v.id}" data-reveal>${inner}</a>`
     : `<button type="button" class="vehicle-card" data-vehicle-card="${v.id}" aria-pressed="false" data-reveal>${inner}</button>`;
@@ -94,9 +94,42 @@ export function proofStrip(t) {
     `<div class="proof__item"><div class="proof__stat"><span data-count="${n}">${n}</span><small>${esc(u)}</small></div><div class="proof__lbl">${esc(l)}</div></div>`).join('')}</div>`;
 }
 
+/**
+ * "The cut": an SVG outline laid over a plate. The motion module draws it (stroke-dashoffset) when
+ * the plate enters the screen and again on hover; without motion it is simply a drawn outline.
+ * The path is computed from the element's size at run time (assets/js/motion/cut.js).
+ */
+export const cutFrame = (kind = '') => `<svg class="cut-frame${kind ? ` cut-frame--${kind}` : ''}" aria-hidden="true" focusable="false"><path class="cut-frame__line"/></svg>`;
+
+/**
+ * Signature section, "du plan à la tôle": a plate drawn in SolidWorks style. While you scroll the
+ * five steps, a laser head cuts its outline; each step lights up when the cut reaches it.
+ * Static (no JS / reduced motion): the plate is fully cut and every step is shown.
+ */
+export function processDrawing(t) {
+  const W = 600, H = 380, c = 44, m = 12;
+  const outline = `M${c + m},${m} H${W - c - m} L${W - m},${c + m} V${H - c - m} L${W - c - m},${H - m} H${c + m} L${m},${H - c - m} V${c + m} Z`;
+  const holes = [[72, 72], [W - 72, 72], [72, H - 72], [W - 72, H - 72]];
+  const slot = `M${W / 2 - 70},${H / 2 - 16} H${W / 2 + 70} A16,16 0 0 1 ${W / 2 + 70},${H / 2 + 16} H${W / 2 - 70} A16,16 0 0 1 ${W / 2 - 70},${H / 2 - 16} Z`;
+  return `<div class="cutline" data-cutline>
+  <figure class="cutline__stage rs-card" aria-hidden="true">
+    <svg class="cutline__svg" viewBox="0 0 ${W} ${H}" focusable="false">
+      <g class="cutline__grid">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 60}" y1="0" x2="${i * 60}" y2="${H}"/>`).join('')}${Array.from({ length: 7 }, (_, i) => `<line x1="0" y1="${i * 60 + 10}" x2="${W}" y2="${i * 60 + 10}"/>`).join('')}</g>
+      <path class="cutline__guide" d="${outline}"/>
+      <g class="cutline__dims"><line x1="${c + m}" y1="${H + 0}" x2="${W - c - m}" y2="${H + 0}"/></g>
+      <g class="cutline__holes">${holes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}<path d="${slot}"/></g>
+      <path class="cutline__cut" d="${outline}" pathLength="1"/>
+      <circle class="cutline__head" cx="${c + m}" cy="${m}" r="6"/>
+    </svg>
+    <figcaption class="cutline__readout"><span>${esc(t('process.plate'))}</span><span><b data-cutline-pct>100</b> %</span></figcaption>
+  </figure>
+  ${processSteps(t)}
+</div>`;
+}
+
 export function processSteps(t) {
-  return `<ol class="process" data-reveal>${[1, 2, 3, 4, 5].map((i) => `<li class="process__step" style="--i:${i}">
-    <span class="process__num rs-chamfer">0${i}</span>
+  return `<ol class="process">${[1, 2, 3, 4, 5].map((i) => `<li class="process__step" style="--i:${i}" data-step="${i}">
+    <span class="process__num rs-chamfer">${i}</span>
     <h3>${esc(t(`process.s${i}t`))}</h3><p>${esc(t(`process.s${i}p`))}</p><span class="process__dim">${esc(t(`process.s${i}d`))}</span></li>`).join('')}</ol>`;
 }
 

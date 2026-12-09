@@ -1,4 +1,5 @@
 import { qs, qsa, on, trapFocus } from '../core/dom.js';
+import { clock } from '../core/clock.js';
 import { vehicleName } from '../data/vehicles.js';
 
 /** Sticky header, mega menu, mobile menu and garage chip. */
@@ -63,9 +64,10 @@ export class HeaderView {
     const btn = qs('[data-menu-open]');
     if (!menu || !btn) return;
     let release;
-    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); release?.(); document.body.style.overflow = ''; };
+    const close = (keepFocus) => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); release?.(keepFocus); document.body.style.overflow = ''; };
     on(btn, 'click', () => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; release = trapFocus(menu.firstElementChild, close); });
-    on(menu, 'click', (e) => { if (e.target === menu || e.target.closest('[data-menu-close]')) close(); });
+    // a tool in the menu (search, setup) opens its own dialog: that dialog takes the focus
+    on(menu, 'click', (e) => { if (e.target === menu || e.target.closest('[data-menu-close]')) close(!!e.target.closest('[data-search-open], [data-setup-open]')); });
   }
 
   /**
@@ -77,10 +79,12 @@ export class HeaderView {
     const h = this.header;
     if (!h) return;
     const hero = qs('[data-hero]');
-    let last = window.scrollY;
-    const set = () => {
-      const y = window.scrollY, hh = h.offsetHeight;
-      const overHero = !!hero && y < hero.offsetHeight - hh;
+    let last = window.scrollY, seen = -1, heroH = hero?.offsetHeight || 0, hh = h.offsetHeight;
+    const set = (force) => {
+      const y = window.scrollY;
+      if (y === seen && !force) return;
+      seen = y;
+      const overHero = !!hero && y < heroH - hh;
       const busy = h.querySelector('[aria-expanded="true"]');
       h.classList.toggle('is-over-hero', overHero);
       h.classList.toggle('is-solid', !overHero && y > 8);
@@ -88,9 +92,10 @@ export class HeaderView {
       else if (y < last - 4 || y <= hh * 3) h.classList.remove('is-hidden');
       last = y;
     };
-    window.addEventListener('scroll', set, { passive: true });
-    window.addEventListener('resize', set);
-    set();
+    // read on the shared clock (no scroll listener of its own); idle frames cost one comparison
+    clock.add(() => set());
+    window.addEventListener('resize', () => { heroH = hero?.offsetHeight || 0; hh = h.offsetHeight; set(true); });
+    set(true);
   }
 
   renderGarage(changed) {
@@ -106,11 +111,11 @@ export class HeaderView {
   partsOnTruck() { return this.partsResolver ? this.partsResolver() : []; }
 
   renderCount(bump) {
-    const badge = qs('[data-setup-count]');
-    if (!badge) return;
-    badge.textContent = this.setup.count;
-    badge.hidden = this.setup.count === 0;
-    if (bump) { badge.classList.remove('is-bump'); void badge.offsetWidth; badge.classList.add('is-bump'); }
+    qsa('[data-setup-count]').forEach((badge) => {
+      badge.textContent = this.setup.count;
+      badge.hidden = this.setup.count === 0;
+      if (bump) { badge.classList.remove('is-bump'); void badge.offsetWidth; badge.classList.add('is-bump'); }
+    });
     this.renderGarage();
   }
 
