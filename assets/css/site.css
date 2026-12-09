@@ -19,7 +19,7 @@ button { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link { --c: 8px; position: fixed; left: 50%; translate: -50% 0; top: -80px; z-index: 100; background: var(--brown-ui); color: #fff; padding: 12px 20px; font: 600 13px/16px var(--font-tech); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
   clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
-.skip-link:focus { top: 14px; outline: 2px solid #fff; outline-offset: -5px; }
+.skip-link:focus { top: calc(var(--hdr-h, 72px) + 12px); outline: 2px solid #fff; outline-offset: -5px; }
 .container { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-5); }
 .container--bleed { max-width: none; padding: 0; }
 .narrow { max-width: 860px; }
