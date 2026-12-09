@@ -17,7 +17,15 @@ export class HeroView {
     const saveData = navigator.connection?.saveData;
     if (reducedMotion() || saveData) { this.pauseBtn?.remove(); return; }
     const start = () => (CONFIG.heroClips ? this.local() : this.youtube());
-    if (document.readyState === 'complete') setTimeout(start, 300); else window.addEventListener('load', () => setTimeout(start, 300), { once: true });
+    // Phones: the photo stays until the first touch, scroll or key. A full-screen clip would
+    // otherwise become the page's largest paint seconds after the text, and it saves data.
+    const phone = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    const later = () => setTimeout(start, 300);
+    if (phone) {
+      const evs = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
+      const once = () => { evs.forEach((e) => window.removeEventListener(e, once, true)); start(); };
+      evs.forEach((e) => window.addEventListener(e, once, { capture: true, passive: true }));
+    } else if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
     this.pauseBtn?.addEventListener('click', () => this.toggle());
     // parallax while scrolling the hero lives in the motion module (ScrollTrigger)
   }

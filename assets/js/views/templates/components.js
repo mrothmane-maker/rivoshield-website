@@ -24,21 +24,30 @@ export function partsFor(productIds) {
 export const img = (name, alt, { size = '', cls = '', lazy = true, w = 1600, h = 900 } = {}) =>
   `<img class="${cls}" src="/assets/img/products/${name}${size ? `-${size}` : ''}.jpg" alt="${esc(alt)}" width="${size === 'sm' ? 640 : w}" height="${size === 'sm' ? 360 : h}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
 
+// Where each part sits on the 640x260 truck drawing: product cards zoom onto it so ten
+// accessories on the same truck do not read as ten identical pictures.
+const FOCUS = {
+  frontBumper: [86, 70, 1.6], rearBumper: [12, 70, 1.6], canopy: [34, 50, 1.3], rack: [34, 48, 1.3],
+  lightbar: [46, 30, 1.7], tent: [34, 34, 1.6], jerrycan: [24, 50, 1.8], boards: [34, 44, 1.7],
+  awning: [36, 42, 1.7], sliders: [50, 72, 1.5],
+};
+
 export function productMedia(p, t, { vehicle = DEMO_VEHICLE, paint, uid, large = false } = {}) {
   if (p.images?.length) return img(p.images[0], `${t.pick(p.name)} RIVOSHIELD`, { size: large ? '' : 'sm' });
   if (!p.acc) {
     return `<div class="cad-placeholder" aria-hidden="true">${icon('cad')}<span>SolidWorks · CAD</span></div>`;
   }
-  return renderTruck({ vehicle, paint: paint || 'grey', parts: partsFor([p.id]), highlight: p.acc, uid: uid || `pc-${p.id}`, label: `${t.pick(p.name)}, ${vehicleName(vehicle)}`, className: 'is-product' });
+  const svg = renderTruck({ vehicle, paint: paint || 'grey', parts: partsFor([p.id]), highlight: p.acc, uid: uid || `pc-${p.id}`, label: `${t.pick(p.name)}, ${vehicleName(vehicle)}`, className: 'is-product' });
+  const f = !large && FOCUS[p.acc];
+  return f ? `<span class="truck-focus" style="--fx:${f[0]}%;--fy:${f[1]}%;--fz:${f[2]}">${svg}</span>` : svg;
 }
 
 export function statusChip(p, t) {
   return `<span class="rs-chip status-chip status-chip--${p.status}">${p.status === 'available' ? icon('check') : ''}${esc(t(`status.${p.status}`))}</span>`;
 }
 
-export function productCard(p, t, { lazy = true } = {}) {
+export function productCard(p, t, { lazy = true, h = 3 } = {}) {
   const cat = categoryById(p.cat);
-  const firstSpec = p.specs?.find(([, v]) => v);
   const href = t.url(`/products/${p.id}.html`);
   return `<article class="product-card rs-card rs-fasteners${p.featured ? ' is-featured' : ''}" data-product-card="${p.id}" data-cat="${p.cat}" data-status="${p.status}" data-interests="${p.interests.join(' ')}" data-reveal>
   <a class="product-card__media" href="${href}" tabindex="-1" aria-hidden="true">
@@ -48,9 +57,8 @@ export function productCard(p, t, { lazy = true } = {}) {
   </a>
   <div class="product-card__body">
     <p class="product-card__cat">${esc(t.pick(cat?.short))}</p>
-    <h3 class="product-card__name"><a href="${href}">${esc(t.pick(p.name))}</a></h3>
+    <h${h} class="product-card__name"><a href="${href}">${esc(t.pick(p.name))}</a></h${h}>
     <p class="product-card__short">${esc(t.pick(p.short))}</p>
-    ${firstSpec ? `<p class="spec-line">${esc(t.pick(firstSpec[1]))}</p>` : ''}
     <footer class="product-card__foot">
       <span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span>
       <span class="product-card__btns">

@@ -1,0 +1,42 @@
+<!doctype html>
+<html data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { margin:0; background:var(--surface); }
+  .nav { display:flex; align-items:center; gap:var(--space-5); padding:0 var(--space-5); height:76px;
+         background:var(--surface-raised); border-bottom:1px solid var(--border); }
+  .logo img { height:40px; display:block; }
+  .logo .on-light { display:none; }
+  [data-theme="light"] .logo .on-light { display:block; }
+  [data-theme="light"] .logo .on-dark { display:none; }
+  .links { display:flex; gap:var(--space-4); margin-left:auto; list-style:none; padding:0; }
+  .links a { font:600 14px/20px var(--font-tech); letter-spacing:.1em; text-transform:uppercase; color:var(--ink); text-decoration:none; padding:8px 0; border-bottom:2px solid transparent; }
+  .links a:hover, .links a[aria-current] { border-color:var(--brand-brown); }
+  .toggle { width:40px; height:40px; display:grid; place-items:center; color:var(--ink); background:var(--surface-sunken); border:0; cursor:pointer; }
+  .toggle svg { width:20px; height:20px; }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="RIVOSHIELD home">
+      <img class="on-dark" src="../logos/rivoshield-logo-dark-bg.svg" alt="RIVOSHIELD">
+      <img class="on-light" src="../logos/rivoshield-logo-light-bg.svg" alt="RIVOSHIELD">
+    </a>
+    <ul class="links">
+      <li><a href="#" aria-current="page">Setups</a></li>
+      <li><a href="#">Bumpers</a></li>
+      <li><a href="#">Canopies</a></li>
+      <li><a href="#">Racks</a></li>
+      <li><a href="#">Workshop</a></li>
+    </ul>
+    <button class="toggle rs-chamfer" style="--c:var(--chamfer-sm)" aria-label="Switch dark / light theme"
+      onclick="const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    </button>
+    <a class="rs-btn rs-btn--blue rs-btn--sm rs-fasteners" href="#">+ Quote</a>
+  </nav>
+</body>
+</html>

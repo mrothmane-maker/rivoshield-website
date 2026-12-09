@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; }
 .topbar__wa:hover { color: var(--accent-text); }
 .lang-switch { display: inline-flex; align-items: center; gap: 6px; }
 .lang-switch a { color: var(--ink-muted); text-decoration: none; padding: 4px 2px; }
-.lang-switch a[lang="ar"] { font-family: var(--font-arabic); font-size: 14px; }
+.lang-switch a[lang="ar"] { font-family: var(--font-arabic); font-size: 13px; line-height: 1; letter-spacing: 0; translate: 0 -2px; }
 .lang-switch a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--brand-brown); }
 .lang-switch a:hover { color: var(--accent-text); }
 .lang-switch span { color: var(--border-strong); }
@@ -103,7 +103,8 @@ button { font: inherit; color: inherit; }
 .hdr__burger { display: none; flex: none; width: 44px; height: 44px; place-items: center; }
 .hdr__search { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 2px; min-width: 150px; background: none; border: 0; box-shadow: inset 0 -1px 0 var(--border-strong); cursor: pointer; color: var(--ink-muted);
   font: 600 12px/16px var(--font-tech); letter-spacing: .12em; text-transform: uppercase; transition: color .2s, box-shadow .2s; }
-.hdr__search .ico { width: 18px; height: 18px; }
+.hdr__search .ico { width: 18px; height: 18px; transition: transform .25s var(--ease-settle); }
+.hdr__search:hover .ico { transform: scale(1.15) rotate(-10deg); }
 .hdr__search span { flex: 1; text-align: start; }
 .hdr__search:hover { box-shadow: inset 0 -1.5px 0 var(--ink); color: var(--ink); }
 .hdr__search kbd, .search kbd { font: 600 10px/1 var(--font-tech); padding: 4px 6px; background: var(--brand-tint); color: var(--ink-muted); letter-spacing: .06em; }
@@ -119,7 +120,8 @@ button { font: inherit; color: inherit; }
 .garage-chip__icon { display: none; }
 .garage-chip__icon .ico { width: 26px !important; height: 26px !important; color: var(--ink) !important; }
 .garage-chip.is-set .garage-chip__icon .ico { color: var(--brand-blue) !important; }
-.garage-chip__text { display: grid; line-height: 1.1; }
+.garage-chip__text { display: grid; line-height: 1.1; min-width: 0; }
+.hdr .garage-chip { flex-shrink: 0; }
 .garage-chip small { font: 600 10px/12px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
 .garage-chip strong { font: 600 12px/16px var(--font-tech); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
 .garage-chip .ico { width: 14px; height: 14px; color: var(--ink-muted); }
@@ -141,7 +143,7 @@ button { font: inherit; color: inherit; }
 .mega__help p { color: var(--ink-muted); font-size: 15px; line-height: 21px; }
 .mega__help-title { color: var(--ink) !important; font-size: 17px !important; margin-bottom: 4px !important; }
 .mega__panel header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-3); }
-.mega__panel h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; font-size: 34px; line-height: 1; }
+.mega__title { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; font-size: 34px; line-height: 1; }
 .mega-vehicles { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-2); }
 .mega-vehicle { position: relative; display: grid; background: var(--surface-raised); text-decoration: none; padding: 0 var(--space-3) var(--space-3); overflow: hidden; border: 1px solid var(--border); transition: border-color .2s, transform .2s; animation: tileIn .4s both; }
 .mega-vehicle:nth-child(n) { animation-delay: calc(var(--d, 0) * 1ms); }
@@ -291,7 +293,7 @@ button { font: inherit; color: inherit; }
 .bed-specs div { background: var(--surface-raised); padding: var(--space-3); }
 .bed-specs dt { font: 600 11px/14px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
 .bed-specs dd { margin: 6px 0 0; font: 600 20px/24px var(--font-tech); }
-.bed-specs small { font-size: 13px; color: var(--brand-brown); }
+.bed-specs small { font-size: 13px; color: var(--accent-text); }
 .fit-status { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font-tech); letter-spacing: .04em; color: var(--warning); }
 .fit-status--confirmed { color: var(--success); }
 
@@ -315,6 +317,9 @@ button { font: inherit; color: inherit; }
 .product-card:hover .product-card__media img { transform: scale(1.04); }
 [data-theme="dark"] .product-card__media img { filter: brightness(.92); }
 .product-card__media .rs-truck { width: 100%; height: 100%; }
+.truck-focus { position: absolute; inset: 0; display: block; }
+.truck-focus .rs-truck { scale: var(--fz); transform-origin: var(--fx) var(--fy); transition: scale .6s var(--ease-settle); }
+.product-card:hover .truck-focus .rs-truck { scale: calc(var(--fz) * 1.04); }
 .status-chip { position: absolute; top: 12px; inset-inline-start: 12px; }
 .status-chip .ico { width: 14px; height: 14px; }
 .status-chip--available { color: var(--success); }
@@ -440,7 +445,7 @@ textarea.rs-input { padding-top: 14px; padding-bottom: 14px; resize: vertical; m
 .footer__cols { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: var(--space-5); }
 .footer__brand p { color: var(--ink-muted); font-size: 15px; line-height: 22px; margin: var(--space-3) 0 var(--space-4); max-width: 36ch; }
 .footer__brand .logo img { height: 44px; }
-.site-footer h3 { font: 600 13px/16px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-3); }
+.site-footer h2 { font: 600 13px/16px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-3); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .site-footer ul a, .site-footer ul span { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 15px; }
 .site-footer ul .ico { width: 16px; height: 16px; color: var(--ink-muted); }
@@ -711,7 +716,7 @@ html.motion-alive .rs-pending { animation-play-state: paused; }
 }
 @media (max-width: 1280px) {
   .hdr__lang, .hdr__sep { display: none; }
-  .garage-chip strong { max-width: 110px; }
+  .garage-chip strong { max-width: 170px; }
 }
 @media (max-width: 1024px) {
   .hdr__actions .theme-toggle { display: none; }

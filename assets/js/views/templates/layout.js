@@ -64,10 +64,10 @@ function megaMenu(t) {
         </div>
       </div>
       <div class="mega__panels">
-        <section class="mega__panel" data-mega-panel="vehicles"><header><h3>${esc(t('mega.byVehicle'))}</h3><a href="${t.url('/vehicles/')}" class="link-arrow" data-all-vehicles>${esc(t('mega.allVehicles'))} →</a></header><div class="mega-vehicles">${vehicles}</div></section>
-        <section class="mega__panel" data-mega-panel="products" hidden><header><h3>${esc(t('mega.byProduct'))}</h3><a href="${t.url('/collections.html')}" class="link-arrow">${esc(t('mega.allProducts'))} →</a></header><div class="mega-tiles">${cats}</div></section>
-        <section class="mega__panel" data-mega-panel="interests" hidden><header><h3>${esc(t('mega.byInterest'))}</h3></header><div class="mega-tiles">${ints}</div></section>
-        <section class="mega__panel" data-mega-panel="accessories" hidden><header><h3>${esc(t('mega.accessories'))}</h3></header><div class="mega-tiles">${accs}</div></section>
+        <section class="mega__panel" data-mega-panel="vehicles"><header><p class="mega__title">${esc(t('mega.byVehicle'))}</p><a href="${t.url('/vehicles/')}" class="link-arrow" data-all-vehicles>${esc(t('mega.allVehicles'))} →</a></header><div class="mega-vehicles">${vehicles}</div></section>
+        <section class="mega__panel" data-mega-panel="products" hidden><header><p class="mega__title">${esc(t('mega.byProduct'))}</p><a href="${t.url('/collections.html')}" class="link-arrow">${esc(t('mega.allProducts'))} →</a></header><div class="mega-tiles">${cats}</div></section>
+        <section class="mega__panel" data-mega-panel="interests" hidden><header><p class="mega__title">${esc(t('mega.byInterest'))}</p></header><div class="mega-tiles">${ints}</div></section>
+        <section class="mega__panel" data-mega-panel="accessories" hidden><header><p class="mega__title">${esc(t('mega.accessories'))}</p></header><div class="mega-tiles">${accs}</div></section>
       </div>
     </div>
   </div>`;
@@ -157,15 +157,15 @@ export function footer(t, page) {
     <div class="footer__cols">
       <div class="footer__brand">${logo(t, 44)}<p>${esc(t('footer.about'))}</p>
         <a class="rs-btn rs-btn--sm rs-btn--outline rs-fasteners" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp</a></div>
-      <div><h3>${esc(t('footer.products'))}</h3><ul>${CATEGORIES.map((c) => `<li><a href="${t.url(`/${c.slug}.html`)}">${esc(t.pick(c.name))}</a></li>`).join('')}</ul></div>
-      <div><h3>${esc(t('nav.vehicles'))}</h3><ul>${VEHICLES.filter((v) => v.popular).map((v) => `<li><a href="${t.url(`/vehicles/${v.id}.html`)}">${esc(vehicleName(v))}</a></li>`).join('')}</ul></div>
-      <div><h3>${esc(t('footer.company'))}</h3><ul>
+      <div><h2>${esc(t('footer.products'))}</h2><ul>${CATEGORIES.map((c) => `<li><a href="${t.url(`/${c.slug}.html`)}">${esc(t.pick(c.name))}</a></li>`).join('')}</ul></div>
+      <div><h2>${esc(t('nav.vehicles'))}</h2><ul>${VEHICLES.filter((v) => v.popular).map((v) => `<li><a href="${t.url(`/vehicles/${v.id}.html`)}">${esc(vehicleName(v))}</a></li>`).join('')}</ul></div>
+      <div><h2>${esc(t('footer.company'))}</h2><ul>
         <li><a href="${t.url('/about.html')}">${esc(t('nav.workshop'))}</a></li>
         <li><a href="${t.url('/builder.html')}">${esc(t('nav.builder'))}</a></li>
         <li><a href="${t.url('/contact.html#faq')}">FAQ</a></li>
         <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}</a></li>
         <li><a href="${t.url('/privacy.html')}">${esc(t('footer.privacy'))}</a></li></ul></div>
-      <div><h3>${esc(t('footer.contact'))}</h3><ul>
+      <div><h2>${esc(t('footer.contact'))}</h2><ul>
         <li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></li>
         <li><a href="mailto:${CONFIG.email}">${icon('mail')} ${esc(CONFIG.email)}</a></li>
         ${CONFIG.instagram ? `<li><a href="${CONFIG.instagram}" target="_blank" rel="noopener">${icon('instagram')} Instagram</a></li>` : ''}

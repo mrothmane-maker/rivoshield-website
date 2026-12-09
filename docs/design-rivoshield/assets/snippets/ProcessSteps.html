@@ -1,0 +1,32 @@
+<!doctype html>
+<html data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { margin:0; background:var(--surface); font-family:var(--font-sans); }
+  .wrap { padding:var(--space-5); }
+  ol { list-style:none; margin:var(--space-5) 0 0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:var(--space-3); position:relative; }
+  ol::before { content:""; position:absolute; top:22px; left:22px; right:22px; border-top:1.5px dashed var(--border-strong); }
+  li { position:relative; padding-right:var(--space-2); }
+  .num { width:44px; height:44px; display:grid; place-items:center; background:var(--brown-ui); color:var(--on-brand); font:700 16px/1 var(--font-tech); position:relative; --c:8px; }
+  li:last-child .num { background:var(--brand-blue); }
+  h3 { font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1.2; color:var(--ink); margin:var(--space-3) 0 var(--space-1); }
+  p { margin:0; font-size:14px; line-height:20px; color:var(--ink-muted); }
+  .dim { display:block; margin-top:var(--space-2); font:600 12px/16px var(--font-tech); letter-spacing:.1em; color:var(--accent-text); text-transform:uppercase; }
+</style>
+</head>
+<body>
+  <section class="wrap">
+    <p class="rs-label">How it's made</p>
+    <ol>
+      <li><span class="num rs-chamfer">01</span><h3>3D design</h3><p>Modelled on the real truck in SolidWorks.</p><span class="dim">± 0.05 mm</span></li>
+      <li><span class="num rs-chamfer">02</span><h3>Laser cutting</h3><p>Steel and aluminium plate cut by laser.</p><span class="dim">S235 · 3 mm</span></li>
+      <li><span class="num rs-chamfer">03</span><h3>Bending &amp; welding</h3><p>Press-brake bends, welded in our jig.</p><span class="dim">MIG / TIG</span></li>
+      <li><span class="num rs-chamfer">04</span><h3>Finishing</h3><p>Textured powder coat in Benguerir.</p><span class="dim">Matte black</span></li>
+      <li><span class="num rs-chamfer">05</span><h3>Fitted</h3><p>Bolt-on to factory points. No drilling.</p><span class="dim">2–3 weeks</span></li>
+    </ol>
+  </section>
+</body>
+</html>

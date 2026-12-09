@@ -1,0 +1,24 @@
+<!doctype html>
+<html data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { margin:0; background:var(--surface); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); padding:var(--space-4); }
+  .tile { height:180px; display:grid; place-items:center; position:relative; --c:var(--chamfer-lg); }
+  .tile img { height:96px; }
+  .dark { background:#14110f; }
+  .light { background:#f3ede4; }
+  .cap { position:absolute; left:16px; bottom:12px; font:600 11px/14px var(--font-tech); letter-spacing:.14em; text-transform:uppercase; }
+  .dark .cap { color:#bdb3ab; } .light .cap { color:#5e534b; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="tile dark rs-chamfer"><img src="../logos/rivoshield-logo-dark-bg.svg" alt="RIVOSHIELD logo, white version"><span class="cap">Dark theme · logo-dark-bg</span></div>
+    <div class="tile light rs-chamfer"><img src="../logos/rivoshield-logo-light-bg.svg" alt="RIVOSHIELD logo, black version"><span class="cap">Desert theme · logo-light-bg</span></div>
+  </div>
+</body>
+</html>

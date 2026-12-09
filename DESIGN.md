@@ -58,3 +58,95 @@ Scroll drives it on entry (ScrollTrigger, once); hover replays the trace on the 
 Idle: the background wireframe road keeps rolling on the GSAP ticker (paused when the tab is
 hidden or the canvas is off screen, off under reduced motion). That is the concept at rest:
 the drawing of the piste keeps being drawn.
+
+The process section has its own driver: one scroll progress (monotonic, a cut cannot be
+undone) feeds the cutline stroke, the laser head position, the drilled holes, the percentage
+readout and the active process step, so all five always agree.
+
+## Palette
+
+| Role | Dark "Workshop" (default) | Light "Desert" |
+|---|---|---|
+| Ground | `#14110F` | `#F3EDE4` |
+| Raised plate | `#1E1A17` | `#FFFFFF` |
+| Ink | `#FFFFFF` | `#1A1512` |
+| Muted ink | `#BDB3AB` | `#5E534B` |
+| Line | `#332C27` / strong `#6B5F57` | `#D8CDBF` / strong `#8C7F73` |
+| Brand (theme) | `#967969` | `#967969` |
+| Brown button fill | `#7F6252` (white label, 5.6:1) | same |
+| Laser line | `#F1DCCD` | `#7F6252` |
+| Spanish blue | `#0070BB`: one special button per screen and the logo plus only | same |
+
+No gradients, no glow, no border-radius. Text contrast is 4.5:1 or more in both themes.
+
+## Type
+
+- **Outfit** (display): weights 600 and 800 used. Titles in sentence case, tracking -0.03em
+  at hero size, -0.02em at section size. Hero `clamp(42px, 6.4vw, 92px)`, leading 0.98.
+- **Readex Pro** (text, UI and Arabic, one variable file per script): 400 body, 500 and 600
+  for UI labels. Labels are uppercase with 0.12 to 0.14em tracking. Body 16 to 18 px, leading 1.55.
+- Self-hosted woff2 in `assets/fonts/`, `font-display: swap`, the display face preloaded.
+  Arabic preloads the Arabic subset of Readex Pro instead.
+
+## Grid and rhythm
+
+12 columns, 1240 px container, 24 px gutter (16 px on phones). Everything starts on the
+container edge; the hero plate is centred because it is the drawing sheet. Section padding
+alternates 120 / 96 px (64 / 56 on phones) so the page does not beat evenly.
+
+## Shape
+
+One rule: every surface is a laser-cut plate. Four corners cut at 45° (`--chamfer-sm` 6 px,
+`--chamfer-md` 10 px, `--chamfer-lg` 18 px), fastener dots on buttons and cards.
+
+## Motion language
+
+- Eases: `--ease-cut` `cubic-bezier(.65,0,.15,1)` for traces and wipes,
+  `--ease-settle` `cubic-bezier(.2,.8,.2,1)` for things landing.
+- Durations: buttons 0.25 s, plate trace 0.9 s, hero trace 1.3 s, page wipe 0.45 s.
+- Hover on a primary button: a laser line runs along the bottom edge and the arrow moves 4 px.
+  Hover on a plate: the outline is traced again. Links: the underline is cut from left to right.
+- Page transition: a 45° wipe (cross-document View Transitions); the header holds still.
+- One clock: GSAP ticker, Lenis on fine pointers only, ScrollTrigger the only scroll reader.
+  The background canvas runs on the same clock.
+- Reduced motion: no smooth scroll, no scrub, no traces, the canvas draws one still frame,
+  all content visible. If the motion module fails to load, `js-off` shows everything; a CSS
+  failsafe reveals pending items after 4 s regardless.
+
+## Wireframes
+
+```
+HOME (desktop)
++------------------------------------------------------------------+
+| logo  nav nav nav nav   search      [truck chip] wa  acct  bag    |
+|                                                                  |
+|        /--------------------------------------------\           |
+|        | + label                                     |  video    |
+|        |   Dessiné sur votre pick-up,                |  behind   |
+|        |   découpé dans l'acier                      |           |
+|        |   sub                [brown CTA] [outline]  |           |
+|        \--------------------------------------------/           |
+| 32.24° N · 7.95° W  Ben Guerir                         [pause]   |
++------------------------------------------------------------------+
+| PICKER   vehicle cards row (scroll on phone)   | preview plate    |
+| PRODUCTS  filter chips / 3-col plate grid                        |
+| PROCESS  sticky drawing (cutline, %)  |  5 numbered steps        |
+|          proof strip (4 measured facts)                          |
+| GALLERY  horizontal strip of real photos                         |
+| FAQ      2 columns: title left, accordion right                  |
+| QUOTE    form plate left, WhatsApp blue button + contact right   |
+| FOOTER   4 columns, 44 px targets                                |
++------------------------------------------------------------------+
+
+PHONE header:  logo ............ [truck chip] [wa] [menu]
+PRODUCT page:  gallery > title, fit question, blue WhatsApp quote > 3D stage > specs
+404:           kilometre marker "PK ???" + two ways back
+```
+
+## Genericness test
+
+- A centred hero over video is the default answer; it stays only because it is drawn as a
+  cut plate with fasteners and coordinates, which is RIVOSHIELD's own drawing sheet.
+- Fade-up on every section was replaced by the cut: plates trace their outline instead.
+- The earlier display font (Paytone One) read as a generic rounded sports face; Outfit at
+  800 with tight tracking reads closer to the logo's geometric letters.

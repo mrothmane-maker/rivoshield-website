@@ -1,0 +1,38 @@
+<!doctype html>
+<html data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { margin:0; }
+  footer { background:var(--surface-sunken); color:var(--ink); padding:var(--space-6) var(--space-5) var(--space-4); border-top:3px solid var(--brand-brown); font-family:var(--font-sans); }
+  .cols { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:var(--space-5); }
+  .logo img { height:44px; }
+  .logo .on-light { display:none; }
+  [data-theme="light"] .logo .on-light { display:block; }
+  [data-theme="light"] .logo .on-dark { display:none; }
+  .about { color:var(--ink-muted); font-size:14px; line-height:20px; margin:var(--space-3) 0 0; max-width:34ch; }
+  h4 { font:600 13px/16px var(--font-tech); letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); margin:0 0 var(--space-3); }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:var(--space-2); }
+  a { color:var(--ink); text-decoration:none; font-size:15px; }
+  a:hover { color:var(--accent-text); }
+  .base { display:flex; justify-content:space-between; margin-top:var(--space-6); padding-top:var(--space-3); border-top:1px solid var(--border); font-size:13px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+  <footer>
+    <div class="cols">
+      <div class="logo">
+        <img class="on-dark" src="../logos/rivoshield-logo-dark-bg.svg" alt="RIVOSHIELD">
+        <img class="on-light" src="../logos/rivoshield-logo-light-bg.svg" alt="RIVOSHIELD">
+        <p class="about">Pickup truck bumpers, canopies and racks. Designed in SolidWorks, built in Morocco.</p>
+      </div>
+      <div><h4>Products</h4><ul><li><a href="#">Front bumpers</a></li><li><a href="#">Rear bumpers</a></li><li><a href="#">Hard-tops</a></li><li><a href="#">Bed racks</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">Workshop</a></li><li><a href="#">Installs gallery</a></li><li><a href="#">FAQ</a></li><li><a href="#">Warranty</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">WhatsApp</a></li><li><a href="#">Email</a></li><li><a href="#">Instagram</a></li><li><a href="#">Benguerir, Morocco</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 RIVOSHIELD</span><span>FR · العربية · EN</span></div>
+  </footer>
+</body>
+</html>

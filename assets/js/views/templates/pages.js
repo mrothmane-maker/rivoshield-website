@@ -119,7 +119,7 @@ ${crumbs(t, c ? [[t('collections.title'), t.url('/collections.html')], [title]] 
           <label class="shop__sort"><span class="sr-only">${esc(t('collections.sort'))}</span><select class="rs-input" data-filter="sort">
             <option value="featured">${esc(t('collections.sortFeatured'))}</option><option value="status">${esc(t('collections.sortStatus'))}</option><option value="name">${esc(t('collections.sortName'))}</option></select></label>
         </div>
-        <div class="product-grid product-grid--shop" data-product-grid>${PRODUCTS.map((p) => productCard(p, t)).join('')}</div>
+        <div class="product-grid product-grid--shop" data-product-grid>${PRODUCTS.map((p) => productCard(p, t, { h: 2 })).join('')}</div>
         <p class="empty" data-empty hidden>${esc(t('collections.none'))}</p>
       </div>
     </div>

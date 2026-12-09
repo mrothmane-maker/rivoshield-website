@@ -35,7 +35,7 @@ function pageList() {
       render: (t) => pages.product(t, p),
       title: (t) => `${t.pick(p.name)} | RIVOSHIELD`,
       desc: (t) => t('meta.productDesc', { name: t.pick(p.name), short: t.pick(p.short) }), priority: p.status === 'available' ? '0.9' : '0.7',
-      image: p.images?.[0] ? `/assets/img/products/${p.images[0]}.jpg` : null,
+      image: `/assets/img/og/${p.id}.jpg`,
     })),
     { id: 'vehicles', path: '/vehicles/', file: 'vehicles/index.html', nav: 'vehicles', render: (t) => pages.vehiclesIndex(t), title: (t) => `${t('mega.byVehicle')} | RIVOSHIELD`, desc: (t) => t('meta.collectionsDesc'), priority: '0.8' },
     ...VEHICLES.map((v) => ({

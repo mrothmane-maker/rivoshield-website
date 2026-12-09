@@ -1,0 +1,138 @@
+/* RIVOSHIELD shared styles: chamfered plates with fastener dots.
+   Load after tokens.css (which holds the self-hosted @font-face rules). */
+
+/* ---------- Chamfer: 45° cut on all four corners ---------- */
+.rs-chamfer, .rs-btn, .rs-card, .rs-input, .rs-chip {
+  --c: var(--chamfer-md);
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)),
+                     calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
+}
+
+/* ---------- Fasteners: four dots near the corners ---------- */
+.rs-fasteners { position: relative; }
+.rs-fasteners::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  --dot: var(--on-brand); --fi: var(--fastener-inset);
+  background-image:
+    radial-gradient(circle, var(--dot) 0 1.7px, transparent 2.3px),
+    radial-gradient(circle, var(--dot) 0 1.7px, transparent 2.3px),
+    radial-gradient(circle, var(--dot) 0 1.7px, transparent 2.3px),
+    radial-gradient(circle, var(--dot) 0 1.7px, transparent 2.3px);
+  background-size: 6px 6px; background-repeat: no-repeat;
+  background-position: var(--fi) var(--fi), calc(100% - var(--fi)) var(--fi),
+                       var(--fi) calc(100% - var(--fi)), calc(100% - var(--fi)) calc(100% - var(--fi));
+}
+
+/* ---------- Buttons ----------
+   Default plate is brown (brown-ui, white label). Blue (.rs-btn--blue) is for ONE special action per screen.
+   Hover = "the cut": a laser line runs along the bottom edge, the plate darkens and the arrow steps forward. */
+.rs-btn {
+  --laser: rgba(255,255,255,.85);
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: 0 var(--space-5);
+  font-family: var(--font-tech); font-size: 14px; line-height: 20px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  border: 0; cursor: pointer; color: var(--on-brand); background-color: var(--brown-ui);
+  background-image: linear-gradient(var(--laser), var(--laser)); background-repeat: no-repeat;
+  background-size: 0% 2px; background-position: left calc(100% - 5px);
+  overflow: hidden; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease, background-size .45s var(--ease-cut, ease), transform .3s var(--ease-settle, ease);
+}
+[dir="rtl"] .rs-btn { background-position: right calc(100% - 5px); }
+.rs-btn .ico { transition: transform .3s var(--ease-settle, ease); }
+.rs-btn:hover { background-color: var(--brown-ui-hover); background-size: 100% 2px; }
+.rs-btn:hover .ico:last-child:not(:first-child) { transform: translateX(4px); }
+[dir="rtl"] .rs-btn:hover .ico:last-child:not(:first-child) { transform: scaleX(-1) translateX(4px); }
+.rs-btn:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
+/* ripple from the press point (assets/js/views/ButtonFxView.js) */
+.rs-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.4), rgba(255,255,255,.12) 45%, transparent 70%);
+  animation: rsRipple .6s var(--ease-settle, ease) forwards; }
+.rs-btn--outline .rs-ripple { background: radial-gradient(circle, rgba(150,121,105,.45), rgba(150,121,105,.12) 45%, transparent 70%); }
+@keyframes rsRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(var(--rs, 30)); opacity: 0; } }
+.rs-btn:focus-visible { outline: 3px solid var(--blue-text); outline-offset: 3px; }
+.rs-btn--blue { background-color: var(--brand-blue); }
+.rs-btn--blue:hover { background-color: var(--brand-blue-hover); }
+/* outline: border drawn as an outer plate, inner plate in surface colour */
+.rs-btn--outline { --laser: var(--accent-text); background-color: var(--border-strong); color: var(--ink); }
+.rs-btn--outline::before {
+  content: ""; position: absolute; inset: 1.5px; z-index: -1; background-color: var(--surface);
+  background-image: linear-gradient(var(--laser), var(--laser)); background-repeat: no-repeat; background-size: 0% 2px; background-position: left calc(100% - 4px);
+  transition: background-color .2s ease, background-size .45s var(--ease-cut, ease);
+  clip-path: polygon(calc(var(--c) - 1px) 0, calc(100% - var(--c) + 1px) 0, 100% calc(var(--c) - 1px), 100% calc(100% - var(--c) + 1px),
+                     calc(100% - var(--c) + 1px) 100%, calc(var(--c) - 1px) 100%, 0 calc(100% - var(--c) + 1px), 0 calc(var(--c) - 1px));
+}
+.rs-btn--outline:hover { background-color: var(--brand-brown); }
+.rs-btn--outline:hover::before { background-color: var(--brand-tint); background-size: 100% 2px; }
+[dir="rtl"] .rs-btn--outline::before { background-position: right calc(100% - 4px); }
+.rs-btn--outline { background-image: none; }
+.rs-btn--outline.rs-fasteners::after { --dot: var(--fastener); }
+.rs-btn--on-photo.rs-btn--outline::before { background-color: rgba(20,17,15,.8); }
+.rs-btn--on-photo.rs-btn--outline:hover::before { background-color: rgba(20,17,15,.95); }
+.rs-btn--on-photo.rs-btn--outline { --laser: #fff; color: #fff; background-color: rgba(255,255,255,.75); }
+.rs-btn--sm { --c: var(--chamfer-sm); min-height: 44px; padding: 0 20px; font-size: 13px; }
+
+/* ---------- Cards ---------- */
+.rs-card {
+  --c: var(--chamfer-lg); position: relative;
+  background: var(--surface-raised); color: var(--ink);
+}
+.rs-card.rs-fasteners::after { --dot: var(--border-strong); --fi: 11px; }
+
+/* ---------- Form fields ---------- */
+.rs-input {
+  --c: var(--chamfer-sm);
+  width: 100%; box-sizing: border-box; min-height: var(--control-height); padding: 0 var(--space-3);
+  font: 400 16px/24px var(--font-sans); color: var(--ink);
+  background: var(--surface-sunken); border: 0;
+  --edge-w: 1.5px; --edge-c: var(--border-strong); box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+.rs-input:focus { outline: none; --edge-w: 2px; --edge-c: var(--blue-text); box-shadow: inset 0 0 0 2px var(--blue-text); }
+.rs-field-label { display: block; margin-bottom: var(--space-1); font: 600 13px/16px var(--font-tech);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* ---------- Chips ---------- */
+.rs-chip { --c: var(--chamfer-sm); display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  font: 600 12px/16px var(--font-tech); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--brand-tint); color: var(--ink); }
+.rs-chip--ok { color: var(--success); }
+
+/* ---------- Section label ---------- */
+.rs-label { font: 600 13px/16px var(--font-tech); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent-text); margin: 0 0 var(--space-2); }
+.rs-label::before { content: "+"; color: var(--brand-blue); font-size: 18px; margin-right: 8px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card, .rs-btn .ico, .rs-btn--outline::before { transition: none; } .rs-ripple { display: none; } .rs-btn:active { transform: none; } }
+
+/* ---------- Chamfer outline ----------
+   Plates with an inset outline (box-shadow) lose it where clip-path cuts the corners.
+   The outline width/colour live in --edge-w / --edge-c; this layer draws the four
+   45° segments so the line runs all around the plate, chamfers included. */
+.hdr__search, .garage-chip, .vehicle-card, .part-toggle, .cat-tabs button, .product-card, .rs-btn.is-added:not(.rs-btn--outline),
+.gallery__nav .icon-btn, .fav-btn, .google-btn, .shop__search, .part-row, .part-row__check { position: relative; }
+/* each plate starts without outline: the variables must not leak from a parent plate */
+:where(.hdr__search, .garage-chip, .vehicle-card, .part-toggle, .cat-tabs button, .product-card, .rs-btn, .icon-btn, .fav-btn, .google-btn,
+  .shop__search, .part-row, .part-row__check, .rs-input) { --edge-w: 0px; --edge-c: transparent; }
+.hdr__search::before, .garage-chip::before, .vehicle-card::before, .part-toggle::before, .cat-tabs button::before, .product-card::before,
+.rs-btn.is-added:not(.rs-btn--outline)::before, .gallery__nav .icon-btn::before, .fav-btn::before, .google-btn::before, .shop__search::before,
+.part-row::before, .part-row__check::before {
+  --e: var(--edge-c, transparent); --w: var(--edge-w, 0px);
+  background-image:
+    linear-gradient(to bottom right, transparent 50%, var(--e) 50%, var(--e) calc(50% + var(--w)), transparent calc(50% + var(--w))),
+    linear-gradient(to bottom left, transparent 50%, var(--e) 50%, var(--e) calc(50% + var(--w)), transparent calc(50% + var(--w))),
+    linear-gradient(to top right, transparent 50%, var(--e) 50%, var(--e) calc(50% + var(--w)), transparent calc(50% + var(--w))),
+    linear-gradient(to top left, transparent 50%, var(--e) 50%, var(--e) calc(50% + var(--w)), transparent calc(50% + var(--w)));
+  background-size: var(--c) var(--c); background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+}
+.hdr__search::before, .garage-chip::before, .vehicle-card::before, .part-toggle::before, .cat-tabs button::before, .product-card::before,
+.rs-btn.is-added:not(.rs-btn--outline)::before, .gallery__nav .icon-btn::before, .fav-btn::before, .google-btn::before, .shop__search::before,
+.part-row::before, .part-row__check::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+/* inputs cannot hold pseudo-elements: the segments go in their own background */
+.rs-input { background-image:
+    linear-gradient(to bottom right, transparent 50%, var(--edge-c) 50%, var(--edge-c) calc(50% + var(--edge-w)), transparent calc(50% + var(--edge-w))),
+    linear-gradient(to bottom left, transparent 50%, var(--edge-c) 50%, var(--edge-c) calc(50% + var(--edge-w)), transparent calc(50% + var(--edge-w))),
+    linear-gradient(to top right, transparent 50%, var(--edge-c) 50%, var(--edge-c) calc(50% + var(--edge-w)), transparent calc(50% + var(--edge-w))),
+    linear-gradient(to top left, transparent 50%, var(--edge-c) 50%, var(--edge-c) calc(50% + var(--edge-w)), transparent calc(50% + var(--edge-w)));
+  background-size: var(--c) var(--c); background-repeat: no-repeat; background-position: left top, right top, left bottom, right bottom; }

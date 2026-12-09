@@ -5,7 +5,7 @@
  *
  * renderTruck({ vehicle, paint, parts: ['rack','canopy',...], highlight, ghost, uid, label })
  */
-import { PAINTS } from '../../data/vehicles.js';
+import { PAINTS, vehicleName } from '../../data/vehicles.js';
 
 const STEEL = '#26231f';
 const STEEL_2 = '#3a3530';
@@ -228,7 +228,7 @@ export function renderTruck({ vehicle, paint, parts = [], highlight = null, ghos
   const frontWin = `M${bPillar + 4} ${topW} L${g.roofFront - 2} ${topW} Q${g.roofFront + 7} ${topW} ${g.roofFront + 11} ${topW + 5} L${g.wsX - 16} ${g.beltY - 5} L${g.wsX - 22} ${g.beltY - 2} L${bPillar + 4} ${g.beltY - 2} Z`;
   const flare = (x) => `M${x - g.arch - 7} ${g.bottom + 3} L${x - g.arch - 4} ${g.bottom - 3} A${g.arch + 4} ${g.arch + 4} 0 0 1 ${x + g.arch + 4} ${g.bottom - 3} L${x + g.arch + 7} ${g.bottom + 3} L${x + g.arch} ${g.bottom + 3} L${x + g.arch} ${g.bottom} A${g.arch} ${g.arch} 0 0 0 ${x - g.arch} ${g.bottom} L${x - g.arch} ${g.bottom + 3} Z`;
 
-  return `<svg class="rs-truck ${className}" viewBox="0 0 640 260" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="rs-truck ${className}" viewBox="0 0 640 260" role="img" aria-label="${label || vehicleName(vehicle) || 'Pick-up'}" xmlns="http://www.w3.org/2000/svg">
   <ellipse class="rs-truck__shadow" cx="318" cy="${g.groundY + 2}" rx="296" ry="9" fill="#000" opacity=".28"/>
   <g class="rs-truck__body${ghost ? ' is-ghost' : ''}">
     ${behind}
