@@ -959,7 +959,8 @@ select.rs-input { max-width: 100%; text-overflow: ellipsis; }
 /* About: visit the workshop */
 .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 .visit .link-arrow { display: inline-block; margin-top: var(--space-3); }
-.visit__facts { margin: 0; padding: var(--space-5); display: grid; gap: var(--space-4); }
+.visit__facts { padding: var(--space-5); display: grid; gap: var(--space-5); justify-items: start; }
+.visit__facts dl { margin: 0; display: grid; gap: var(--space-4); }
 .visit__facts dt { font: 600 12px/16px var(--font-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
 .visit__facts dd { margin: 4px 0 0; font: 600 20px/28px var(--font-display); color: var(--ink); }
 .visit__facts dd[dir="ltr"] { text-align: start; }

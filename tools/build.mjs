@@ -124,7 +124,7 @@ function head(t, page) {
   <link rel="icon" href="/assets/img/logo/rivoshield-mark-dark-bg.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);})();</script>
+  <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
   <link rel="preload" href="/assets/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>${t.lang === 'ar' ? `
   <link rel="preload" href="/assets/fonts/ReadexPro-arabic.woff2" as="font" type="font/woff2" crossorigin>` : ''}

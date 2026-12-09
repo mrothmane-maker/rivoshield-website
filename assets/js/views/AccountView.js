@@ -39,7 +39,8 @@ export class AccountView {
   }
   render() {
     const { t, user } = this;
-    if (!user.ready) { this.root.innerHTML = ''; return; }
+    // first visit: show the sign-in form at once instead of waiting for the sign-in service
+    if (!user.ready && user.maybeSignedIn) { this.root.innerHTML = ''; return; }
     if (!user.signedIn) {
       if (this.mode === 'guest') return;
       this.mode = 'guest';

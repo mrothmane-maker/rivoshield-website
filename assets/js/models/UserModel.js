@@ -7,9 +7,11 @@ export class UserModel extends Observable {
     super();
     this.user = null;
     this.ready = false;
+    // a hint kept by this site only: was someone signed in on this browser last time?
+    try { this.maybeSignedIn = localStorage.getItem('rs-signed-in') === '1'; } catch { this.maybeSignedIn = false; }
     this.service = createAuthService();
     this.cloud = this.service.cloud;
-    Promise.resolve(this.service.onChange((u) => { const prev = this.user; this.user = u; this.ready = true; this.emit({ prev }); }))
+    Promise.resolve(this.service.onChange((u) => { const prev = this.user; this.user = u; this.ready = true; try { if (u) localStorage.setItem('rs-signed-in', '1'); else localStorage.removeItem('rs-signed-in'); } catch { /* ignore */ } this.emit({ prev }); }))
       .catch((e) => { console.warn(e); this.ready = true; this.emit({}); });
   }
   get signedIn() { return !!this.user; }

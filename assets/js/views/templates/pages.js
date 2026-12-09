@@ -255,12 +255,14 @@ ${crumbs(t, [[t('nav.workshop')]])}
 <section class="section"><div class="container visit">
   <div data-reveal>${sectionHead(t('about.visitLabel'), t('about.visitT'), t('about.visitP'))}
     <a class="link-arrow" href="${t.url('/')}#process">${esc(t('about.visitProcess'))} →</a></div>
-  <dl class="visit__facts rs-card rs-fasteners" data-cut>
-    <div><dt>${esc(t('contact.where'))}</dt><dd>${esc(t('hero.where'))}</dd></div>
-    <div><dt>${esc(t('about.visitCoords'))}</dt><dd dir="ltr">32.24° N · 7.95° W</dd></div>
-    <div><dt>${esc(t('about.visitHours'))}</dt><dd>${esc(t('contact.hours'))}</dd></div>
-    <div class="visit__cta"><a class="rs-btn rs-btn--blue rs-fasteners" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}${esc(t('about.visitCall'))}</a></div>
-  </dl>
+  <div class="visit__facts rs-card rs-fasteners" data-cut>
+    <dl>
+      <div><dt>${esc(t('contact.where'))}</dt><dd>${esc(t('hero.where'))}</dd></div>
+      <div><dt>${esc(t('about.visitCoords'))}</dt><dd dir="ltr">32.24° N · 7.95° W</dd></div>
+      <div><dt>${esc(t('about.visitHours'))}</dt><dd>${esc(t('contact.hours'))}</dd></div>
+    </dl>
+    <a class="rs-btn rs-btn--blue rs-fasteners" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}${esc(t('about.visitCall'))}</a>
+  </div>
 </div></section>`;
 }
 
