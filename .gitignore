@@ -1,5 +1,5 @@
 # Dependencies and local work
-node_modules/
+node_modules
 tools/.work/
 *.zip
 
