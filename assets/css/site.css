@@ -36,6 +36,8 @@ button { font: inherit; color: inherit; }
 
 /* Logo swaps with theme */
 .logo { display: inline-flex; flex: none; }
+.logo img { transition: translate .3s var(--ease-settle); }
+.logo:hover img { translate: 0 -2px; }
 .logo img { height: 40px; width: auto; }
 .logo--on-light { display: none !important; }
 [data-theme="light"] .logo--on-light { display: block !important; }
