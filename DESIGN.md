@@ -36,82 +36,86 @@ Taken from B for details: the background stays the wireframe terrain and road, n
 **drawing of the piste** (a CAD wireframe of where the parts go). The 404 is a kilometre marker
 reading "PK ???". From C: the fastener dots snap in at the end of every cut.
 
-## Concept card
+## Concept card (v2, luxury direction, December 2026)
+
+The owner asked for a luxury, big-company look, new colours, the Synth geometric face, and
+motion that guides the customer to the next action instead of decorating. The concept stays
+"Du plan à la tôle" (both blind critics read it back correctly); what changes is the finish
+and the job of the motion.
 
 ```
-Idea:        Every RIVOSHIELD part is drawn, then cut from steel plate; the site does the same in front of you.
-Metaphor:    a SolidWorks drawing sheet on the workshop bench, and the laser cutter
-Signature:   "the cut": a laser line traces a plate's 45° chamfered outline, the content appears
-             inside the cut, the four fastener dots snap in (product plates, hero plate, buttons)
-Emotion:     precise, physical, local: real steel made in Morocco, measured in millimetres
-Motion verb: cut, then settle (a line traces at constant speed, the plate settles with a short ease, bolts snap)
-Screenshot:  the hero: the headline on a plate whose outline is being cut, the wireframe Atlas
-             behind, a dimension line reading "3,0 mm"
+Idea:        Every RIVOSHIELD part is drawn, then cut from steel; one cut line leads you from
+             the drawing to your own truck and to the order.
+Metaphor:    the laser's path on a dark steel sheet: one bronze line, never interrupted
+Signature:   "le tracé": a single bronze line starts at the hero headline, runs down the page
+             and stops at each section's one action (choose the pickup, see the parts, order);
+             the action it reaches lights up. Same line answers every primary hover.
+Emotion:     quiet, expensive, exact: a dark showroom with one warm light that shows the way
+Motion verb: trace, then rest (the line moves at constant speed and stops on an action)
+Screenshot:  the hero in Synth Thin over the night drive, the bronze line leaving the
+             headline and arriving at "Choisir mon pick-up"
 ```
 
 ## Driver
 
-One driver module, `CutDriver`: a single progress value per plate (0 to 1) feeds the outline
-trace (stroke-dashoffset on an SVG path of the chamfered outline), the content reveal
-(clip-path inset following the trace) and the fastener snap (dots scale in at 0.9 to 1).
-Scroll drives it on entry (ScrollTrigger, once); hover replays the trace on the outline only.
-Idle: the background wireframe road keeps rolling on the GSAP ticker (paused when the tab is
-hidden or the canvas is off screen, off under reduced motion). That is the concept at rest:
-the drawing of the piste keeps being drawn.
+One driver, `GuideDriver`: page scroll progress feeds the bronze guide line (scaleY of a
+fixed-width line in the content margin), and each section's `[data-guide-stop]` element gets
+`is-reached` when the line arrives, which lights that action (bronze outline trace + arrow
+step). The next action is chosen from state, not from position alone:
 
-The process section has its own driver: one scroll progress (monotonic, a cut cannot be
-undone) feeds the cutline stroke, the laser head position, the drilled holes, the percentage
-readout and the active process step, so all five always agree.
+| State | Next action everywhere (phone bar, header chip, hero CTA) |
+|---|---|
+| no pickup chosen | Choisir mon pick-up |
+| pickup chosen, no parts | Voir les pièces pour {pickup} |
+| parts in the configuration | Commander ({n} pièces) |
 
-## Palette
+Idle: the background drawing of the piste keeps rolling slowly (GSAP ticker, paused off
+screen and under reduced motion). The plate cut ("CutDriver") stays for product plates.
 
-| Role | Dark "Workshop" (default) | Light "Desert" |
+## Palette ("Noir & bronze")
+
+Research note: black and white palettes read as unique and authentic in luxury advertising
+(Atlantis Press study via CXL); a single metallic accent kept near 10% of the surface guides
+attention to actions without looking cheap. Contrast is measured, not assumed
+(`contrast.py`, WCAG 2.2 AA: text 4.5:1, controls 3:1).
+
+| Role | Dark "Nuit" (default) | Light "Porcelaine" |
 |---|---|---|
-| Ground | `#14110F` | `#F3EDE4` |
-| Raised plate | `#1E1A17` | `#FFFFFF` |
-| Ink | `#FFFFFF` | `#1A1512` |
-| Muted ink | `#BDB3AB` | `#5E534B` |
-| Line | `#332C27` / strong `#6B5F57` | `#D8CDBF` / strong `#8C7F73` |
-| Brand (theme) | `#967969` | `#967969` |
-| Brown button fill | `#7F6252` (white label, 5.6:1) | same |
-| Laser line | `#F1DCCD` | `#7F6252` |
-| Spanish blue | `#0070BB`: one special button per screen and the logo plus only | same |
+| Ground | `#0B0C0E` | `#F1F1EF` |
+| Raised plate | `#15171A` | `#FFFFFF` |
+| Sunken | `#070809` | `#E6E5E1` |
+| Ink | `#F4F3F0` (17.6:1) | `#0E0F11` (17.0:1) |
+| Muted ink | `#A2A6AD` (8.0:1) | `#54575D` (6.4:1) |
+| Line / strong | `#26292E` / `#5F646C` (3.2:1) | `#D6D4CE` / `#8E8B84` (3.0:1) |
+| Bronze accent (key action fill, guide line) | `#C9A46A`, label `#0B0C0E` (8.4:1) | `#A8834C`, label `#0B0C0E` (5.6:1) |
+| Bronze text | `#D2AF78` (9.5:1) | `#775A2D` (5.7:1) |
+| Logo plus | `#0070BB`, in the logo files only | same |
 
-No gradients, no glow, no border-radius. Text contrast is 4.5:1 or more in both themes.
+Bronze marks exactly one thing per screen: the next action. Everything else is ink on ground.
+No gradients except the photo veil, no glow, no border-radius.
 
 ## Type
 
-- **Outfit** (display): weights 600 and 800 used. Titles in sentence case, tracking -0.03em
-  at hero size, -0.02em at section size. Hero `clamp(42px, 6.4vw, 92px)`, leading 0.98.
-- **Readex Pro** (text, UI and Arabic, one variable file per script): 400 body, 500 and 600
-  for UI labels. Labels are uppercase with 0.12 to 0.14em tracking. Body 16 to 18 px, leading 1.55.
-- Self-hosted woff2 in `assets/fonts/`, `font-display: swap`, the display face preloaded.
-  Arabic preloads the Arabic subset of Readex Pro instead.
-
-## Grid and rhythm
-
-12 columns, 1240 px container, 24 px gutter (16 px on phones). Everything starts on the
-container edge; the hero plate is centred because it is the drawing sheet. Section padding
-alternates 120 / 96 px (64 / 56 on phones) so the page does not beat evenly.
+- **Synth** (Taras Pasternak, Pasternak Fonts, 1001Fonts FFC licence: commercial and web
+  embedding allowed, converted to woff2 unmodified, not subset, licence file kept next to
+  it): Thin only, so it is display only, 40 px and up, uppercase, tracking 0.02em, leading
+  0.95. Its chamfered single-line letters are the laser line in type.
+- **Readex Pro** (text, UI, every Arabic line): 300 for large leads, 400 body, 500 / 600 UI.
+  Labels uppercase, 0.14em tracking, 12 to 13 px. Body 16 to 18 px, leading 1.6.
+- Arabic headlines use Readex Pro 300 at the same sizes (Synth has no Arabic).
 
 ## Shape
 
-One rule: every surface is a laser-cut plate. Four corners cut at 45° (`--chamfer-sm` 6 px,
-`--chamfer-md` 10 px, `--chamfer-lg` 18 px), fastener dots on buttons and cards.
+Plates keep the 45° chamfer (it matches Synth's corners). Fastener dots are now reserved for
+the bronze key action and the hero plate: fewer details, more expensive.
 
 ## Motion language
 
-- Eases: `--ease-cut` `cubic-bezier(.65,0,.15,1)` for traces and wipes,
-  `--ease-settle` `cubic-bezier(.2,.8,.2,1)` for things landing.
-- Durations: buttons 0.25 s, plate trace 0.9 s, hero trace 1.3 s, page wipe 0.45 s.
-- Hover on a primary button: a laser line runs along the bottom edge and the arrow moves 4 px.
-  Hover on a plate: the outline is traced again. Links: the underline is cut from left to right.
-- Page transition: a 45° wipe (cross-document View Transitions); the header holds still.
-- One clock: GSAP ticker, Lenis on fine pointers only, ScrollTrigger the only scroll reader.
-  The background canvas runs on the same clock.
-- Reduced motion: no smooth scroll, no scrub, no traces, the canvas draws one still frame,
-  all content visible. If the motion module fails to load, `js-off` shows everything; a CSS
-  failsafe reveals pending items after 4 s regardless.
+- Eases: `--ease-cut` for the guide and traces, `--ease-settle` for landing.
+- The guide line moves with scroll but never jumps back past a reached stop.
+- Primary hover: the bronze line traces along the bottom edge, the arrow steps 4 px.
+- Page transition: 45° wipe in ground colour (View Transitions). Reduced motion: none.
+- Reduced motion: the guide line is drawn full length, every stop already lit, nothing moves.
 
 ## Wireframes
 
@@ -144,6 +148,10 @@ PRODUCT page:  gallery > title, fit question, blue WhatsApp quote > 3D stage > s
 ```
 
 ## Genericness test
+
+- v2: black and gold is the default "luxury" answer. Here the bronze is not decoration: it is
+  only ever the laser line and the next action, and the display face is a single-stroke
+  chamfered line, so the accent and the type are the same object.
 
 - A centred hero over video is the default answer; it stays only because it is drawn as a
   cut plate with fasteners and coordinates, which is RIVOSHIELD's own drawing sheet.

@@ -9,7 +9,7 @@ import { PAINTS, vehicleName } from '../../data/vehicles.js';
 
 const STEEL = '#26231f';
 const STEEL_2 = '#3a3530';
-const BROWN = '#967969';
+const BROWN = '#b08c55'; // bronze detail (recovery points, straps, boards)
 
 const n = (v) => Math.round(v * 10) / 10;
 

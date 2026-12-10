@@ -34,7 +34,7 @@ export function home(t, { shots = [] } = {}) {
       <h1 class="hero__title">${esc(t('hero.title'))}</h1>
       <p class="hero__sub">${esc(t('hero.sub'))}</p>
       <div class="hero__ctas">
-        ${btn(t('hero.cta1'), '#picker', { ico: 'arrow' })}
+        ${btn(t('hero.cta1'), '#picker', { ico: 'arrow', variant: 'blue', attrs: 'data-guide-stop' })}
         ${btn(t('hero.cta2'), t.url('/collections.html'), { variant: 'outline' }).replace('rs-btn--outline', 'rs-btn--outline rs-btn--on-photo')}
       </div>
     </div>
@@ -49,7 +49,7 @@ export function home(t, { shots = [] } = {}) {
 <section class="section section--picker" id="picker">
   <div class="container">
     ${sectionHead(t('picker.label'), t('picker.title'), t('picker.intro'))}
-    <div class="vehicle-grid" data-vehicle-grid>${VEHICLES.map((v) => vehicleCard(v, t)).join('')}</div>
+    <div class="vehicle-grid" data-vehicle-grid data-guide-stop>${VEHICLES.map((v) => vehicleCard(v, t)).join('')}</div>
     <div class="preview rs-card rs-fasteners" data-picker-preview hidden></div>
   </div>
 </section>
@@ -58,7 +58,7 @@ export function home(t, { shots = [] } = {}) {
   <div class="container">
     <div class="section-head-row">
       ${sectionHead(t('products.label'), t('products.title'), t('products.intro'))}
-      <a class="link-arrow" href="${t.url('/collections.html')}">${esc(t('products.all'))}${icon('arrow')}</a>
+      <a class="link-arrow" data-guide-stop href="${t.url('/collections.html')}">${esc(t('products.all'))}${icon('arrow')}</a>
     </div>
     <div class="cat-tabs" role="tablist" aria-label="${esc(t('collections.category'))}" data-cat-tabs>
       <button type="button" role="tab" aria-selected="true" data-cat-tab="all">${esc(t('collections.all'))}</button>

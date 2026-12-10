@@ -176,7 +176,7 @@ export function quoteForm(t, { id = 'quote' } = {}) {
     <div class="chip-checks">${parts.map((p) => `<label class="chip-check"><input type="checkbox" name="parts" value="${p.id}"><span class="rs-chip">${esc(t.pick(p.name))}</span></label>`).join('')}</div></fieldset>
   <div class="field"><label class="rs-field-label" for="${id}-notes">${esc(t('quote.notes'))}</label><textarea class="rs-input" id="${id}-notes" name="notes" rows="3" placeholder="${esc(t('quote.notesPh'))}"></textarea></div>
   <div class="quote-form__foot">
-    <button type="submit" class="rs-btn rs-btn--blue rs-fasteners">${icon('whatsapp')} ${esc(t('quote.send'))}</button>
+    <button type="submit" class="rs-btn rs-btn--blue rs-fasteners" data-guide-stop>${icon('whatsapp')} ${esc(t('quote.send'))}</button>
     <p class="quote-form__reassure">${esc(t('quote.reassure'))}</p>
   </div>
   <div class="quote-form__feedback" data-quote-feedback aria-live="polite"></div>

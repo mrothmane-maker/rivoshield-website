@@ -115,8 +115,8 @@ function head(t, page) {
   <meta property="og:image" content="${image}">
   <meta property="og:locale" content="${{ fr: 'fr_MA', en: 'en_US', ar: 'ar_MA' }[t.lang]}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f3ede4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f1f1ef" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
@@ -125,7 +125,7 @@ function head(t, page) {
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <link rel="manifest" href="/site.webmanifest">
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
-  <link rel="preload" href="/assets/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/synth/Synth-Thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>${t.lang === 'ar' ? `
   <link rel="preload" href="/assets/fonts/ReadexPro-arabic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
   <link rel="stylesheet" href="/assets/css/tokens.css?v=${VERSION}">

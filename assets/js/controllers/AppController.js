@@ -23,6 +23,7 @@ import { SetupDrawerView } from '../views/SetupDrawerView.js';
 import { AuthModalView } from '../views/AuthFormView.js';
 import { GalleryView } from '../views/GalleryView.js';
 import { QuoteFormView } from '../views/QuoteFormView.js';
+import { NextStepView } from '../views/NextStepView.js';
 import { partsFor } from '../views/templates/components.js';
 import { PAGE_CONTROLLERS } from './PageControllers.js';
 
@@ -55,6 +56,7 @@ export class AppController {
     this.auth = new AuthModalView(t, this.user, { onDone: (u) => u && this.toast.show(t('auth.welcome', { name: u.name }), 'user') });
     qsa('[data-auth-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); this.auth.open(b.dataset.authOpen || 'signIn'); }));
 
+    this.next = new NextStepView(t, models);
     this.bindProductCards();
     this.bindAccountSync();
     qsa('[data-gallery]').forEach((g) => new GalleryView(g));

@@ -1,48 +1,58 @@
 /* RIVOSHIELD tokens: generated from tokens.json. Dark is default; add data-theme="light" on <html> for Desert. */
-/* Self-hosted fonts (SIL Open Font License): Outfit for display, Readex Pro for text, UI, specs and Arabic. */
-@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/Outfit-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Self-hosted fonts. Synth (Pasternak Fonts, 1001Fonts FFC licence: commercial and web use allowed, file unmodified) for display; Readex Pro (SIL OFL) for text, UI, specs and Arabic. */
+@font-face { font-family: "Synth"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/synth/Synth-Thin.woff2") format("woff2"); }
 @font-face { font-family: "Readex Pro"; font-style: normal; font-weight: 160 700; font-display: swap; src: url("../fonts/ReadexPro-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Readex Pro"; font-style: normal; font-weight: 160 700; font-display: swap; src: url("../fonts/ReadexPro-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 :root, [data-theme="dark"] {
-  --surface: #14110f;
-  --surface-raised: #1e1a17;
-  --surface-sunken: #0d0b0a;
-  --border: #332c27;
-  --border-strong: #6b5f57;
-  --ink: #ffffff;
-  --ink-muted: #bdb3ab;
-  --brand-brown: #967969;
-  --brown-ui: #7f6252;
-  --brown-ui-hover: #6a5144;
-  --accent-text: #c2aa9b;
-  --brand-tint: #2a211c;
-  --brand-blue: #0070bb;
-  --brand-blue-hover: #005a96;
-  --blue-text: #5cb0ea;
-  --on-brand: #ffffff;
-  --fastener: #ffffff;
-  --overlay: rgba(13,11,10,0.6);
-  --success: #5fd3a2;
+  /* "Noir & bronze": dark "Nuit" is the default. Bronze marks only the next action. */
+  --surface: #0b0c0e;
+  --surface-raised: #15171a;
+  --surface-sunken: #070809;
+  --border: #26292e;
+  --border-strong: #5f646c;
+  --ink: #f4f3f0;
+  --ink-muted: #a2a6ad;
+  --accent: #c9a46a;          /* bronze: the guide line, the key action, small marks */
+  --accent-text: #d2af78;     /* bronze for text and icons, 9.5:1 */
+  --accent-tint: #1b1914;
+  --accent-ui: #f4f3f0;       /* default and selected fills: solid ink */
+  --accent-ui-hover: #ffffff;
+  --on-accent-ui: #0b0c0e;
+  --key: #c9a46a;             /* the one key action per screen (rs-btn--blue) */
+  --key-hover: #d9b882;
+  --on-key: #0b0c0e;
+  --brand-blue: #0070bb;      /* logo plus only, lives in the logo files */
+  --focus: #d2af78;
+  --fastener: #0b0c0e;
+  --overlay: rgba(7,8,9,0.62);
+  --success: #6fd3a8;
   --warning: #f0b955;
   --danger: #ff7a7f;
-  --shadow-card: 0 14px 36px rgba(0,0,0,0.5);
+  --shadow-card: 0 18px 40px rgba(0,0,0,0.55);
 }
 [data-theme="light"] {
-  --surface: #f3ede4;
+  --surface: #f1f1ef;
   --surface-raised: #ffffff;
-  --surface-sunken: #e7ded2;
-  --border: #d8cdbf;
-  --border-strong: #8c7f73;
-  --ink: #1a1512;
-  --ink-muted: #5e534b;
-  --accent-text: #6e5446;
-  --brand-tint: #ede3da;
-  --blue-text: #005a96;
-  --fastener: #1a1512;
+  --surface-sunken: #e6e5e1;
+  --border: #d6d4ce;
+  --border-strong: #8e8b84;
+  --ink: #0e0f11;
+  --ink-muted: #54575d;
+  --accent: #a8834c;
+  --accent-text: #775a2d;
+  --accent-tint: #ece6da;
+  --accent-ui: #0e0f11;
+  --accent-ui-hover: #2a2c30;
+  --on-accent-ui: #ffffff;
+  --key: #a8834c;
+  --key-hover: #96733f;
+  --on-key: #0b0c0e;
+  --focus: #775a2d;
+  --fastener: #0b0c0e;
   --success: #13724f;
   --warning: #865400;
   --danger: #b0242c;
-  --shadow-card: 0 10px 28px rgba(26,21,18,0.12);
+  --shadow-card: 0 14px 32px rgba(14,15,17,0.10);
 }
 :root {
   --space-1: 4px;
@@ -63,13 +73,14 @@
   --fastener-inset: 7px;
   --content-max: 1240px;
   --control-height: 52px;
-  --font-display: "Outfit", "Readex Pro", system-ui, sans-serif;
+  --font-display: "Synth", "Readex Pro", system-ui, sans-serif;
+  --font-heading: "Readex Pro", system-ui, sans-serif;
   --font-tech: "Readex Pro", system-ui, sans-serif;
   --font-sans: "Readex Pro", system-ui, sans-serif;
   --font-arabic: "Readex Pro", "Noto Kufi Arabic", sans-serif;
-  /* three weights per family: Outfit 500 / 700 / 800, Readex Pro 400 / 500 / 600 */
-  --w-display: 800; --w-display-sub: 700; --w-display-ui: 500;
-  --track-display: -0.02em;
+  /* Synth comes in Thin only: display at 40 px and up. Readex Pro 300 / 400 / 500 / 600 */
+  --w-display: 100; --w-display-sub: 100; --w-display-ui: 500;
+  --track-display: 0.02em;
   --ease-cut: cubic-bezier(.65,0,.15,1);
   --ease-settle: cubic-bezier(.2,.8,.2,1);
 }

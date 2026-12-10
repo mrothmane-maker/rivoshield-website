@@ -124,6 +124,40 @@ export function start(app) {
     });
   });
 
+
+  // ---- Guide: one bronze line follows the page and stops at each section's action ("le tracé").
+  // The action it reaches lights up once. Desktop draws the rail; every device gets the lit stops.
+  const stops = qsa('[data-guide-stop]');
+  if (stops.length) {
+    const reach = (el) => el.classList.add('is-reached');
+    let rail = null, fill = null, ticks = [];
+    if (matchMedia('(min-width: 1100px)').matches) {
+      rail = document.createElement('div');
+      rail.className = 'guide-rail';
+      rail.setAttribute('aria-hidden', 'true');
+      rail.innerHTML = '<span class="guide-rail__fill"></span>' + stops.map(() => '<span class="guide-rail__tick"></span>').join('');
+      document.body.append(rail);
+      fill = rail.firstElementChild;
+      ticks = [...rail.querySelectorAll('.guide-rail__tick')];
+      const place = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        stops.forEach((el, i) => {
+          const y = el.getBoundingClientRect().top + scrollY - innerHeight * 0.7;
+          ticks[i].style.top = `${gsap.utils.clamp(0, 100, (y / max) * 100)}%`;
+        });
+      };
+      place();
+      ScrollTrigger.addEventListener('refresh', place);
+      // the line never goes back past a stop it has reached
+      let best = 0;
+      ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => { if (self.progress > best) { best = self.progress; fill.style.transform = `scaleY(${best.toFixed(4)})`; } } });
+    }
+    stops.forEach((el, i) => ScrollTrigger.create({
+      trigger: el, start: 'top 70%', once: true,
+      onEnter: () => { reach(el); ticks[i]?.classList.add('is-reached'); },
+    }));
+  }
+
   observe(document);
   // fonts and late images change heights: measure again once everything is in
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

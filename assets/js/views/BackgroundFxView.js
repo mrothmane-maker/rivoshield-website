@@ -11,10 +11,10 @@ import { clock } from '../core/clock.js';
 const TAU = Math.PI * 2;
 const ROWS = 42, COLS = 58, DZ = 1.6, Z0 = 1.6, XS = 1.55;
 const ZMAX = Z0 + (ROWS - 1) * DZ;
-const ACCENT = '150,121,105';      // brand brown #967969: road edges, contour lines, part details
+const ACCENT = '201,164,106';      // bronze #C9A46A: road edges, contour lines, part details
 const PALETTE = {
-  dark: { line: '214,200,189', a: 0.95, blue: 1.35, green: '194,170,155', ga: 1.1, asphalt: '9,7,6', asA: 0.5, dash: '236,226,218' },
-  light: { line: '60,47,39', a: 0.9, blue: 1.1, green: '110,84,70', ga: 1.1, asphalt: '120,104,92', asA: 0.14, dash: '255,255,255' },
+  dark: { line: '196,199,205', a: 0.5, blue: 1.35, green: '201,164,106', ga: 0.9, asphalt: '5,6,7', asA: 0.55, dash: '244,243,240' },
+  light: { line: '40,42,46', a: 0.55, blue: 1.1, green: '120,92,52', ga: 0.9, asphalt: '96,98,102', asA: 0.12, dash: '255,255,255' },
 };
 const RW = 2.3;                   // road half width (two lanes)
 /** Road centre (world x) at a world row: long, gentle curves through the valley. */
