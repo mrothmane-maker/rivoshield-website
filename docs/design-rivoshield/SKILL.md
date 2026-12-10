@@ -1,69 +1,66 @@
 ---
 name: design-rivoshield
-description: RIVOSHIELD brand design system for websites and web pages (truck accessories, Morocco). Use whenever building, redesigning or reviewing a RIVOSHIELD page, landing page, product page, email/HTML mockup or web component, or when the user mentions RIVOSHIELD branding, colors, logo, fonts, chamfer buttons or fastener dots.
+description: RIVOSHIELD brand design system for websites and web pages (truck accessories, Morocco). Use whenever building, redesigning or reviewing a RIVOSHIELD page, landing page, product page, email/HTML mockup or web component, or when the user mentions RIVOSHIELD branding, colors, logo, fonts, chamfer buttons, the bronze key action or the guide line.
 ---
 
 # design-rivoshield
 
-The RIVOSHIELD design system: pickup truck accessories (bumpers, hard-top canopies, bed and luggage racks) designed in SolidWorks and built in Morocco. Every surface looks like a **laser-cut steel plate**: corners chamfered at 45°, fastener dots at the corners, warm brown theme, Spanish blue only where the eye must go.
+The RIVOSHIELD design system: pickup truck accessories (bumpers, hard-top canopies, bed and luggage racks) designed in SolidWorks and built in Ben Guerir, Morocco. Direction "Noir & bronze" (December 2026): **ink on a near-black ground, one bronze line that guides the visitor to the next action**. Every plate keeps the laser-cut 45° chamfer.
 
 ## Files in this skill
 
 | Path | What |
 |---|---|
-| `references/brand-book.md` | Full brand book: voice, color roles, type, shape, motifs, photography, page recipe. **Read first.** |
-| `references/components.md` | Guidelines for every component (Button, Navbar, Hero, FitmentFinder, ProductCard, ProofStrip, ProcessSteps, SpecTable, QuoteForm, SectionLabel, Footer, Logo). |
-| `assets/tokens.css` | All tokens as CSS variables, dark (default) + `[data-theme="light"]` Desert theme, self-hosted `@font-face` rules, `.t-<style>` type classes. |
-| `assets/fonts/` | Outfit and Readex Pro (Latin + Arabic) woff2 files used by `tokens.css`. |
-| `assets/components.css` | Shared classes: `rs-btn` (+ `--blue`, `--outline`, `--sm`, `--on-photo`), `rs-card`, `rs-input`, `rs-chip`, `rs-label`, `rs-chamfer`, `rs-fasteners`. |
+| `references/brand-book.md` | Brand book: voice, color roles, type, shape, the guide, photography, page recipe. **Read first.** |
+| `references/components.md` | Guidelines per component (Button, Navbar, Hero, FitmentFinder, ProductCard, ProofStrip, ProcessSteps, SpecTable, QuoteForm, SectionLabel, Footer, Logo, NextStep, LegalPage). |
+| `assets/tokens.css` | All tokens as CSS variables: dark "Nuit" (default) + `[data-theme="light"]` "Porcelaine", self-hosted `@font-face`. |
+| `assets/fonts/` | Readex Pro (Latin + Arabic) and the Synth licence. Synth itself loads from rivoshield.com (the licence forbids shipping it in a download package). |
+| `assets/components.css` | Shared classes: `rs-btn` (+ `--blue` = bronze key, `--outline`, `--sm`, `--on-photo`), `rs-card`, `rs-input`, `rs-chip`, `rs-label`, `rs-chamfer`, `rs-fasteners`. |
 | `assets/tokens.json` | Source tokens with a usage note on every value. |
-| `assets/snippets/<Component>.html` | Working HTML for each component (loads `../tokens.css` and `../components.css`). |
-| `assets/logos/` | Real logo, from the original vector drawing: `rivoshield-logo-dark-bg.svg/png` (white, for dark backgrounds), `rivoshield-logo-light-bg.svg/png` (black, for light), `rivoshield-mark-*.svg` (mark alone, favicon). |
+| `assets/snippets/<Component>.html` | Working HTML per component (loads `../tokens.css` and `../components.css`). |
+| `assets/logos/` | Real logo files: white on dark, black on light, mark alone for the favicon. |
 
 ## How to build a page
 
-1. Read `references/brand-book.md`, then the component guidelines you need in `references/components.md`.
-2. Copy `assets/tokens.css` and `assets/components.css` into the project (e.g. `styles/`), and the logos into `assets/logo/`. Use variables by name (`var(--surface)`, `var(--space-5)`), never raw hex values.
-3. Start each section from the matching snippet in `assets/snippets/`, then adapt the content.
-4. Home page order: Navbar → Hero → FitmentFinder → Products grid → ProofStrip → ProcessSteps → Gallery → FAQ → QuoteForm → Footer.
-5. Before finishing, run the checklist below in **both themes**.
+1. Read `references/brand-book.md`, then the components you need in `references/components.md`.
+2. Copy `assets/tokens.css`, `assets/components.css`, `assets/fonts/` and the logos into the project. Use variables by name (`var(--surface)`, `var(--key)`), never raw hex.
+3. Start each section from its snippet in `assets/snippets/`.
+4. Home order: Navbar → Hero → FitmentFinder → Products → ProofStrip → ProcessSteps → Gallery → FAQ → QuoteForm → Footer (with the legal row).
+5. Decide the page's **one next action** before styling anything. It gets the bronze key; nothing else does.
+6. Run the checklist in **both themes**.
 
 ## Non-negotiable rules
 
-- **Themes:** dark "Workshop" is the default (`#14110F` background, **white text**); light "Desert" via `data-theme="light"` on `<html>` (sand `#F3EDE4`). Always include the navbar theme toggle (saved in localStorage; first visit follows `prefers-color-scheme`).
+- **Themes:** dark "Nuit" is the default (`#0B0C0E` ground, `#F4F3F0` ink); light "Porcelaine" via `data-theme="light"` (`#F1F1EF`). Navbar has the theme toggle (localStorage; first visit follows `prefers-color-scheme`).
 - **Colors:**
-  - `brand-brown` #967969 is the theme color.
-  - Brown buttons use `brown-ui` #7F6252 so white labels stay readable.
-  - `brand-blue` #0070BB is for **one special button per screen** (Request a quote, Send on WhatsApp, Build my setup, offers) and the logo plus. Nothing else is blue.
-- **Shape:** no `border-radius`. Buttons, cards, inputs, chips and images have **all four corners cut at 45°** (`--chamfer-sm/md/lg`).
-- **Fasteners:** buttons and cards carry **fastener dots** (`rs-fasteners`).
+  - Bronze `accent` #C9A46A (#A8834C light) is the only brand accent: lines, underlines, icons, the guide rail.
+  - The **key action** (`rs-btn--blue`, fill `--key`, dark label `--on-key`) is bronze, **one per screen**: Choose my pickup, See parts for my pickup, Request a quote, the next-step bar.
+  - Other buttons are the ink plate (`--accent-ui`) or outline.
+  - Bronze text uses `accent-text` (#D2AF78 dark, #775A2D light).
+  - Logo blue #0070BB lives **only inside the logo files**. No blue in the UI.
+- **Shape:** no `border-radius`. Buttons, cards, inputs, chips and images have all four corners cut at 45° (`--chamfer-sm/md/lg`).
+- **Fasteners:** the four dots (`rs-fasteners`) appear **only on the key action**. Other plates keep the chamfer and no dots (`components.css` enforces this).
 - **Fonts:**
-  - Outfit (display): headlines and big numbers, weight 800, sentence case, negative tracking.
-  - Readex Pro (text): body, buttons, nav, labels and specs (uppercase with tracking), and Arabic (`dir="rtl"`).
-  - Self-hosted from `assets/fonts/` (already declared in `tokens.css`); preload the display face. No Google Fonts link.
-  - Don't embed Berlin Sans FB on the web unless the user says they bought a web licence.
-- **Logo:** use the SVG files only, white version on dark and black version on light. Never retype the name in a font, recolor the brackets, or redraw the mark. The plus is always #0070BB.
-- **Section labels:** `rs-label` (adds the blue `+`), uppercase Readex Pro in `accent-text`.
-- **Hero:** full-bleed outdoor photo or muted looping video plus the `overlay` veil, a chamfered plate with fasteners holding a white sentence-case headline, brown primary + outline secondary button.
-- **Motion:** "cut, then settle": plates trace their outline on entry and on hover, buttons get a laser line on hover, pages change with a 45° wipe. One clock, nothing hidden before JS, all off under reduced motion.
-- **Copy:**
-  - Concrete and technical (mm, kg, steel grade).
-  - Name the truck model.
-  - Mention Morocco and WhatsApp.
-  - French first, then Arabic or English.
-  - No AI clichés (unleash, elevate, seamless, next level).
-- **Numbers:** never invent prices, weights or reviews; mark unknowns `TODO-VERIFY`.
+  - **Synth** (display): hero, page and section titles, big numbers. Weight 100, UPPERCASE, tracking 0.02em, line-height about 1.04. Licence: 1001Fonts Free For Commercial Use (Taras Pasternak). Web embedding is allowed; ship the WOFF2 **unmodified** (no subsetting, no renaming), keep `LICENSE-Synth.txt`, never offer it as a download. Latin only.
+  - **Readex Pro** (`--font-heading`, `--font-tech`, `--font-sans`): small headings (500, -0.01em), body, buttons, nav, labels (uppercase, 0.08 to 0.14em), and all Arabic. Arabic display titles: Readex Pro 300, no uppercase, line-height 1.15.
+  - Self-hosted only. Preload Synth.
+- **Logo:** SVG files only, white on dark, black on light. Never retype, recolor or redraw.
+- **Section labels:** `rs-label` (bronze `+`), uppercase Readex Pro in `accent-text`.
+- **Motion: "trace, then rest".** One bronze guide line (desktop rail at the inline-start edge) fills with scroll and never goes back; each section's action (`data-guide-stop`) lights once when reached: the laser cut runs under the button and its arrow steps forward. A next-step bar offers the visitor's next action from what they have done (no pickup → choose; pickup → see its parts; parts → finish my request) and steps aside wherever the page already shows an action. Plates trace their chamfer on entry and hover. One clock (GSAP ticker), nothing hidden before JS, all off under reduced motion.
+- **Copy:** concrete and technical (mm, kg, steel grade); name the truck model; mention Morocco and WhatsApp; French first, then Arabic and English; no AI clichés; no em or en dashes.
+- **Numbers and legal facts:** never invent prices, weights, reviews or company identifiers. Mark them `TODO-VERIFY` in code, or `[[...]]` in legal text (renders as "À compléter").
+- **Standards:** WCAG 2.2 AA (text 4.5:1, controls 3:1, focus not obscured by fixed bars, targets ≥ 24px and 44px for main controls), valid HTML, schema.org JSON-LD, Moroccan law 09-08 (data), 31-08 (consumer, distance selling), 53-05 (electronic exchanges). Every site has: privacy, terms of use, terms of sale, legal notice, cookies, accessibility.
 
 ## Checklist
 
-- [ ] Only tokens used; no stray hex, no border-radius, no gradients or glow.
-- [ ] Exactly one blue button visible per screen.
-- [ ] Text contrast ≥ 4.5:1 in dark AND light (test the theme toggle).
-- [ ] Logo swaps with the theme; favicon from `rivoshield-mark-*`.
-- [ ] Focus rings visible (`--blue-text`), touch targets ≥ 44px (`--control-height` 52px).
-- [ ] Mobile: 375px works with no horizontal scroll, hero headline ~44px, grids collapse to one column.
-- [ ] No em or en dashes in visible text.
+- [ ] Only tokens used; no stray hex, no border-radius, no glow.
+- [ ] Exactly one bronze key action visible per screen; no blue outside the logo.
+- [ ] Fastener dots only on the key action.
+- [ ] Text contrast ≥ 4.5:1 in dark AND light.
+- [ ] Synth only for display, uppercase, weight 100; Arabic falls back to Readex Pro.
+- [ ] Focus rings visible (`--focus`) and never hidden under the header or the next-step bar (`scroll-padding`).
+- [ ] Mobile 375px: no horizontal scroll, grids collapse, next-step bar full width.
 - [ ] `prefers-reduced-motion` respected.
-- [ ] All `TODO-VERIFY` values listed for the user.
+- [ ] Legal pages present and linked from the footer; `[[...]]` and `TODO-VERIFY` values listed for the owner.
 
 Online source of this system (private, owner only): https://claude.ai/artifact/7Pc9SaHSxJ2vvW4yLGPy6A

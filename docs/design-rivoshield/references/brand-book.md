@@ -1,80 +1,79 @@
 # RIVOSHIELD
 
-Pickup truck accessories designed in SolidWorks and built in Morocco: front and rear bumpers, hard-top canopies, modular bed and luggage racks.
+Pickup truck accessories designed in SolidWorks and built in Ben Guerir, Morocco: front and rear bumpers, hard-top canopies, modular bed and luggage racks.
 
-This design system is mainly for the RIVOSHIELD **websites**. Agents building a page read this file first, then use the tokens (colors, type, spacing, chamfer) by name and the shared classes in `components/bundle.css`, never raw values.
+This design system is for the RIVOSHIELD **websites**. Read this file first, then use the tokens by name and the shared classes in `assets/components.css`, never raw values.
 
 ## Brand in one line
 
-**Laser-cut, bolted, engineered.** Every surface looks like a steel plate: corners chamfered at 45°, fastener dots at the corners, warm brown for the theme, Spanish blue only where we want the eye to go.
+**Du plan à la tôle, noir et bronze.** Ink on a near-black ground, laser-cut 45° plates, and one bronze line that leads the visitor from the hero to the action that matters next.
 
 ## Voice and copy
 
 - **Concrete over clever.** "3 mm laser-cut steel, 38 kg" beats "ultra-tough premium build".
-- **Short headlines.** Max 7 words, uppercase in the hero. Example: `TRUCK UPGRADES BUILT FOR THE PISTE`.
-- **Name the truck.** Always say which model fits: "Toyota Hilux 2021 double cab".
+- **Short headlines.** Max 7 words. Synth sets them in uppercase.
+- **Name the truck.** "Toyota Hilux 2021 double cab".
 - **Show the process.** CAD → laser → bending → welding → finish → fit.
-- **Local and reachable.** Mention Morocco, the workshop and WhatsApp.
-- **Banned words:** unleash, elevate, seamless, revolutionary, next level, beast, game-changer.
-- Languages: French first, Arabic (`dir="rtl"`, `arabic-*` styles), English.
+- **Local and reachable.** Ben Guerir, the workshop, WhatsApp.
+- **Banned:** unleash, elevate, seamless, revolutionary, next level, beast, game-changer. No em or en dashes.
+- Languages: French first, Arabic (`dir="rtl"`), English.
 
 ## Visual foundations
 
 ### Themes
-- **Workshop (dark), default:** warm brown-black `surface` #14110F, **white text** (`ink`), brown accents.
-- **Desert (light):** sand `surface` #F3EDE4, near-black text, the same brown and blue.
-- Switch with `data-theme="dark|light"` on `<html>`; the Navbar has the toggle. Respect `prefers-color-scheme` on first visit.
+- **Nuit (dark), default:** `surface` #0B0C0E, ink #F4F3F0, bronze accents.
+- **Porcelaine (light):** `surface` #F1F1EF, ink #0E0F11, deeper bronze.
+- `data-theme="dark|light"` on `<html>`; navbar toggle; first visit follows `prefers-color-scheme`.
 
 ### Color roles
-| Role | Token | Value | Use |
+| Role | Token | Nuit / Porcelaine | Use |
 |---|---|---|---|
-| Theme brown | `brand-brown` | #967969 | Blocks, dividers, underlines, icons, units in stats |
-| Brown buttons | `brown-ui` | #7F6252 | Primary buttons, checked chips (white text passes 4.5:1) |
-| Brown text | `accent-text` | #C2AA9B dark / #6E5446 light | Labels, links, prices |
-| Special blue | `brand-blue` | #0070BB | ONE attraction button per screen (quote, build, offer) and the logo plus |
-| Text | `ink` | white / #1A1512 | All body text |
+| Ground | `surface` | #0B0C0E / #F1F1EF | Page |
+| Plate | `surface-raised` | #15171A / #FFFFFF | Cards, forms |
+| Ink | `ink` | #F4F3F0 (17.6:1) / #0E0F11 (17.0:1) | Text |
+| Muted ink | `ink-muted` | #A2A6AD (8.0:1) / #54575D (6.4:1) | Captions, specs |
+| Bronze | `accent` | #C9A46A / #A8834C | Lines, guide rail, underlines, icons |
+| Bronze text | `accent-text` | #D2AF78 (9.5:1) / #775A2D (5.7:1) | Labels, links, prices |
+| Key action | `key` + `on-key` | #C9A46A + #0B0C0E (8.4:1) / #A8834C + #0B0C0E (5.6:1) | The ONE next action per screen |
+| Ink plate | `accent-ui` + `on-accent-ui` | #F4F3F0 + #0B0C0E / #0E0F11 + #FFFFFF | Normal buttons |
+| Logo blue | `brand-blue` | #0070BB | Inside the logo files only |
 
-No gradients, no glow, no purple. Photos carry the color.
+Why: black and white palettes read as unique and authentic in luxury advertising, and a single metallic accent kept near 10% of the surface guides attention to actions (CXL, Atlantis Press). Bronze marks exactly one thing per screen: the next action. No glow, no border-radius, no gradient except the photo veil.
 
 ### Type
-Two families, self-hosted woff2 in `assets/fonts/` (SIL Open Font License), `font-display: swap`. Preload the display face (and the Arabic subset on Arabic pages).
+- **Synth** (display), Taras Pasternak, Pasternak Fonts. Weight 100, UPPERCASE, tracking 0.02em. Hero clamp(46px, 6.6vw, 104px) / 1.04; section clamp(38px, 4.8vw, 68px). Latin only.
+  - Licence: 1001Fonts Free For Commercial Use. Commercial and web embedding allowed. Conversion to WOFF allowed only unmodified: **no subsetting, no renaming, no glyph edits**. Do not redistribute it as a download. Keep `fonts/synth/LICENSE-Synth.txt`.
+- **Readex Pro** (heading, text, Arabic), SIL OFL. Small headings 500 / -0.01em; body 400, 16 to 18px, leading 1.55; labels and buttons 600 uppercase, 0.08 to 0.14em. Arabic display: 300, no uppercase, leading 1.15.
+- Self-hosted woff2, `font-display: swap`, preload Synth.
 
-- **Outfit** (`display`): headlines, big numbers. Weight 800 for titles, 600 for small display. Sentence case, tracking -0.03em at hero size, -0.02em at section size. Geometric and round like the logo's Berlin Sans FB without copying it.
-- **Readex Pro** (`tech`, `sans`, `arabic`): body text (400), buttons, nav, labels and specs (500 to 600, uppercase, 0.08 to 0.14em tracking), and all Arabic text. One variable font covers Latin and Arabic, so the three languages share one voice.
-- At most these two families and three weights each. Body 16 to 18 px, leading 1.55.
+### Shape: chamfer, few fasteners
+- **No rounded corners.** All four corners cut at 45°: `chamfer-sm` 6px (inputs, chips), `chamfer-md` 10px (buttons), `chamfer-lg` 18px (cards, images).
+- **Fastener dots** only on the key action: the one bolted plate on a clean panel.
+- 8px grid `space-1`…`space-9`; content max `content-max`.
 
-### Shape: chamfer + fasteners
-- **No rounded corners.** Every button, card, input, chip and image has all four corners cut at 45°: `chamfer-sm` 6px (inputs, chips), `chamfer-md` 10px (buttons), `chamfer-lg` 18px (cards, images).
-- **Fastener dots:** four small dots (`fastener-size`) near the corners of buttons and cards, like bolts on a plate. White on filled buttons, `fastener` color on outline ones, `border-strong` on cards.
-- In code: add `rs-chamfer` / `rs-btn` / `rs-card` / `rs-input` / `rs-chip`, plus `rs-fasteners` for the dots.
-- 8px spacing grid `space-1`…`space-9`; sections `space-8` desktop, `space-7` mobile; content max `content-max`.
+### Motifs
+1. The bronze plus (+) before every section label (`rs-label`).
+2. The logo's bracket corners: same 45° as the chamfers.
+3. Drawing lines: dashed dimension lines and tolerance tags, as in the SolidWorks drawings.
 
-### Brand motifs
-1. **The plus mark (+)** in `brand-blue` before every section label (`rs-label`) and on the quote button.
-2. **Bracket corners** of the logo: same 45° angle as the chamfers.
-3. **Drawing lines:** dashed `border-strong` dimension lines and technical tags (± 0.05 mm) as in the SolidWorks drawings.
-
-### Motion: "cut, then settle"
-- The signature is **the cut**: a laser line traces a plate's chamfered outline (SVG `stroke-dashoffset`), the content sits inside it, the fastener dots snap in. Hovering a plate traces it again.
-- Eases: `ease-cut` `cubic-bezier(.65,0,.15,1)` for traces and wipes, `ease-settle` `cubic-bezier(.2,.8,.2,1)` for landing. Buttons 0.25 s, plate trace 0.9 s, hero 1.3 s, page wipe 0.45 s.
-- Button hover: a laser line runs along the bottom edge and the arrow moves 4 px. Link hover: the underline is cut from left to right. Never a colour swap alone.
-- Pages change with a 45° wipe (View Transitions); the header holds still.
-- One clock (GSAP ticker; Lenis smooth scroll on mouse and trackpad only). Under `prefers-reduced-motion` nothing moves and everything is visible. Content is never hidden before the script runs.
+### Motion: "trace, then rest"
+- **The guide (signature):** a bronze line at the page edge fills as the visitor reads and never goes back. Each section's one action (`data-guide-stop`) lights once when the line reaches it: the laser cut runs under the button, the arrow steps forward, then everything rests.
+- **Next step:** one floating bronze plate that says what to do next from what the visitor has done (choose a pickup → see its parts → finish the request). It steps aside wherever the page already shows an action.
+- Plates trace their chamfered outline on entry and hover; button hover runs a laser line along the bottom edge.
+- Eases: `ease-cut` cubic-bezier(.65,0,.15,1) for traces, `ease-settle` cubic-bezier(.2,.8,.2,1) for landing.
+- One clock (GSAP ticker; Lenis on mouse and trackpad only). Reduced motion: no rail, no nudges, everything visible. Content is never hidden before JS.
 
 ### Photography
-Real trucks outdoors: Moroccan pistes, desert, Atlas roads, the workshop. Low ¾ angle, golden hour, warm tones that match the brown. Hero = full-bleed photo or muted looping video with the `overlay` veil and white text.
-
-## Logo
-See the **Logo** component and the Logos asset group. White version on dark, black version on sand, plus mark always #0070BB. Never redraw or retype it.
-
-## Components
-Brand: Logo · Actions: Button · Layout: Navbar (with theme switch), Hero, Footer · Content: SectionLabel, ProcessSteps, ProofStrip, SpecTable · Commerce: FitmentFinder (pick your truck), ProductCard, QuoteForm (sends to WhatsApp).
+Real trucks outdoors: Moroccan pistes, desert, Atlas roads, the workshop. Low ¾ angle. Photos carry the colour; the UI stays ink and bronze.
 
 ## Page recipe (home)
-Navbar → Hero → FitmentFinder → Products grid (ProductCard) → ProofStrip → ProcessSteps → Installs gallery → FAQ → QuoteForm → Footer.
+Navbar → Hero (key: Choose my pickup) → FitmentFinder → Products → ProofStrip → ProcessSteps → Gallery → FAQ → QuoteForm (key: Send) → Footer (legal row).
+
+## Standards
+WCAG 2.2 AA, valid HTML, schema.org JSON-LD (Organization, BreadcrumbList, Product, FAQPage). Moroccan law 09-08 (personal data, CNDP), 31-08 (consumer protection, 7-day withdrawal for distance sales, made-to-measure exception), 53-05 (electronic exchanges). Six legal pages: privacy, terms of use, terms of sale, legal notice, cookies, accessibility.
 
 ## Rules for agents
-1. Load the Google Fonts link, `tokens.css` and `components/bundle.css`.
-2. One blue button per screen; everything else brown or outline.
-3. Text keeps 4.5:1 contrast in both themes; test both before shipping.
-4. Mark invented numbers `TODO-VERIFY`.
+1. Load `tokens.css` and `components.css`; fonts are self-hosted.
+2. One bronze key action per screen; no blue outside the logo.
+3. Text keeps 4.5:1 in both themes; test both.
+4. Mark invented numbers `TODO-VERIFY` and unknown legal facts `[[...]]`.

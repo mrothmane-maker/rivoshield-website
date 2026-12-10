@@ -26,7 +26,7 @@
 }
 
 /* ---------- Buttons ----------
-   Default plate is brown (brown-ui, white label). Blue (.rs-btn--blue) is for ONE special action per screen.
+   Default plate is the ink plate (accent-ui, on-accent-ui label). The bronze key (.rs-btn--blue) is for ONE action per screen; the class name is kept for compatibility.
    Hover = "the cut": a laser line runs along the bottom edge, the plate darkens and the arrow steps forward. */
 .rs-btn {
   --laser: rgba(255,255,255,.85);
