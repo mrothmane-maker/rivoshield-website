@@ -126,6 +126,7 @@ export default {
     welcome: 'Welcome, {name}', bye: 'Signed out',
   },
   account: {
+    keepsT: 'What your account keeps', keepsP: 'On every device, nothing lost.',
     title: 'My account', hello: 'Hello {name}', garage: 'My garage', setup: 'My setup', quotes: 'My quote requests', favorites: 'Saved parts',
     noTruck: 'No truck saved yet.', noQuotes: 'No quote sent yet.', noFav: 'No saved part yet.', signInPrompt: 'Sign in to keep your truck and setup on every visit.',
     since: 'Member since {date}', open: 'Open in builder',

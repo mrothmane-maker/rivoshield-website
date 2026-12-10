@@ -126,6 +126,7 @@ export default {
     welcome: 'Bienvenue, {name}', bye: 'Déconnecté',
   },
   account: {
+    keepsT: 'Ce que votre compte garde', keepsP: 'Sur tous vos appareils, sans rien perdre.',
     title: 'Mon compte', hello: 'Bonjour {name}', garage: 'Mon garage', setup: 'Ma configuration', quotes: 'Mes demandes de devis', favorites: 'Pièces enregistrées',
     noTruck: 'Aucun pick-up enregistré.', noQuotes: 'Aucun devis envoyé.', noFav: 'Aucune pièce enregistrée.', signInPrompt: 'Connectez-vous pour retrouver votre pick-up et votre configuration.',
     since: 'Membre depuis le {date}', open: 'Ouvrir dans le configurateur',

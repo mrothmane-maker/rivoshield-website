@@ -126,6 +126,7 @@ export default {
     welcome: 'مرحباً {name}', bye: 'تم تسجيل الخروج',
   },
   account: {
+    keepsT: 'ما يحفظه حسابك', keepsP: 'على كل أجهزتك، دون أن يضيع شيء.',
     title: 'حسابي', hello: 'مرحباً {name}', garage: 'مرآبي', setup: 'تجهيزي', quotes: 'طلبات عروض الأسعار', favorites: 'القطع المحفوظة',
     noTruck: 'لا توجد سيارة محفوظة.', noQuotes: 'لم ترسل أي طلب بعد.', noFav: 'لا توجد قطع محفوظة.', signInPrompt: 'سجل الدخول لتحتفظ بسيارتك وتجهيزك.',
     since: 'عضو منذ {date}', open: 'افتح في المصمم',

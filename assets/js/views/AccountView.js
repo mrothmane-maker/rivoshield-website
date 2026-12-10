@@ -46,7 +46,17 @@ export class AccountView {
       this.mode = 'guest';
       const title = qs('[data-account-title]');
       if (title) title.textContent = t('account.title');
-      this.root.innerHTML = `<div class="account-guest rs-card rs-fasteners" style="padding:var(--space-5)" data-auth-inline></div>`;
+      const v = this.garage.vehicle;
+      const keeps = [['truck', t('account.garage')], ['grid', t('account.setup')], ['heart', t('account.favorites')], ['whatsapp', t('account.quotes')]];
+      this.root.innerHTML = `<div class="account-guest-wrap">
+        <div class="account-guest rs-card rs-fasteners" style="padding:var(--space-5)" data-auth-inline></div>
+        <aside class="account-keeps" aria-labelledby="keeps-t">
+          <p class="rs-label" id="keeps-t">${esc(t('account.keepsT'))}</p>
+          <p class="account-keeps__p">${esc(t('account.keepsP'))}</p>
+          <ul class="account-keeps__list">${keeps.map(([ic, label]) => `<li>${icon(ic)}<span>${esc(label)}</span></li>`).join('')}</ul>
+          <div class="account-keeps__truck" aria-hidden="true">${renderTruck({ vehicle: v || VEHICLES[0], paint: this.garage.currentPaint, ghost: !v, uid: 'ak', label: '' })}</div>
+        </aside>
+      </div>`;
       new AuthFormView(qs('[data-auth-inline]', this.root), t, user, { onDone: (u) => this.onSignedIn?.(u) });
       return;
     }
