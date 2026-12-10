@@ -12,6 +12,9 @@ import { icon } from './icons.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/** Display text: escaped, and a hyphenated word (pick-up) is kept on one line. */
+export const disp = (text) => esc(text).replace(/([\p{L}\d]+(?:-[\p{L}\d]+)+)/gu, '<span class="nw">$1</span>');
+
 export const logo = (t, h = 40) => `<a class="logo" href="${t.url('/') }" aria-label="RIVOSHIELD ${esc(t('nav.home'))}">
   <img class="logo--on-dark" src="/assets/img/logo/rivoshield-logo-dark-bg.svg" alt="RIVOSHIELD" height="${h}" width="${Math.round(h * 2.95)}">
   <img class="logo--on-light" src="/assets/img/logo/rivoshield-logo-light-bg.svg" alt="RIVOSHIELD" height="${h}" width="${Math.round(h * 2.95)}">
@@ -19,7 +22,7 @@ export const logo = (t, h = 40) => `<a class="logo" href="${t.url('/') }" aria-l
 
 export const sectionHead = (label, title, intro = '', cls = '') => `<header class="section-head ${cls}" data-reveal>
   <p class="rs-label">${esc(label)}</p>
-  <h2 class="section-title">${esc(title)}</h2>
+  <h2 class="section-title">${disp(title)}</h2>
   ${intro ? `<p class="section-intro">${esc(intro)}</p>` : ''}
 </header>`;
 
@@ -158,23 +161,23 @@ export function footer(t, page) {
     <div class="footer__cols">
       <div class="footer__brand">${logo(t, 44)}<p>${esc(t('footer.about'))}</p>
         <a class="rs-btn rs-btn--sm rs-btn--outline rs-fasteners" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp</a></div>
-      <div><h2>${esc(t('footer.products'))}</h2><ul>${CATEGORIES.map((c) => `<li><a href="${t.url(`/${c.slug}.html`)}">${esc(t.pick(c.name))}</a></li>`).join('')}</ul></div>
-      <div><h2>${esc(t('nav.vehicles'))}</h2><ul>${VEHICLES.filter((v) => v.popular).map((v) => `<li><a href="${t.url(`/vehicles/${v.id}.html`)}">${esc(vehicleName(v))}</a></li>`).join('')}</ul></div>
-      <div><h2>${esc(t('footer.company'))}</h2><ul>
+      <details class="footer__col" open><summary><h2>${esc(t('footer.products'))}</h2>${icon('plus')}</summary><ul>${CATEGORIES.map((c) => `<li><a href="${t.url(`/${c.slug}.html`)}">${esc(t.pick(c.name))}</a></li>`).join('')}</ul></details>
+      <details class="footer__col" open><summary><h2>${esc(t('nav.vehicles'))}</h2>${icon('plus')}</summary><ul>${VEHICLES.filter((v) => v.popular).map((v) => `<li><a href="${t.url(`/vehicles/${v.id}.html`)}">${esc(vehicleName(v))}</a></li>`).join('')}</ul></details>
+      <details class="footer__col" open><summary><h2>${esc(t('footer.company'))}</h2>${icon('plus')}</summary><ul>
         <li><a href="${t.url('/about.html')}">${esc(t('nav.workshop'))}</a></li>
         <li><a href="${t.url('/builder.html')}">${esc(t('nav.builder'))}</a></li>
         <li><a href="${t.url('/contact.html#faq')}">FAQ</a></li>
         <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}</a></li>
-</ul></div>
-      <div><h2>${esc(t('footer.contact'))}</h2><ul>
+</ul></details>
+      <details class="footer__col" open><summary><h2>${esc(t('footer.contact'))}</h2>${icon('plus')}</summary><ul>
         <li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></li>
         <li><a href="mailto:${CONFIG.email}">${icon('mail')} ${esc(CONFIG.email)}</a></li>
         ${CONFIG.instagram ? `<li><a href="${CONFIG.instagram}" target="_blank" rel="noopener">${icon('instagram')} Instagram</a></li>` : ''}
         ${CONFIG.facebook ? `<li><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${icon('facebook')} Facebook</a></li>` : ''}
-        <li><span>${icon('pin')} ${esc(t('contact.where'))} · ${esc(t('hero.where'))}</span></li></ul></div>
+        <li><span>${icon('pin')} ${esc(t('contact.where'))} · ${esc(t('hero.where'))}</span></li></ul></details>
     </div>
     <nav class="footer__legal" aria-label="${esc(t('footer.legal'))}"><ul>${LEGAL_PAGES.map((k) => `<li><a href="${t.url(LEGAL_PATHS[k])}">${esc(t(`legal.${k}`))}</a></li>`).join('')}</ul></nav>
-    <div class="footer__base">
+    <div class="footer__base footer__plate">
       <span>© ${year} RIVOSHIELD. ${esc(t('footer.rights'))}</span>
       ${langSwitch(t, page)}
       <a href="#top" class="link-arrow" data-to-top>${esc(t('footer.top'))}</a>

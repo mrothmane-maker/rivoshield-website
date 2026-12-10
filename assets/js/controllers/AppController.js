@@ -47,6 +47,10 @@ export class AppController {
     this.reveal = new RevealView(this);
     this.bgFx = new BackgroundFxView(this.prefs);
     this.btnFx = new ButtonFxView();
+    // phones: the footer link columns fold into one-tap sections (open by default for no-JS and desktop)
+    const narrow = window.matchMedia('(max-width: 720px)');
+    const fold = () => document.querySelectorAll('.footer__col').forEach((d) => { d.open = !narrow.matches; });
+    fold(); narrow.addEventListener('change', fold);
     this.header = new HeaderView(t, models);
     this.header.partsResolver = () => partsFor(this.setup.items);
     this.header.onGarageClick = () => this.goToPicker();

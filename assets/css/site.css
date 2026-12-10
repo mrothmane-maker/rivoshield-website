@@ -1264,3 +1264,67 @@ p, li, .section-intro { text-wrap: pretty; }
 /* numbers in the stencil face read as Ø: big figures use the text face */
 .admin-kpi__n { font: 300 48px/1.1 var(--font-sans) !important; letter-spacing: -.01em; }
 @media (max-width: 520px) { .order-number { font-size: 18px; } .order-card__head { flex-direction: column; } }
+
+/* ===== Review fixes (Dec 2026) ===== */
+/* a hyphenated word in a display title stays on one line ("PICK-UP", never "PICK- / UP") */
+.nw { white-space: nowrap; }
+/* big figures: the stencil face draws 0 like Ø, so numbers use the text face */
+.proof__stat, .pk__num { font-family: var(--font-sans); font-weight: 300; letter-spacing: -.01em; }
+/* Arabic headings: geometric Kufi (Reem Kufi), the counterpart of the Latin display face */
+[lang="ar"] .section-title, [lang="ar"] .page-title, [lang="ar"] .hero__title, [lang="ar"] .preview__title, [lang="ar"] .mega__title { font-family: var(--font-arabic-display); font-weight: 500; line-height: 1.3; }
+/* hero: a scrim under the text so the headline reads on any frame of the footage */
+.hero__inner { position: relative; }
+.hero__inner::before { content: ""; position: absolute; z-index: -1; inset: 8% -6% 4%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, rgba(8,9,11,.55), rgba(8,9,11,.28) 55%, transparent 75%); }
+.hero__inner > * { position: relative; }
+
+/* footer: link columns are <details>; on desktop they are plain open columns */
+.footer__col > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: default; }
+.footer__col > summary::-webkit-details-marker { display: none; }
+.footer__col > summary .ico { display: none; }
+.footer__col > summary h2 { margin-bottom: var(--space-3); }
+@media (min-width: 721px) { .footer__col > summary { pointer-events: none; } }
+@media (max-width: 720px) {
+  .footer__cols { grid-template-columns: 1fr; row-gap: 0; }
+  .footer__brand { margin-bottom: var(--space-4); }
+  .footer__col { border-top: 1px solid var(--border); }
+  .footer__col:last-of-type { border-bottom: 1px solid var(--border); }
+  .footer__col > summary { min-height: 56px; cursor: pointer; }
+  .footer__col > summary h2 { margin: 0; }
+  .footer__col > summary .ico { display: block; width: 18px; height: 18px; color: var(--accent-text); transition: rotate .3s var(--ease-settle); }
+  .footer__col[open] > summary .ico { rotate: 45deg; }
+  .footer__col > ul { padding-bottom: var(--space-3); }
+  .footer__cols li + li { margin-top: 0; }
+}
+.footer__col > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* footer closing plate: the last line of the page sits on a solid cut plate, like the buttons */
+.footer__plate { --cut: 14px; border-top: 0; padding: var(--space-3) var(--space-4); background: var(--surface-raised);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+[dir="rtl"] .footer__plate { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+
+/* builder: the cut line runs under the steps to where the visitor is (truck 25%, parts 50 to 75%, order 100%) */
+.stepper { position: relative; padding-bottom: 6px; }
+.stepper::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--accent);
+  transform-origin: left; transform: scaleX(var(--trace, 0)); transition: transform .9s linear; }
+[dir="rtl"] .stepper::after { transform-origin: right; }
+.stepper::before { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--border); }
+/* phones and tablets: once a truck is chosen the grid folds to it, colour and Next follow right after */
+.builder__change { display: none; }
+@media (max-width: 1024px) {
+  .builder__vehicles.is-picked > :not([aria-pressed="true"]) { display: none; }
+  .builder__vehicles.is-picked { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .builder__vehicles.is-picked + .builder__change { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: var(--space-2); }
+}
+
+/* hover: paint swatches lift and show a bronze ring; the logo gets a short bronze trace */
+.swatch { transition: transform .25s var(--ease-settle), box-shadow .2s ease; }
+.swatch:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 4px var(--surface); }
+.swatch[aria-checked="true"]:hover { box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 4px var(--surface), inset 0 0 0 6px var(--accent-text); }
+.logo { position: relative; }
+.logo::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -6px; width: 100%; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-cut, ease); }
+[dir="rtl"] .logo::after { transform-origin: right; }
+.logo:hover::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .stepper::after, .logo::after, .swatch { transition: none; } }
+/* phones: messages appear under the header, never over the action buttons at the bottom */
+@media (max-width: 720px) { .toasts { bottom: auto; top: calc(76px + env(safe-area-inset-top)); inset-inline: 16px; transform: none; } }

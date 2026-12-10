@@ -211,7 +211,8 @@ export function quoteSection(t) {
 export function builderStep1(t) {
   return `<div class="builder__step">
         <h2 tabindex="-1">${esc(t('builder.s1t'))}</h2>
-        <div class="builder__vehicles">${VEHICLES.map((v, i) => vehicleCard(v, t, { lazy: i > 5, priority: i < 2 })).join('')}</div>
+        <div class="builder__vehicles" data-builder-vehicles>${VEHICLES.map((v, i) => vehicleCard(v, t, { lazy: i > 5, priority: i < 2 })).join('')}</div>
+        <button type="button" class="link-btn builder__change" data-change-truck>${icon('pickup')} ${esc(t('builder.change'))}</button>
         <p class="rs-field-label" style="margin-top:var(--space-4)">${esc(t('builder.colorT'))}</p>
         <div data-builder-swatches></div>
         <div class="builder__nav"><span></span>${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="2"' })}</div>

@@ -7,6 +7,9 @@ import { esc, btn } from './templates/layout.js';
 import { paintSwatches, partsFor, quoteForm, builderStep1 } from './templates/components.js';
 import { vehicleVisual } from './templates/vehicleVisual.js';
 
+const NARROW = window.matchMedia('(max-width: 1024px)');
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 /** Three-step builder: truck → parts → send. The truck on the left follows every choice. */
 export class BuilderView {
   constructor(root, t, { garage, setup }) {
@@ -18,8 +21,8 @@ export class BuilderView {
     if (this.step > 1 && !garage.vehicle) this.step = 1;
     this.stepBtns.forEach((b) => on(b, 'click', () => this.go(Number(b.dataset.stepBtn))));
     on(this.panel, 'click', (e) => this.onClick(e));
-    garage.subscribe((_, d) => { this.renderStage(); if (this.step === 1) this.syncStep1(); if (d?.type === 'vehicle' && d.changed && this.step === 1) this.renderStepButtons(); });
-    setup.subscribe(() => { this.renderStage(); if (this.step === 2) this.syncStep2(); });
+    garage.subscribe((_, d) => { this.renderStage(); this.renderTrace(); if (this.step === 1) this.syncStep1(); if (d?.type === 'vehicle' && d.changed && this.step === 1) this.renderStepButtons(); });
+    setup.subscribe(() => { this.renderStage(); this.renderTrace(); if (this.step === 2) this.syncStep2(); });
     this.renderStage(true);
     this.renderStep();
   }
@@ -35,7 +38,14 @@ export class BuilderView {
   }
   onClick(e) {
     const vc = e.target.closest('[data-vehicle-card]');
-    if (vc) { this.garage.setVehicle(vc.dataset.vehicleCard); return; }
+    if (vc) {
+      this.showAll = false;
+      this.garage.setVehicle(vc.dataset.vehicleCard);
+      // phones and tablets: the grid folds to the chosen truck, so colour and "next" come right after it
+      if (NARROW.matches) requestAnimationFrame(() => vc.scrollIntoView({ block: 'start', behavior: REDUCED.matches ? 'auto' : 'smooth' }));
+      return;
+    }
+    if (e.target.closest('[data-change-truck]')) { this.showAll = true; this.syncStep1(); return; }
     const sw = e.target.closest('[data-paint]');
     if (sw) { this.garage.setPaint(sw.dataset.paint); return; }
     const part = e.target.closest('[data-part-row]');
@@ -64,6 +74,12 @@ export class BuilderView {
     qs('[data-stage-name]', this.root).textContent = v ? `${vehicleName(v)} · ${t.pick(PAINTS[this.garage.currentPaint]?.label)}` : t('builder.pickFirst');
     qs('[data-stage-count]', this.root).textContent = v ? t('rail.parts_n', { n: this.setup.count }) : '';
   }
+  /** The cut line under the steps: it runs at constant speed to where the visitor is (truck, parts, order). */
+  renderTrace() {
+    const v = !!this.garage.vehicle, n = this.setup.count;
+    const p = this.step === 3 ? 1 : this.step === 2 ? (n ? 0.75 : 0.5) : (v ? 0.25 : 0.04);
+    qs('[data-stepper]')?.style.setProperty('--trace', p);
+  }
   renderStepButtons() {
     this.stepBtns.forEach((b) => {
       const n = Number(b.dataset.stepBtn);
@@ -74,6 +90,7 @@ export class BuilderView {
   renderStep() {
     const { t } = this;
     this.renderStepButtons();
+    this.renderTrace();
     let html = '';
     if (this.step === 1) {
       // the page already holds step 1 from the build: keep those nodes (no second paint of the photos)
@@ -118,6 +135,7 @@ export class BuilderView {
     const sw = qs('[data-builder-swatches]', this.panel);
     if (sw) sw.innerHTML = paintSwatches(this.t, this.garage.currentPaint);
     qsa('[data-vehicle-card]', this.panel).forEach((b) => b.classList.add('is-visible'));
+    qs('[data-builder-vehicles]', this.panel)?.classList.toggle('is-picked', !!v && !this.showAll);
   }
   syncStep2() {
     qsa('[data-part-row]', this.panel).forEach((b) => b.setAttribute('aria-pressed', String(this.setup.has(b.dataset.partRow))));

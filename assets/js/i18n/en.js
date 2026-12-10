@@ -84,6 +84,7 @@ export default {
     msgTitle: 'RIVOSHIELD: new quote request', msgSetup: 'Setup', msgColor: 'Colour',
   },
   builder: {
+    change: 'Change pickup',
     label: 'Builder', title: 'Build your setup', intro: 'Three steps. Watch your truck change as you pick.',
     s1: 'Truck', s2: 'Parts', s3: 'Send',
     s1t: 'Choose your pickup', s2t: 'Fit your parts', s3t: 'Check and send',

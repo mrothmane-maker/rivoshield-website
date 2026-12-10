@@ -16,6 +16,9 @@ import { esc } from './templates/layout.js';
  */
 // one key action per screen: it also steps aside when the page shows its own bronze key, or a grid of cards with their own buttons
 const HIDE_ON = '.hero__ctas, #picker, [data-quote-form], .site-footer, .builder, .product-grid, .vehicle-grid, main .rs-btn--blue';
+// what the floating plate must never sit on
+const CONTENT = 'a, button, input, select, textarea, label, img, video, canvas, p, li, h1, h2, h3, h4, td, th, figcaption, .rs-card, .product-card, .vehicle-card';
+const WIDE = window.matchMedia('(min-width: 721px)');
 const PAGES = new Set(['home', 'collections', 'category', 'vehicles', 'vehicle', 'product', 'about']);
 
 export class NextStepView {
@@ -77,9 +80,24 @@ export class NextStepView {
     }
     this.sync();
   }
+  /**
+   * Desktop: the plate floats in the bottom corner, so it only appears where that corner holds no
+   * content (text, buttons, images, cards). Phones use a full-width bar and the "reading" rule.
+   */
+  cornerFree() {
+    if (!WIDE.matches) return true;
+    const w = this.link.offsetWidth, h = this.link.offsetHeight, rtl = document.dir === 'rtl';
+    const right = rtl ? 24 + w : window.innerWidth - 24, bottom = window.innerHeight - 24;
+    for (const fx of [0.02, 0.35, 0.7, 0.98]) for (const fy of [0.05, 0.5, 0.95]) {
+      const x = right - w * (1 - fx), y = bottom - h * (1 - fy);
+      const hit = document.elementsFromPoint(x, y).find((n) => !this.el.contains(n));
+      if (hit?.closest(CONTENT)) return false;
+    }
+    return true;
+  }
   sync() {
     if (!this.el) return;
-    const show = !!this.action && this.past && this.covering.size === 0 && !this.reading;
+    const show = !!this.action && this.past && this.covering.size === 0 && !this.reading && this.cornerFree();
     this.el.classList.toggle('is-shown', show);
     this.el.inert = !show;
     document.documentElement.classList.toggle('has-next', show);

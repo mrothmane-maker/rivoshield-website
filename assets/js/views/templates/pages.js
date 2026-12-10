@@ -6,7 +6,7 @@ import { LEGAL, LEGAL_PAGES, LEGAL_PATHS } from '../../data/legal.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
-import { esc, btn, sectionHead } from './layout.js';
+import { esc, disp, btn, sectionHead } from './layout.js';
 import { productCard, vehicleCard, proofStrip, processSteps, processDrawing, cutFrame, faqList, gallery, quoteSection, quoteForm, specTable, statusChip, img, partsFor, paintSwatches, builderStep1 } from './components.js';
 
 const HERO_PARTS = ['rack', 'frontBumper', 'rearBumper', 'lightbar'];
@@ -32,7 +32,7 @@ export function home(t, { shots = [] } = {}) {
     <div class="hero__plate" data-cut="hero">
       ${cutFrame('hero')}
       <p class="rs-label hero__label">${t('hero.label').split(' · ').map((x) => `<span>${esc(x)}</span>`).join('<span class="hero__label-sep" aria-hidden="true"> · </span>')}</p>
-      <h1 class="hero__title">${esc(t('hero.title'))}</h1>
+      <h1 class="hero__title">${disp(t('hero.title'))}</h1>
       <p class="hero__sub">${esc(t('hero.sub'))}</p>
       <div class="hero__ctas">
         ${btn(t('hero.cta1'), '#picker', { ico: 'arrow', variant: 'blue', attrs: 'data-guide-stop' })}
@@ -97,7 +97,7 @@ export function collections(t, { cat = null } = {}) {
 ${crumbs(t, c ? [[t('collections.title'), t.url('/collections.html')], [title]] : [[title]])}
 <section class="section section--top">
   <div class="container">
-    <header class="page-head" data-reveal><p class="rs-label">${esc(t('collections.label'))}</p><h1 class="page-title">${esc(title)}</h1><p class="section-intro">${esc(t('collections.intro'))}</p></header>
+    <header class="page-head" data-reveal><p class="rs-label">${esc(t('collections.label'))}</p><h1 class="page-title">${disp(title)}</h1><p class="section-intro">${esc(t('collections.intro'))}</p></header>
     <div class="shop" data-shop data-preset-cat="${cat || ''}">
       <button type="button" class="shop__toggle rs-btn rs-btn--outline rs-btn--sm" data-filters-toggle aria-expanded="false" aria-controls="shop-filters">${icon('sliders')}<span data-filters-label>${esc(t('collections.filterBtn'))}</span></button>
       <aside class="shop__filters rs-card rs-fasteners" id="shop-filters" data-filters aria-label="${esc(t('collections.filters'))}">
@@ -152,7 +152,7 @@ ${crumbs(t, [[t('collections.title'), t.url('/collections.html')], [t.pick(cat.n
     <div class="product-layout__media" data-reveal>${media}${stage}${!media && !stage ? `<div class="cad-placeholder cad-placeholder--lg rs-chamfer">${icon('cad')}<span>SolidWorks · CAD</span></div>` : ''}</div>
     <div class="product-layout__info" data-reveal>
       <p class="rs-label">${esc(t.pick(cat.name))}</p>
-      <h1 class="page-title">${esc(t.pick(p.name))}</h1>
+      <h1 class="page-title">${disp(t.pick(p.name))}</h1>
       <div class="product-meta">${statusChip(p, t)}<span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span></div>
       <p class="lead">${esc(t.pick(p.short))}</p>
       <div class="fit-box rs-card" data-fit-box>
@@ -186,7 +186,7 @@ ${crumbs(t, [[t('nav.vehicles'), t.url('/vehicles/')], [name]])}
   <div class="container vehicle-hero__grid">
     <div data-reveal>
       <p class="rs-label">${esc(t('vehicle.label'))} · ${esc(v.make)}</p>
-      <h1 class="page-title">${esc(t('vehicle.title', { vehicle: name }))}</h1>
+      <h1 class="page-title">${disp(t('vehicle.title', { vehicle: name }))}</h1>
       <p class="section-intro">${esc(t('vehicle.intro', { vehicle: name, years: v.years }))}</p>
       <dl class="bed-specs">
         <div><dt>${esc(t('picker.length'))}</dt><dd>${bed ? `${esc(bed.length)} <small>mm</small>` : esc(t('specs.toConfirm'))}</dd></div>
@@ -213,7 +213,7 @@ export function vehiclesIndex(t) {
   return `
 ${crumbs(t, [[t('nav.vehicles')]])}
 <section class="section section--top"><div class="container">
-  <header class="page-head" data-reveal><p class="rs-label">${esc(t('nav.vehicles'))}</p><h1 class="page-title">${esc(t('mega.byVehicle'))}</h1><p class="section-intro">${esc(t('picker.intro'))}</p></header>
+  <header class="page-head" data-reveal><p class="rs-label">${esc(t('nav.vehicles'))}</p><h1 class="page-title">${disp(t('mega.byVehicle'))}</h1><p class="section-intro">${esc(t('picker.intro'))}</p></header>
   <div class="vehicle-grid">${VEHICLES.map((v, i) => vehicleCard(v, t, { tag: 'a', href: t.url(`/vehicles/${v.id}.html`), lazy: i > 3, priority: i < 2 })).join('')}</div>
 </div></section>`;
 }
@@ -222,7 +222,7 @@ export function builder(t) {
   return `
 <section class="section section--top builder-page">
   <div class="container">
-    <header class="page-head" data-reveal><p class="rs-label">${esc(t('builder.label'))}</p><h1 class="page-title">${esc(t('builder.title'))}</h1><p class="section-intro">${esc(t('builder.intro'))}</p></header>
+    <header class="page-head" data-reveal><p class="rs-label">${esc(t('builder.label'))}</p><h1 class="page-title">${disp(t('builder.title'))}</h1><p class="section-intro">${esc(t('builder.intro'))}</p></header>
     <ol class="stepper" data-stepper>
       ${[1, 2, 3].map((i) => `<li><button type="button" data-step-btn="${i}"${i === 1 ? ' aria-current="step"' : ''}><span class="stepper__num rs-chamfer">${i}</span><span>${esc(t(`builder.s${i}`))}</span></button></li>`).join('')}
     </ol>
@@ -243,7 +243,7 @@ export function about(t, { shots = [] } = {}) {
 ${crumbs(t, [[t('nav.workshop')]])}
 <section class="section section--top">
   <div class="container about-grid">
-    <div data-reveal><p class="rs-label">${esc(t('about.label'))}</p><h1 class="page-title">${esc(t('about.title'))}</h1>
+    <div data-reveal><p class="rs-label">${esc(t('about.label'))}</p><h1 class="page-title">${disp(t('about.title'))}</h1>
       <p class="lead">${esc(t('about.p1'))}</p><p>${esc(t('about.p2'))}</p>
       <div class="hero__ctas">${btn(t('hero.cta1'), t.url('/builder.html'), { ico: 'arrow', variant: 'blue', attrs: 'data-guide-stop' })}</div></div>
     <figure class="about-figure rs-chamfer" data-reveal>${img('rack-9', 'RIVOSHIELD luggage rack fitted on a pickup', { lazy: false, w: 1600, h: 1235 })}</figure>
@@ -274,7 +274,7 @@ ${crumbs(t, [[t('nav.contact')]])}
 <section class="section section--top section--quote" id="quote">
   <div class="container quote-layout">
     <div>
-      <header class="page-head" data-reveal><p class="rs-label">${esc(t('contact.label'))}</p><h1 class="page-title">${esc(t('contact.title'))}</h1><p class="section-intro">${esc(t('quote.intro'))}</p></header>
+      <header class="page-head" data-reveal><p class="rs-label">${esc(t('contact.label'))}</p><h1 class="page-title">${disp(t('contact.title'))}</h1><p class="section-intro">${esc(t('quote.intro'))}</p></header>
       <ul class="contact-list" data-reveal>
         <li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')}<span><small>${esc(t('contact.whatsapp'))}</small>${esc(CONFIG.whatsappDisplay)}</span></a></li>
         <li><a href="mailto:${CONFIG.email}">${icon('mail')}<span><small>${esc(t('contact.email'))}</small>${esc(CONFIG.email)}</span></a></li>
@@ -307,7 +307,7 @@ export function legal(t, key) {
 ${crumbs(t, [[doc.label]])}
 <section class="section section--top legal">
   <div class="container">
-    <header class="page-head legal__head"><p class="rs-label">${esc(L.others)}</p><h1 class="page-title">${esc(doc.title)}</h1><p class="legal__date">${esc(L.updated)}</p><p class="section-intro">${fill(doc.intro)}</p></header>
+    <header class="page-head legal__head"><p class="rs-label">${esc(L.others)}</p><h1 class="page-title">${disp(doc.title)}</h1><p class="legal__date">${esc(L.updated)}</p><p class="section-intro">${fill(doc.intro)}</p></header>
     <div class="legal__grid">
       <nav class="legal__toc" aria-label="${esc(L.toc)}"><p class="legal__toc-h">${esc(L.toc)}</p><ol>${doc.sections.map((sec) => `<li><a href="#${sec.id}">${esc(sec.h)}</a></li>`).join('')}</ol></nav>
       <div class="prose legal__body">${body}</div>
@@ -356,7 +356,7 @@ export function notFound(t) {
     <div class="pk" aria-hidden="true"><span class="pk__top">RS</span><span class="pk__num">???<small>km</small></span></div>
     <div>
       <p class="rs-label">404 · ${esc(t('notFound.label'))}</p>
-      <h1 class="page-title">${esc(t('notFound.title'))}</h1>
+      <h1 class="page-title">${disp(t('notFound.title'))}</h1>
       <p class="section-intro">${esc(t('notFound.text'))}</p>
       <div class="notfound__ctas">${btn(t('notFound.home'), t.url('/'), { ico: 'arrow', variant: 'blue' })}${btn(t('notFound.products'), t.url('/collections.html'), { variant: 'outline' })}</div>
     </div>

@@ -84,6 +84,7 @@ export default {
     msgTitle: 'RIVOSHIELD : nouvelle demande de devis', msgSetup: 'Configuration', msgColor: 'Couleur',
   },
   builder: {
+    change: 'Changer de pick-up',
     label: 'Configurateur', title: 'Configurez votre pick-up', intro: 'Trois étapes. Votre pick-up change à chaque choix.',
     s1: 'Pick-up', s2: 'Pièces', s3: 'Envoi',
     s1t: 'Choisissez votre pick-up', s2t: 'Montez vos pièces', s3t: 'Vérifiez et envoyez',

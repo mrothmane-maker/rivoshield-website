@@ -126,7 +126,7 @@ const fr = {
         'Comptes clients : Firebase Authentication, Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, États-Unis.',
       ] },
       { id: 'data', h: 'Données personnelles', p: ['Le traitement des données est décrit dans la politique de confidentialité. Déclaration CNDP : [[numéro CNDP]].'] },
-      { id: 'credits', h: 'Crédits', p: ['Conception, plans et photos : RIVOSHIELD. Police d’affichage : Synth, de Taras Pasternak (Pasternak Fonts), licence 1001Fonts Free For Commercial Use. Police de texte : Readex Pro (SIL Open Font License). Vidéos d’ambiance : Mixkit.'] },
+      { id: 'credits', h: 'Crédits', p: ['Conception, plans et photos : RIVOSHIELD. Police d’affichage : Synth, de Taras Pasternak (Pasternak Fonts), licence 1001Fonts Free For Commercial Use. Police de texte : Readex Pro, titres arabes : Reem Kufi (SIL Open Font License). Vidéos d’ambiance : Mixkit.'] },
     ],
   },
   cookies: {
@@ -283,7 +283,7 @@ const en = {
         'Customer accounts: Firebase Authentication, Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.',
       ] },
       { id: 'data', h: 'Personal data', p: ['Data processing is described in the privacy policy. CNDP filing: [[CNDP number]].'] },
-      { id: 'credits', h: 'Credits', p: ['Design, drawings and photos: RIVOSHIELD. Display typeface: Synth by Taras Pasternak (Pasternak Fonts), 1001Fonts Free For Commercial Use licence. Text typeface: Readex Pro (SIL Open Font License). Background videos: Mixkit.'] },
+      { id: 'credits', h: 'Credits', p: ['Design, drawings and photos: RIVOSHIELD. Display typeface: Synth by Taras Pasternak (Pasternak Fonts), 1001Fonts Free For Commercial Use licence. Text typeface: Readex Pro and Reem Kufi for Arabic headings (SIL Open Font License). Background videos: Mixkit.'] },
     ],
   },
   cookies: {
@@ -440,7 +440,7 @@ const ar = {
         'حسابات الزبناء: Firebase Authentication، Google LLC، 1600 Amphitheatre Parkway، Mountain View، CA 94043، الولايات المتحدة.',
       ] },
       { id: 'data', h: 'المعطيات الشخصية', p: ['معالجة المعطيات موضحة في سياسة الخصوصية. تصريح CNDP: [[رقم CNDP]].'] },
-      { id: 'credits', h: 'الاعتمادات', p: ['التصميم والرسوم والصور: RIVOSHIELD. خط العناوين: Synth لـ Taras Pasternak (Pasternak Fonts)، رخصة 1001Fonts Free For Commercial Use. خط النصوص: Readex Pro (رخصة SIL Open Font License). مقاطع الفيديو الخلفية: Mixkit.'] },
+      { id: 'credits', h: 'الاعتمادات', p: ['التصميم والرسوم والصور: RIVOSHIELD. خط العناوين: Synth لـ Taras Pasternak (Pasternak Fonts)، رخصة 1001Fonts Free For Commercial Use. خط النصوص: Readex Pro، وخط العناوين العربية: Reem Kufi (رخصة SIL Open Font License). مقاطع الفيديو الخلفية: Mixkit.'] },
     ],
   },
   cookies: {
