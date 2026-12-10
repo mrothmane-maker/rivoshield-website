@@ -158,3 +158,19 @@ PRODUCT page:  gallery > title, fit question, blue WhatsApp quote > 3D stage > s
 - Fade-up on every section was replaced by the cut: plates trace their outline instead.
 - The earlier display font (Paytone One) read as a generic rounded sports face; Outfit at
   800 with tight tracking reads closer to the logo's geometric letters.
+
+## Legal pages and standards (December 2026)
+
+- Six pages in FR/EN/AR, texts in `assets/js/data/legal.js`, paths in `legal-index.js` (small,
+  the only part loaded in the browser): privacy (law 09-08, CNDP), terms of use, terms of sale
+  (law 31-08: 7-day withdrawal, made-to-measure exception of article 38), legal notice, cookies
+  (no consent banner: the site stores only what it needs, no analytics, no ads), accessibility
+  (WCAG 2.2 AA, partially conformant, known limits listed).
+- Facts only the owner can give are written `[[...]]` and render as a marked "À compléter".
+  TODO-VERIFY: a Moroccan lawyer should read the pages before they are relied on.
+- Layout: sticky numbered contents, hairline sections numbered in bronze, links to the other
+  legal pages, legal row in every footer.
+- Checks: html-validate 0 errors on all pages; axe (wcag2a/aa, 21a/aa, 22aa, best-practice) clean
+  in both themes; `scroll-padding-top` and `has-next` bottom padding keep focus visible.
+- Synth licence: embedding on the site is allowed; the design-system zip does not ship the font
+  file (no redistribution as a download) and loads it from rivoshield.com instead.
