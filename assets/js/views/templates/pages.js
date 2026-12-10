@@ -2,6 +2,7 @@
 import { CONFIG } from '../../config.js';
 import { VEHICLES, vehicleName, photoCreditUrl } from '../../data/vehicles.js';
 import { PRODUCTS, CATEGORIES, INTERESTS, categoryById, formatPrice } from '../../data/products.js';
+import { LEGAL, LEGAL_PAGES, LEGAL_PATHS } from '../../data/legal.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
@@ -21,7 +22,7 @@ export function home(t, { shots = [] } = {}) {
   return `
 <section class="hero" data-hero>
   <div class="hero__media" data-hero-media aria-hidden="true">
-    ${CONFIG.heroClips ? `<img class="hero__poster" alt="" width="1280" height="720" fetchpriority="high" decoding="async" data-hero-poster>
+    ${CONFIG.heroClips ? `<img class="hero__poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1280" height="720" fetchpriority="high" decoding="async" data-hero-poster>
     <script>(function(){var n=${CONFIG.heroClips},i=Math.floor(Math.random()*n),s=matchMedia('(max-width: 760px)').matches?'-sm':'';window.__rsHeroFirst=i;document.currentScript.previousElementSibling.src='/assets/video/clips/'+String(i+1).padStart(2,'0')+s+'.jpg';})();</script>
     <noscript><img class="hero__poster" src="/assets/video/clips/01.jpg" alt="" width="1280" height="720"></noscript>`
       : `<img class="hero__poster" src="${CONFIG.heroPoster}" alt="" width="1600" height="900" fetchpriority="high">`}
@@ -288,14 +289,30 @@ ${crumbs(t, [[t('nav.contact')]])}
 <section class="section section--raised" id="faq"><div class="container narrow">${sectionHead(t('faq.label'), t('faq.title'))}${faqList(t)}</div></section>`;
 }
 
-export function privacy(t) {
-  const vars = { email: CONFIG.email, phone: CONFIG.whatsappDisplay };
+/** Legal pages (privacy, terms, sale, notice, cookies, accessibility), from data/legal.js. */
+export function legal(t, key) {
+  const L = LEGAL[t.lang] || LEGAL.fr;
+  const doc = L[key];
+  const fill = (s) => esc(s.replace(/\{email\}/g, CONFIG.email).replace(/\{phone\}/g, CONFIG.whatsappDisplay).replace(/\{site\}/g, CONFIG.siteUrl.replace('https://', '')))
+    .replace(/\[\[(.+?)\]\]/g, (_, x) => `<mark class="legal-todo"><span>${esc(L.todo)}${t.lang === 'fr' ? '&nbsp;:' : ':'}</span> ${x}</mark>`);
+  const body = doc.sections.map((sec) => `<section class="legal__sec" id="${sec.id}" aria-labelledby="h-${sec.id}">
+      <h2 id="h-${sec.id}">${esc(sec.h)}</h2>
+      ${(sec.lead || []).map((x) => `<p>${fill(x)}</p>`).join('')}
+      ${sec.ul ? (sec.ul.every((x) => /^\d+\.\s/.test(x))
+    ? `<ol>${sec.ul.map((x) => `<li>${fill(x.replace(/^\d+\.\s/, ''))}</li>`).join('')}</ol>`
+    : `<ul>${sec.ul.map((x) => `<li>${fill(x)}</li>`).join('')}</ul>`) : ''}
+      ${(sec.p || []).map((x) => `<p>${fill(x)}</p>`).join('')}
+    </section>`).join('');
   return `
-${crumbs(t, [[t('privacy.label')]])}
-<section class="section section--top">
-  <div class="container narrow prose">
-    <header class="page-head"><p class="rs-label">${esc(t('privacy.label'))}</p><h1 class="page-title">${esc(t('privacy.title'))}</h1><p class="section-intro">${esc(t('privacy.updated'))}</p></header>
-    ${[1, 2, 3, 4, 5].map((i) => `<h2${i === 4 ? ' id="delete"' : ''}>${esc(t(`privacy.h${i}`))}</h2><p>${esc(t(`privacy.p${i}`, vars))}</p>`).join('')}
+${crumbs(t, [[doc.label]])}
+<section class="section section--top legal">
+  <div class="container">
+    <header class="page-head legal__head"><p class="rs-label">${esc(L.others)}</p><h1 class="page-title">${esc(doc.title)}</h1><p class="legal__date">${esc(L.updated)}</p><p class="section-intro">${fill(doc.intro)}</p></header>
+    <div class="legal__grid">
+      <nav class="legal__toc" aria-label="${esc(L.toc)}"><p class="legal__toc-h">${esc(L.toc)}</p><ol>${doc.sections.map((sec) => `<li><a href="#${sec.id}">${esc(sec.h)}</a></li>`).join('')}</ol></nav>
+      <div class="prose legal__body">${body}</div>
+    </div>
+    <nav class="legal__others" aria-label="${esc(L.more)}"><p class="legal__toc-h">${esc(L.more)}</p><ul>${LEGAL_PAGES.map((k) => `<li><a href="${t.url(LEGAL_PATHS[k])}"${k === key ? ' aria-current="page"' : ''}>${esc(L[k].label)}</a></li>`).join('')}</ul></nav>
   </div>
 </section>`;
 }

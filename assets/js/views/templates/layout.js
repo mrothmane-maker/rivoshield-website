@@ -3,6 +3,7 @@
  * footer, overlays. Rendered at build time and enhanced by HeaderView.js.
  */
 import { CONFIG } from '../../config.js';
+import { LEGAL_PAGES, LEGAL_PATHS } from '../../data/legal-index.js';
 import { VEHICLES, vehicleName } from '../../data/vehicles.js';
 import { PRODUCTS, CATEGORIES, INTERESTS } from '../../data/products.js';
 import { LANGS, LANG_ORDER, langPrefix } from '../../i18n/index.js';
@@ -64,10 +65,10 @@ function megaMenu(t) {
         </div>
       </div>
       <div class="mega__panels">
-        <section class="mega__panel" data-mega-panel="vehicles"><header><p class="mega__title">${esc(t('mega.byVehicle'))}</p><a href="${t.url('/vehicles/')}" class="link-arrow" data-all-vehicles>${esc(t('mega.allVehicles'))} →</a></header><div class="mega-vehicles">${vehicles}</div></section>
-        <section class="mega__panel" data-mega-panel="products" hidden><header><p class="mega__title">${esc(t('mega.byProduct'))}</p><a href="${t.url('/collections.html')}" class="link-arrow">${esc(t('mega.allProducts'))} →</a></header><div class="mega-tiles">${cats}</div></section>
-        <section class="mega__panel" data-mega-panel="interests" hidden><header><p class="mega__title">${esc(t('mega.byInterest'))}</p></header><div class="mega-tiles">${ints}</div></section>
-        <section class="mega__panel" data-mega-panel="accessories" hidden><header><p class="mega__title">${esc(t('mega.accessories'))}</p></header><div class="mega-tiles">${accs}</div></section>
+        <section class="mega__panel" data-mega-panel="vehicles"><div class="mega__head"><p class="mega__title">${esc(t('mega.byVehicle'))}</p><a href="${t.url('/vehicles/')}" class="link-arrow" data-all-vehicles>${esc(t('mega.allVehicles'))} →</a></div><div class="mega-vehicles">${vehicles}</div></section>
+        <section class="mega__panel" data-mega-panel="products" hidden><div class="mega__head"><p class="mega__title">${esc(t('mega.byProduct'))}</p><a href="${t.url('/collections.html')}" class="link-arrow">${esc(t('mega.allProducts'))} →</a></div><div class="mega-tiles">${cats}</div></section>
+        <section class="mega__panel" data-mega-panel="interests" hidden><div class="mega__head"><p class="mega__title">${esc(t('mega.byInterest'))}</p></div><div class="mega-tiles">${ints}</div></section>
+        <section class="mega__panel" data-mega-panel="accessories" hidden><div class="mega__head"><p class="mega__title">${esc(t('mega.accessories'))}</p></div><div class="mega-tiles">${accs}</div></section>
       </div>
     </div>
   </div>`;
@@ -164,7 +165,7 @@ export function footer(t, page) {
         <li><a href="${t.url('/builder.html')}">${esc(t('nav.builder'))}</a></li>
         <li><a href="${t.url('/contact.html#faq')}">FAQ</a></li>
         <li><a href="${t.url('/account.html')}">${esc(t('header.account'))}</a></li>
-        <li><a href="${t.url('/privacy.html')}">${esc(t('footer.privacy'))}</a></li></ul></div>
+</ul></div>
       <div><h2>${esc(t('footer.contact'))}</h2><ul>
         <li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(CONFIG.whatsappDisplay)}</a></li>
         <li><a href="mailto:${CONFIG.email}">${icon('mail')} ${esc(CONFIG.email)}</a></li>
@@ -172,6 +173,7 @@ export function footer(t, page) {
         ${CONFIG.facebook ? `<li><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${icon('facebook')} Facebook</a></li>` : ''}
         <li><span>${icon('pin')} ${esc(t('contact.where'))} · ${esc(t('hero.where'))}</span></li></ul></div>
     </div>
+    <nav class="footer__legal" aria-label="${esc(t('footer.legal'))}"><ul>${LEGAL_PAGES.map((k) => `<li><a href="${t.url(LEGAL_PATHS[k])}">${esc(t(`legal.${k}`))}</a></li>`).join('')}</ul></nav>
     <div class="footer__base">
       <span>© ${year} RIVOSHIELD. ${esc(t('footer.rights'))}</span>
       ${langSwitch(t, page)}

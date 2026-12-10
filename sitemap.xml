@@ -1008,4 +1008,124 @@
     <changefreq>weekly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://rivoshield.com/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/terms.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/terms.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/terms.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/terms-of-sale.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/terms-of-sale.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/terms-of-sale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/terms-of-sale.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/terms-of-sale.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/terms-of-sale.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/terms-of-sale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/terms-of-sale.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/terms-of-sale.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/terms-of-sale.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/terms-of-sale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/terms-of-sale.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/legal-notice.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/legal-notice.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/legal-notice.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/cookies.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/cookies.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/cookies.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/cookies.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/cookies.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/cookies.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/accessibility.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/ar/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/accessibility.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rivoshield.com/en/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://rivoshield.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rivoshield.com/ar/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rivoshield.com/en/accessibility.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

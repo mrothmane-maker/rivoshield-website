@@ -17,7 +17,7 @@ export function brandMark(v, cls = '') {
   if (!v) return '';
   return v.logo
     ? `<span class="brand-mark${WIDE.has(v.logo) ? ' brand-mark--wide' : ''} ${cls}" style="--logo:url(/assets/img/brands/color/${v.logo}.svg)" role="img" aria-label="${escA(v.make)}"></span>`
-    : `<span class="brand-mark brand-mark--text ${cls}" aria-label="${escA(v.make)}"${WORDMARK[v.make] ? ` style="color:${WORDMARK[v.make]}"` : ''}>${escA(v.make)}</span>`;
+    : `<span class="brand-mark brand-mark--text ${cls}"${WORDMARK[v.make] ? ` style="color:${WORDMARK[v.make]}"` : ''}>${escA(v.make)}</span>`;
 }
 
 /**

@@ -12,6 +12,7 @@ import { makeT, LANG_ORDER, langPrefix, DEFAULT_LANG } from '../assets/js/i18n/i
 import { VEHICLES, vehicleName } from '../assets/js/data/vehicles.js';
 import { PRODUCTS, CATEGORIES } from '../assets/js/data/products.js';
 import { SHOTS } from '../assets/js/data/shots.js';
+import { LEGAL, LEGAL_PAGES, LEGAL_PATHS } from '../assets/js/data/legal.js';
 import { header, footer, overlays, esc } from '../assets/js/views/templates/layout.js';
 import * as pages from '../assets/js/views/templates/pages.js';
 
@@ -47,7 +48,11 @@ function pageList() {
     { id: 'builder', path: '/builder.html', file: 'builder.html', nav: 'builder', render: (t) => pages.builder(t), title: (t) => t('meta.builderTitle'), desc: (t) => t('meta.builderDesc'), priority: '0.8' },
     { id: 'about', path: '/about.html', file: 'about.html', nav: 'about', render: (t) => pages.about(t, { shots: SHOTS }), title: (t) => t('meta.aboutTitle'), desc: (t) => t('meta.aboutDesc'), priority: '0.6' },
     { id: 'contact', path: '/contact.html', file: 'contact.html', nav: 'contact', render: (t) => pages.contact(t), title: (t) => t('meta.contactTitle'), desc: (t) => t('meta.contactDesc'), priority: '0.7' },
-    { id: 'privacy', path: '/privacy.html', file: 'privacy.html', nav: '', render: (t) => pages.privacy(t), title: (t) => t('meta.privacyTitle'), desc: (t) => t('meta.privacyDesc'), priority: '0.3' },
+    ...LEGAL_PAGES.map((k) => ({
+      id: 'legal', path: LEGAL_PATHS[k], file: LEGAL_PATHS[k].slice(1), nav: '', data: { legal: k },
+      render: (t) => pages.legal(t, k),
+      title: (t) => (LEGAL[t.lang] || LEGAL.fr)[k].metaTitle, desc: (t) => (LEGAL[t.lang] || LEGAL.fr)[k].desc, priority: '0.3',
+    })),
     { id: 'account', path: '/account.html', file: 'account.html', nav: '', render: (t) => pages.account(t), title: (t) => t('meta.accountTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
   ];
   return list;
