@@ -4,7 +4,7 @@
  * from the same view templates the browser uses, so Google indexes real HTML.
  * Usage: node tools/build.mjs
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../assets/js/config.js';
@@ -53,6 +53,8 @@ function pageList() {
       render: (t) => pages.legal(t, k),
       title: (t) => (LEGAL[t.lang] || LEGAL.fr)[k].metaTitle, desc: (t) => (LEGAL[t.lang] || LEGAL.fr)[k].desc, priority: '0.3',
     })),
+    { id: 'order', path: '/order.html', file: 'order.html', nav: '', render: (t) => pages.orderPage(t), title: (t) => t('meta.orderTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
+    { id: 'admin', path: '/admin/', file: 'admin/index.html', nav: '', render: () => pages.adminPage(), title: (t) => t('meta.adminTitle'), desc: () => 'Administration RIVOSHIELD', noindex: true, onlyLang: 'fr' },
     { id: 'account', path: '/account.html', file: 'account.html', nav: '', render: (t) => pages.account(t), title: (t) => t('meta.accountTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
   ];
   return list;
@@ -99,7 +101,7 @@ function head(t, page) {
   const title = page.title(t);
   const desc = page.desc(t);
   const image = SITE + (page.image || '/assets/img/products/rack-8.jpg');
-  const alternates = LANG_ORDER.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${langPrefix(l)}${page.path}">`).join('\n  ');
+  const alternates = (page.onlyLang ? [page.onlyLang] : LANG_ORDER).map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${langPrefix(l)}${page.path}">`).join('\n  ');
   return `<!DOCTYPE html>
 <html lang="${t.lang}" dir="${t.dir}" data-theme="dark">
 <head>
@@ -158,7 +160,9 @@ ${overlays(t)}
 `;
 }
 
+const written = new Set();
 function write(file, content) {
+  written.add(file);
   const full = join(ROOT, file);
   mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, content);
@@ -169,7 +173,7 @@ let count = 0;
 for (const lang of LANG_ORDER) {
   const t = makeT(lang);
   const prefix = lang === DEFAULT_LANG ? '' : `${lang}/`;
-  for (const page of list) { write(prefix + page.file, renderPage(t, page)); count++; }
+  for (const page of list) { if (page.onlyLang && page.onlyLang !== lang) continue; write(prefix + page.file, renderPage(t, page)); count++; }
 }
 
 // 404 (GitHub Pages serves the root one for every missing URL)
@@ -177,6 +181,13 @@ for (const lang of LANG_ORDER) {
   const t = makeT(DEFAULT_LANG);
   const page = { id: '404', path: '/404.html', nav: '', render: (tt) => pages.notFound(tt), title: (tt) => `${tt('notFound.title')} | RIVOSHIELD`, desc: (tt) => tt('meta.notFoundDesc'), noindex: true };
   write('404.html', renderPage(t, page));
+}
+
+// A product hidden or deleted in /admin/ must not stay online: drop product pages this build did not write
+for (const lang of LANG_ORDER) {
+  const dir = `${lang === DEFAULT_LANG ? '' : `${lang}/`}products`;
+  if (!existsSync(join(ROOT, dir))) continue;
+  for (const f of readdirSync(join(ROOT, dir))) if (f.endsWith('.html') && !written.has(`${dir}/${f}`)) { unlinkSync(join(ROOT, dir, f)); console.log(`removed ${dir}/${f}`); }
 }
 
 // Sitemap with language alternates

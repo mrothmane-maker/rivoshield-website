@@ -11,7 +11,7 @@
  * Account settings: updateName, sendVerification, deleteAccount (asks the user to confirm who they
  * are first: password, or the same Google / Microsoft / Facebook popup).
  */
-import { CONFIG } from '../config.js';
+import { CONFIG, localDev } from '../config.js';
 import { storage } from '../core/storage.js';
 
 const FIREBASE_VERSION = '10.12.2';
@@ -206,7 +206,7 @@ class LocalAuth {
 }
 
 export function createAuthService() {
-  if (CONFIG.firebase?.apiKey) {
+  if (CONFIG.firebase?.apiKey && !localDev()) {
     try { return new FirebaseAuth(); } catch (e) { console.warn('Firebase unavailable, local accounts used', e); }
   }
   return new LocalAuth();

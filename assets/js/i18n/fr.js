@@ -1,6 +1,7 @@
 export default {
   dir: 'ltr', locale: 'fr', name: 'Français', short: 'FR',
   meta: {
+    orderTitle: 'Votre commande | RIVOSHIELD', adminTitle: 'Administration | RIVOSHIELD',
     categoryDesc: '{name} RIVOSHIELD pour pick-up, conçus sur SolidWorks et fabriqués au Maroc. Filtrez par véhicule, devis sur WhatsApp.',
     notFoundDesc: 'Cette page n’existe pas. Retrouvez les galeries, pare-chocs et hard-tops RIVOSHIELD pour votre pick-up.',
     homeTitle: 'RIVOSHIELD | Galeries, pare-chocs et hard-tops pick-up, Maroc',
@@ -75,8 +76,8 @@ export default {
     q5: 'Faites-vous du sur-mesure ?', a5: 'Oui. Envoyez une photo et votre idée ; nous la dessinons sur SolidWorks et vous envoyons la 3D avant fabrication.',
   },
   quote: {
-    label: 'Devis', title: 'Votre devis sur WhatsApp', intro: 'Dites-nous votre pick-up et les pièces. Réponse dans la journée.',
-    name: 'Nom complet', phone: 'Numéro WhatsApp', truck: 'Pick-up', parts: 'Pièces', city: 'Ville', notes: 'Remarques (facultatif)',
+    label: 'Commande', title: 'Commander vos pièces', intro: 'Choisissez votre pick-up et vos pièces, puis commandez. Paiement en espèces, à l’atelier ou à la livraison.',
+    name: 'Nom complet', phone: 'Téléphone', truck: 'Pick-up', parts: 'Pièces', city: 'Ville', notes: 'Remarques (facultatif)',
     notesPh: 'Tente de toit, jerrycans, finition…', namePh: 'ex. Karim Benali', phonePh: 'ex. +212 6XX XXX XXX', cityPh: 'ex. Marrakech',
     other: 'Autre pick-up / sur mesure', send: 'Recevoir mon devis gratuit', reassure: 'Gratuit et sans engagement. Réponse sur WhatsApp dans la journée.',
     opening: 'Ouverture de WhatsApp…', fallback: 'Si rien ne s’ouvre, touchez ici pour envoyer.', required: 'Merci de remplir ce champ.', phoneInvalid: 'Entrez un numéro valide.',
@@ -97,7 +98,7 @@ export default {
     results: '{n} produits', none: 'Aucun produit. Effacez les filtres ou demandez-nous sur WhatsApp.',
   },
   vehicle: { label: 'Véhicule', title: 'Accessoires {vehicle}', intro: 'Galerie, pare-chocs et hard-top pour {vehicle} double cabine ({years}).', build: 'Configurer ce pick-up', parts: 'Pièces pour ce pick-up', other: 'Autres pick-ups', photoCredit: 'Photo du modèle de série (fond retouché), licence libre :' },
-  product: { fitQ: 'Est-ce que ça va sur mon pick-up ?', fitDefault: 'Vérifié sur {list}. Pour les autres pick-ups, nous confirmons les cotes avec vous avant la découpe.', quote: 'Devis sur WhatsApp', label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
+  product: { fitQ: 'Est-ce que ça va sur mon pick-up ?', fitDefault: 'Vérifié sur {list}. Pour les autres pick-ups, nous confirmons les cotes avec vous avant la découpe.', quote: 'Commander cette pièce', label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
   about: {
     visitLabel: 'Sur place', visitT: 'Passer à l’atelier', visitP: 'Venez voir une pièce avant de commander, ou apportez votre pick-up pour la prise de cotes. Prévenez-nous sur WhatsApp avant de passer.', visitProcess: 'Voir les cinq étapes du plan à la tôle', visitCoords: 'Coordonnées', visitHours: 'Horaires', visitCall: 'Prévenir sur WhatsApp',
     label: 'Atelier', title: 'Conçu sur SolidWorks, fabriqué au Maroc',
@@ -131,7 +132,7 @@ export default {
     since: 'Membre depuis le {date}', open: 'Ouvrir dans le configurateur',
   },
   settings: {
-    nav: { overview: 'Aperçu', profile: 'Profil & sécurité', privacy: 'Données & confidentialité', help: 'Aide & support', about: 'À propos de RIVOSHIELD' },
+    nav: { overview: 'Aperçu', orders: 'Mes commandes', profile: 'Profil & sécurité', privacy: 'Données & confidentialité', help: 'Aide & support', about: 'À propos de RIVOSHIELD' },
     save: 'Enregistrer', cancelled: 'Annulé.',
     profile: { title: 'Profil', verified: 'E-mail confirmé', unverified: 'E-mail pas encore confirmé', resend: 'Renvoyer l’e-mail', resent: 'E-mail de confirmation envoyé.', saved: 'Nom enregistré' },
     security: {
@@ -173,4 +174,18 @@ export default {
   toast: { added: '{name} ajouté à votre config', removed: '{name} retiré', truck: 'Pick-up choisi : {vehicle}', copied: 'Lien copié', fav: 'Enregistré dans votre compte', unfav: 'Retiré des favoris' },
   legal: { privacy: 'Confidentialité', terms: 'Conditions d’utilisation', sale: 'Conditions de vente', notice: 'Mentions légales', cookies: 'Cookies', accessibility: 'Accessibilité' },
   notFound: { title: 'PK ??? : cette page n’existe pas', text: 'La piste s’arrête ici. Le lien est peut-être ancien ou mal tapé. Reprenez depuis l’atelier.', home: 'Retour à l’accueil', label: 'Point kilométrique inconnu', products: 'Voir les produits' },
+  order: {
+    send: 'Commander', sending: 'Envoi de la commande…', payment: 'Paiement en espèces', payWorkshop: 'À l’atelier (Ben Guerir)', payDelivery: 'À la livraison',
+    address: 'Adresse de livraison', addressPh: 'Quartier, rue, repère', reassure: 'Paiement en espèces uniquement, à l’atelier ou à la livraison. Les pièces sans prix affiché reçoivent un devis avant fabrication.',
+    signInT: 'Connectez-vous pour commander', signInP: 'Votre commande est liée à votre compte : vous suivez chaque étape de la fabrication et retrouvez votre devis en PDF.', signIn: 'Se connecter', signUp: 'Créer un compte',
+    signedIn: 'Vous êtes connecté. Touchez Commander pour envoyer.', noParts: 'Ajoutez au moins une pièce.', failed: 'La commande n’est pas partie. Vérifiez votre connexion et réessayez.',
+    label: 'Commande', number: 'N° de commande', date: 'Date', status: 'Étape', items: 'Pièces', qty: 'Qté', unit: 'Prix unitaire', line: 'Total', total: 'Total', totalPending: 'Total après devis',
+    onQuote: 'Sur devis', vehicle: 'Pick-up', color: 'Couleur', pay: 'Paiement', notes: 'Remarques', customer: 'Client', track: 'Suivi de la commande',
+    doneT: 'Commande envoyée', doneP: 'Merci {name}. L’atelier a reçu votre commande {number}. Nous vous appelons sur le {phone} pour confirmer les cotes{quote}.', doneQuote: ' et vous envoyer le prix des pièces sur devis',
+    doneNext: 'Vous suivez ici chaque étape, de la découpe à la livraison.', ping: 'Prévenir l’atelier sur WhatsApp', pingMsg: 'Bonjour, je viens de passer la commande {number} sur rivoshield.com.',
+    pdf: 'Télécharger le devis (PDF)', pdfBusy: 'Préparation du PDF…', mine: 'Mes commandes', none: 'Aucune commande pour l’instant.', see: 'Voir la commande', all: 'Toutes mes commandes',
+    quotedT: 'Votre devis est prêt', quotedP: 'L’atelier a fixé le prix. Acceptez-le pour lancer la fabrication.', accept: 'Accepter le devis', accepted: 'Devis accepté. Merci !',
+    pendingP: 'Le prix des pièces sur devis sera fixé par l’atelier après vérification des cotes.', cancel: 'Annuler la commande', cancelQ: 'Annuler cette commande ?', cancelledToast: 'Commande annulée.',
+    notFound: 'Commande introuvable, ou elle appartient à un autre compte.', needSignIn: 'Connectez-vous avec le compte qui a passé la commande.', fromWorkshop: 'Message de l’atelier', updated: 'Mise à jour le {date}',
+  },
 };

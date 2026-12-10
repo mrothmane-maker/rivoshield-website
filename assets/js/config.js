@@ -3,6 +3,16 @@
  * Everything a non-developer may need to change lives here.
  */
 export const CONFIG = {
+  // Company details printed on the PDF quote (devis). Fill each one in: a Moroccan devis must show
+  // them (ICE in particular). Empty values print as "À compléter".
+  // Visitor counter (admin > Statistiques). false turns it off, e.g. near the free Firestore write quota.
+  stats: true,
+  business: {
+    legalName: '', // TODO-VERIFY raison sociale (ex. RIVOSHIELD SARL)
+    address: 'Ben Guerir, Maroc', // TODO-VERIFY full workshop address
+    ice: '', rc: '', if: '', patente: '', // TODO-VERIFY
+    quoteValidityDays: null, // TODO-VERIFY how long a quoted price holds
+  },
   siteUrl: 'https://rivoshield.com',
   brand: 'RIVOSHIELD',
 
@@ -51,3 +61,6 @@ export const CONFIG = {
   // "Email me a sign-in link" (passwordless). Turn on "Email link" under Email/Password in Firebase.
   authEmailLink: true,
 };
+
+/** Local test mode: on localhost, accounts and orders stay in this browser (add ?cloud=firebase to use the real project). */
+export const localDev = () => typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('cloud') !== 'firebase';

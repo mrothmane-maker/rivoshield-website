@@ -124,7 +124,7 @@ export class BuilderView {
   }
 }
 
-/** Reads ?vehicle=&parts=&paint= (shared builder links) into the models. */
+/** Reads ?vehicle=&parts=&paint=&add= (shared builder links) into the models. */
 export function applyBuilderParams({ garage, setup }) {
   const p = new URLSearchParams(location.search);
   const v = p.get('vehicle');
@@ -133,4 +133,7 @@ export function applyBuilderParams({ garage, setup }) {
   if (paint && PAINTS[paint]) garage.setPaint(paint);
   const parts = (p.get('parts') || '').split(',').filter((id) => productById(id));
   if (parts.length) { setup.clear(); parts.forEach((id) => setup.add(id)); }
+  // "Commander" on a product page: add that part to the current setup, keep the rest
+  const add = p.get('add');
+  if (add && productById(add) && !setup.has(add)) setup.add(add);
 }

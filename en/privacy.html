@@ -33,10 +33,10 @@
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
   <link rel="preload" href="/assets/fonts/synth/Synth-Thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/components.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/site.css?v=mxhux0oa">
-  <link rel="modulepreload" href="/assets/js/app.js?v=mxhux0oa">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/components.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/site.css?v=mxhwo80w">
+  <link rel="modulepreload" href="/assets/js/app.js?v=mxhwo80w">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://rivoshield.com/#org","name":"RIVOSHIELD","url":"https://rivoshield.com","logo":"https://rivoshield.com/assets/img/logo/rivoshield-logo-light-bg.png","description":"Pickup truck luggage racks, bumpers and canopies. Designed in SolidWorks, built in Morocco.","contactPoint":{"@type":"ContactPoint","telephone":"+212625028762","contactType":"sales","areaServed":"MA","availableLanguage":["fr","ar","en"]},"sameAs":["https://www.instagram.com/rivoshield","https://www.facebook.com/profile.php?id=61575867934991"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rivoshield.com/en/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://rivoshield.com/en/privacy.html"}]}]}</script>
 </head>
 <body data-page="legal" data-legal="privacy" id="top">
@@ -164,17 +164,17 @@
     </section><section class="legal__sec" id="collect" aria-labelledby="h-collect">
       <h2 id="h-collect">What we collect</h2>
       
-      <ul><li>Account: name, email address and profile picture, received when you create an account or sign in with Google, Microsoft or Facebook. We never receive your contacts, posts or social password.</li><li>Quote request: name, phone, city, pickup model, chosen parts and message. You send them yourself on WhatsApp or by email.</li><li>On your device only: chosen pickup, configuration, saved parts, language and theme. They stay in your browser storage (see the cookie policy).</li><li>What we do not collect: no bank details (nothing is paid on the site), no audience measurement, no advertising pixel.</li></ul>
+      <ul><li>Account: name, email address and profile picture, received when you create an account or sign in with Google, Microsoft or Facebook. We never receive your contacts, posts or social password.</li><li>Order: name, phone, city, delivery address if you choose delivery, pickup model and colour, chosen parts, payment method, message, plus the order number, its price and its tracking (steps and workshop messages). The order is linked to your account.</li><li>Visit counter: each page view adds 1 to the day’s total. To show how many people are on the site right now, an open tab sends every 45 seconds a random id, the page address and the time. That id stays in the tab (sessionStorage) and is gone when you close it. We store no IP address, no account and no browser details, and the row is erased at most one hour after you leave.</li><li>On your device only: chosen pickup, configuration, order draft, saved parts, language and theme. They stay in your browser storage (see the cookie policy).</li><li>What we do not collect: no bank details (nothing is paid on the site, payment is in cash), no third-party analytics, no advertising pixel.</li></ul>
       
     </section><section class="legal__sec" id="why" aria-labelledby="h-why">
       <h2 id="h-why">Why, and on what basis</h2>
       
-      <ul><li>Signing you in and keeping your account: performing the service you ask for.</li><li>Answering quote requests and preparing your order: pre-contract steps at your request.</li><li>Keeping sales records: legal obligation.</li><li>Sending you an offer or news: only with your prior consent, as article 10 of law 09-08 requires. You can withdraw it at any time.</li></ul>
+      <ul><li>Signing you in and keeping your account: performing the service you ask for.</li><li>Preparing, building, delivering and tracking your order, and sending you the quote: performing the contract and pre-contract steps at your request.</li><li>Keeping sales accounts: legal obligation.</li><li>Counting visits without identifying anyone: RIVOSHIELD’s legitimate interest in knowing whether the site is used (article 4 of law 09-08).</li><li>Sending you an offer or news: only with your prior consent, as article 10 of law 09-08 requires. You can withdraw it at any time.</li></ul>
       <p>We do not sell your data or share it with advertisers.</p>
     </section><section class="legal__sec" id="recipients" aria-labelledby="h-recipients">
       <h2 id="h-recipients">Who can see it</h2>
-      <p>The RIVOSHIELD team handling your request, and our technical providers, only to run the service:</p>
-      <ul><li>Firebase Authentication (Google Cloud), for accounts.</li><li>GitHub Pages (GitHub, Inc.), for hosting. Like any host, it receives the IP address of each visit.</li><li>WhatsApp (Meta) or your email provider, when you choose to write to us that way.</li></ul>
+      <p>The RIVOSHIELD team handling your order, and our technical providers, only to run the service:</p>
+      <ul><li>Firebase Authentication (Google Cloud), for accounts.</li><li>Cloud Firestore (Google Cloud), for orders, tracking and the visit counter.</li><li>GitHub Pages (GitHub, Inc.), to host the site. Like any host, it receives the IP address of each visit.</li><li>WhatsApp (Meta) or your email provider, when you choose to write to us that way.</li></ul>
       
     </section><section class="legal__sec" id="transfer" aria-labelledby="h-transfer">
       <h2 id="h-transfer">Transfers outside Morocco</h2>
@@ -184,7 +184,7 @@
     </section><section class="legal__sec" id="retention" aria-labelledby="h-retention">
       <h2 id="h-retention">How long we keep it</h2>
       
-      <ul><li>Account: as long as it exists. Deleted within 30 days of your request.</li><li>Quote requests that led to no order: 3 years after the last message, then deleted.</li><li>Invoices and accounting records: 10 years, as the Commercial Code requires.</li><li>Data in your browser: until you clear it (button in your account, or browser settings).</li></ul>
+      <ul><li>Account: as long as it exists. It is deleted within 30 days of your request.</li><li>Cancelled or abandoned orders: 3 years after the last exchange, then deleted.</li><li>Delivered orders, invoices and accounting records: 10 years, as the Commercial Code requires.</li><li>&quot;Right now&quot; counter: erased at most one hour after you leave. Daily totals hold no personal data.</li><li>Data in your browser: until you clear it (button in your account, or browser settings).</li></ul>
       
     </section><section class="legal__sec" id="rights" aria-labelledby="h-rights">
       <h2 id="h-rights">Your rights</h2>
@@ -268,6 +268,6 @@
   <div class="modal__panel rs-card rs-fasteners" role="dialog" aria-modal="true" aria-labelledby="auth-title" data-auth-root></div>
 </div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=mxhux0oa"></script>
+<script type="module" src="/assets/js/app.js?v=mxhwo80w"></script>
 </body>
 </html>

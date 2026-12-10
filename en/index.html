@@ -33,10 +33,10 @@
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
   <link rel="preload" href="/assets/fonts/synth/Synth-Thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/components.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/site.css?v=mxhux0oa">
-  <link rel="modulepreload" href="/assets/js/app.js?v=mxhux0oa">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/components.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/site.css?v=mxhwo80w">
+  <link rel="modulepreload" href="/assets/js/app.js?v=mxhwo80w">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://rivoshield.com/#org","name":"RIVOSHIELD","url":"https://rivoshield.com","logo":"https://rivoshield.com/assets/img/logo/rivoshield-logo-light-bg.png","description":"Pickup truck luggage racks, bumpers and canopies. Designed in SolidWorks, built in Morocco.","contactPoint":{"@type":"ContactPoint","telephone":"+212625028762","contactType":"sales","areaServed":"MA","availableLanguage":["fr","ar","en"]},"sameAs":["https://www.instagram.com/rivoshield","https://www.facebook.com/profile.php?id=61575867934991"]},{"@type":"WebSite","@id":"https://rivoshield.com/#site","name":"RIVOSHIELD","url":"https://rivoshield.com","inLanguage":"en","publisher":{"@id":"https://rivoshield.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do your parts fit my pickup?","acceptedAnswer":{"@type":"Answer","text":"Our racks are drawn on the real load bay. The Toyota Hilux and Fiat Titano are checked; for the other trucks we confirm the measurements with you before cutting."}},{"@type":"Question","name":"Do I have to drill my truck?","acceptedAnswer":{"@type":"Answer","text":"No. The luggage rack bolts to the bed rails and the bumpers use the factory chassis points."}},{"@type":"Question","name":"How do I order and pay?","acceptedAnswer":{"@type":"Answer","text":"Build your setup or fill the quote form. We answer on WhatsApp with the price and lead time. Nothing is paid online."}},{"@type":"Question","name":"Do you deliver everywhere in Morocco?","acceptedAnswer":{"@type":"Answer","text":"Yes, we ship across Morocco or you can come to the workshop for fitting. Ask us for your city."}},{"@type":"Question","name":"Can you build something custom?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send a photo and your idea; we draw it in SolidWorks and send you the 3D before we build it."}}]}]}</script>
 </head>
 <body data-page="home" id="top">
@@ -1048,9 +1048,9 @@
 <section class="section section--quote" id="quote">
   <div class="container quote-layout">
     <div><header class="section-head " data-reveal>
-  <p class="rs-label">Quote</p>
-  <h2 class="section-title">Get your quote on WhatsApp</h2>
-  <p class="section-intro">Tell us your truck and the parts. We reply within the day.</p>
+  <p class="rs-label">Order</p>
+  <h2 class="section-title">Order your parts</h2>
+  <p class="section-intro">Choose your pickup and your parts, then order. Cash payment, at the workshop or on delivery.</p>
 </header>
       <ul class="contact-list" data-reveal>
         <li><a href="https://wa.me/212625028762" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span><small>WhatsApp</small>+212 6 25 02 87 62</span></a></li>
@@ -1061,17 +1061,23 @@
     <form class="quote-form rs-card rs-fasteners" data-quote-form novalidate>
   <div class="form-grid">
     <div class="field"><label class="rs-field-label" for="quote-name">Full name</label><input class="rs-input" id="quote-name" name="name" autocomplete="name" required placeholder="e.g. Karim Benali"><p class="field__err" hidden></p></div>
-    <div class="field"><label class="rs-field-label" for="quote-phone">WhatsApp number</label><input class="rs-input" id="quote-phone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. +212 6XX XXX XXX" dir="ltr"><p class="field__err" hidden></p></div>
+    <div class="field"><label class="rs-field-label" for="quote-phone">Phone</label><input class="rs-input" id="quote-phone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. +212 6XX XXX XXX" dir="ltr"><p class="field__err" hidden></p></div>
     <div class="field"><label class="rs-field-label" for="quote-truck">Pickup</label><select class="rs-input" id="quote-truck" name="truck" required>
       <option value="toyota-hilux">Toyota Hilux (2016+)</option><option value="toyota-lc79">Toyota Land Cruiser 79 (2007+)</option><option value="ford-ranger">Ford Ranger (2023+)</option><option value="isuzu-dmax">Isuzu D-Max (2021+)</option><option value="mitsubishi-l200">Mitsubishi L200 / Triton (2016+)</option><option value="nissan-navara">Nissan Navara (2015+)</option><option value="volkswagen-amarok">Volkswagen Amarok (2011+)</option><option value="mazda-bt50">Mazda BT-50 (2021+)</option><option value="peugeot-landtrek">Peugeot Landtrek (2021+)</option><option value="gwm-poer">GWM Cannon Alpha / Poer (2021+)</option><option value="kia-tasman">KIA Tasman (2025+)</option><option value="byd-shark">BYD Shark 6 (2025+)</option><option value="jac-t8">JAC T9 / T8 (2018+)</option><option value="ldv-t60">LDV Terron 9 / T60 (2017+)</option><option value="ram-1500">RAM 1500 (2019+)</option><option value="ford-f150">Ford F-150 (2015+)</option><option value="chevrolet-silverado">Chevrolet Silverado (2019+)</option><option value="chery-stockman">Chery Stockman (2027+)</option><option value="fiat-titano">Fiat Titano (2024+)</option><option value="other">Other / custom pickup</option></select></div>
     <div class="field"><label class="rs-field-label" for="quote-city">City</label><input class="rs-input" id="quote-city" name="city" autocomplete="address-level2" placeholder="e.g. Marrakech"></div>
   </div>
   <fieldset class="field chips-field"><legend class="rs-field-label">Parts</legend>
     <div class="chip-checks"><label class="chip-check"><input type="checkbox" name="parts" value="luggage-rack"><span class="rs-chip">Modular luggage rack</span></label><label class="chip-check"><input type="checkbox" name="parts" value="front-bumper"><span class="rs-chip">Steel front bumper</span></label><label class="chip-check"><input type="checkbox" name="parts" value="rear-bumper"><span class="rs-chip">Steel rear bumper</span></label><label class="chip-check"><input type="checkbox" name="parts" value="hard-top-canopy"><span class="rs-chip">Steel hard-top canopy</span></label><label class="chip-check"><input type="checkbox" name="parts" value="light-bar-mount"><span class="rs-chip">Light bar mount</span></label><label class="chip-check"><input type="checkbox" name="parts" value="rooftop-tent-kit"><span class="rs-chip">Rooftop tent mounting kit</span></label><label class="chip-check"><input type="checkbox" name="parts" value="jerrycan-holder"><span class="rs-chip">Jerry can holder</span></label><label class="chip-check"><input type="checkbox" name="parts" value="recovery-board-mount"><span class="rs-chip">Recovery board mount</span></label><label class="chip-check"><input type="checkbox" name="parts" value="awning-bracket"><span class="rs-chip">Awning brackets</span></label><label class="chip-check"><input type="checkbox" name="parts" value="rock-sliders"><span class="rs-chip">Rock sliders</span></label><label class="chip-check"><input type="checkbox" name="parts" value="custom-order"><span class="rs-chip">Custom order</span></label></div></fieldset>
+  <fieldset class="field pay-field"><legend class="rs-field-label">Cash payment</legend>
+    <div class="chip-checks">
+      <label class="chip-check"><input type="radio" name="payment" value="workshop" checked><span class="rs-chip">At the workshop (Ben Guerir)</span></label>
+      <label class="chip-check"><input type="radio" name="payment" value="delivery"><span class="rs-chip">On delivery</span></label>
+    </div></fieldset>
+  <div class="field" data-address hidden><label class="rs-field-label" for="quote-address">Delivery address</label><textarea class="rs-input" id="quote-address" name="address" rows="2" autocomplete="street-address" placeholder="District, street, landmark"></textarea><p class="field__err" hidden></p></div>
   <div class="field"><label class="rs-field-label" for="quote-notes">Notes (optional)</label><textarea class="rs-input" id="quote-notes" name="notes" rows="3" placeholder="Rooftop tent, jerry cans, finish…"></textarea></div>
   <div class="quote-form__foot">
-    <button type="submit" class="rs-btn rs-btn--blue rs-fasteners" data-guide-stop><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg> Get my free quote</button>
-    <p class="quote-form__reassure">Free, no commitment. We reply on WhatsApp within the day.</p>
+    <button type="submit" class="rs-btn rs-btn--blue rs-fasteners" data-guide-stop data-order-submit><span data-order-label>Place order</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" ><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <p class="quote-form__reassure">Cash only, at the workshop or on delivery. Parts without a listed price get a quote before production.</p>
   </div>
   <div class="quote-form__feedback" data-quote-feedback aria-live="polite"></div>
 </form>
@@ -1134,6 +1140,6 @@
   <div class="modal__panel rs-card rs-fasteners" role="dialog" aria-modal="true" aria-labelledby="auth-title" data-auth-root></div>
 </div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=mxhux0oa"></script>
+<script type="module" src="/assets/js/app.js?v=mxhwo80w"></script>
 </body>
 </html>

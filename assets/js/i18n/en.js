@@ -1,6 +1,7 @@
 export default {
   dir: 'ltr', locale: 'en', name: 'English', short: 'EN',
   meta: {
+    orderTitle: 'Your order | RIVOSHIELD', adminTitle: 'Admin | RIVOSHIELD',
     categoryDesc: 'RIVOSHIELD {name} for pickups, designed in SolidWorks and built in Morocco. Filter by truck, quote on WhatsApp.',
     notFoundDesc: 'This page does not exist. Find RIVOSHIELD luggage racks, bumpers and canopies for your pickup.',
     homeTitle: 'RIVOSHIELD | Pickup racks, bumpers and canopies, Morocco',
@@ -75,8 +76,8 @@ export default {
     q5: 'Can you build something custom?', a5: 'Yes. Send a photo and your idea; we draw it in SolidWorks and send you the 3D before we build it.',
   },
   quote: {
-    label: 'Quote', title: 'Get your quote on WhatsApp', intro: 'Tell us your truck and the parts. We reply within the day.',
-    name: 'Full name', phone: 'WhatsApp number', truck: 'Pickup', parts: 'Parts', city: 'City', notes: 'Notes (optional)',
+    label: 'Order', title: 'Order your parts', intro: 'Choose your pickup and your parts, then order. Cash payment, at the workshop or on delivery.',
+    name: 'Full name', phone: 'Phone', truck: 'Pickup', parts: 'Parts', city: 'City', notes: 'Notes (optional)',
     notesPh: 'Rooftop tent, jerry cans, finish…', namePh: 'e.g. Karim Benali', phonePh: 'e.g. +212 6XX XXX XXX', cityPh: 'e.g. Marrakech',
     other: 'Other / custom pickup', send: 'Get my free quote', reassure: 'Free, no commitment. We reply on WhatsApp within the day.',
     opening: 'Opening WhatsApp…', fallback: 'If nothing opened, tap here to send it.', required: 'Please fill this field.', phoneInvalid: 'Enter a valid phone number.',
@@ -97,7 +98,7 @@ export default {
     results: '{n} products', none: 'No product matches. Clear the filters or ask us on WhatsApp.',
   },
   vehicle: { label: 'Vehicle', title: '{vehicle} accessories', intro: 'Racks, bumpers and canopy for the {vehicle} double cab ({years}).', build: 'Build this truck', parts: 'Parts for this truck', other: 'Other pickups', photoCredit: 'Stock model photo (background edited), free licence:' },
-  product: { fitQ: 'Does it fit my truck?', fitDefault: 'Checked on the {list}. For other pickups we confirm the measurements with you before cutting.', quote: 'Quote on WhatsApp', label: 'Product', gallery: 'Gallery', illustration: 'Shown on {vehicle}', related: 'Goes well with', ask: 'Ask about this part', fitOn: 'Fit on my truck' },
+  product: { fitQ: 'Does it fit my truck?', fitDefault: 'Checked on the {list}. For other pickups we confirm the measurements with you before cutting.', quote: 'Order this part', label: 'Product', gallery: 'Gallery', illustration: 'Shown on {vehicle}', related: 'Goes well with', ask: 'Ask about this part', fitOn: 'Fit on my truck' },
   about: {
     visitLabel: 'In person', visitT: 'Visit the workshop', visitP: 'See a part before you order, or bring your pickup in to be measured. Message us on WhatsApp before you come.', visitProcess: 'See the five steps from drawing to steel', visitCoords: 'Coordinates', visitHours: 'Opening hours', visitCall: 'Message us on WhatsApp',
     label: 'Workshop', title: 'Designed in SolidWorks, built in Morocco',
@@ -131,7 +132,7 @@ export default {
     since: 'Member since {date}', open: 'Open in builder',
   },
   settings: {
-    nav: { overview: 'Overview', profile: 'Profile & security', privacy: 'Data & privacy', help: 'Help & support', about: 'About RIVOSHIELD' },
+    nav: { overview: 'Overview', orders: 'My orders', profile: 'Profile & security', privacy: 'Data & privacy', help: 'Help & support', about: 'About RIVOSHIELD' },
     save: 'Save', cancelled: 'Cancelled.',
     profile: { title: 'Profile', verified: 'Email confirmed', unverified: 'Email not confirmed yet', resend: 'Resend email', resent: 'Confirmation email sent.', saved: 'Name saved' },
     security: {
@@ -173,4 +174,18 @@ export default {
   toast: { added: '{name} added to your setup', removed: '{name} removed', truck: 'Truck set: {vehicle}', copied: 'Link copied', fav: 'Saved to your account', unfav: 'Removed from saved' },
   legal: { privacy: 'Privacy', terms: 'Terms of use', sale: 'Terms of sale', notice: 'Legal notice', cookies: 'Cookies', accessibility: 'Accessibility' },
   notFound: { title: 'KM ???: this page does not exist', text: 'The track ends here. The link may be old or mistyped. Start again from the workshop.', home: 'Back home', label: 'Unknown kilometre marker', products: 'See the products' },
+  order: {
+    send: 'Place order', sending: 'Sending your order…', payment: 'Cash payment', payWorkshop: 'At the workshop (Ben Guerir)', payDelivery: 'On delivery',
+    address: 'Delivery address', addressPh: 'District, street, landmark', reassure: 'Cash only, at the workshop or on delivery. Parts without a listed price get a quote before production.',
+    signInT: 'Sign in to place your order', signInP: 'Your order is linked to your account: you follow every production step and keep your quote as a PDF.', signIn: 'Sign in', signUp: 'Create an account',
+    signedIn: 'You are signed in. Tap Place order to send it.', noParts: 'Add at least one part.', failed: 'The order did not go through. Check your connection and try again.',
+    label: 'Order', number: 'Order no.', date: 'Date', status: 'Step', items: 'Parts', qty: 'Qty', unit: 'Unit price', line: 'Total', total: 'Total', totalPending: 'Total after quote',
+    onQuote: 'On quote', vehicle: 'Pickup', color: 'Colour', pay: 'Payment', notes: 'Notes', customer: 'Customer', track: 'Order tracking',
+    doneT: 'Order sent', doneP: 'Thank you {name}. The workshop has your order {number}. We will call you on {phone} to confirm the measurements{quote}.', doneQuote: ' and send the price of the quoted parts',
+    doneNext: 'Follow every step here, from laser cutting to delivery.', ping: 'Tell the workshop on WhatsApp', pingMsg: 'Hello, I just placed order {number} on rivoshield.com.',
+    pdf: 'Download the quote (PDF)', pdfBusy: 'Preparing the PDF…', mine: 'My orders', none: 'No orders yet.', see: 'See the order', all: 'All my orders',
+    quotedT: 'Your quote is ready', quotedP: 'The workshop has set the price. Accept it to start production.', accept: 'Accept the quote', accepted: 'Quote accepted. Thank you!',
+    pendingP: 'The workshop will set the price of the quoted parts after checking the measurements.', cancel: 'Cancel the order', cancelQ: 'Cancel this order?', cancelledToast: 'Order cancelled.',
+    notFound: 'Order not found, or it belongs to another account.', needSignIn: 'Sign in with the account that placed the order.', fromWorkshop: 'Message from the workshop', updated: 'Updated {date}',
+  },
 };

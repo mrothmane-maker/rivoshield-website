@@ -2,7 +2,7 @@ import { qs, qsa, on } from '../core/dom.js';
 import { mountTruck } from './TruckStage.js';
 import { CatalogModel } from '../models/CatalogModel.js';
 import { VEHICLES, vehicleName } from '../data/vehicles.js';
-import { productById } from '../data/products.js';
+import { productById, imgUrl } from '../data/products.js';
 import { GalleryView } from './GalleryView.js';
 
 /** Product page: photo gallery, live truck illustration and the "does it fit my truck" box. */
@@ -13,7 +13,7 @@ export class ProductPageView {
     // Gallery thumbs
     const main = qs('.pgallery__main img', root);
     qsa('[data-pgallery-thumb]', root).forEach((b) => on(b, 'click', () => {
-      { const n = b.dataset.pgalleryThumb; main.srcset = `/assets/img/products/${n}-sm.jpg 640w, /assets/img/products/${n}-md.jpg 1080w, /assets/img/products/${n}.jpg 1600w`; main.src = `/assets/img/products/${n}.jpg`; }
+      { const n = b.dataset.pgalleryThumb; main.srcset = `${imgUrl(n, 'sm')} 640w, ${imgUrl(n, 'md')} 1080w, ${imgUrl(n)} 1600w`; main.src = imgUrl(n); }
       main.style.animation = 'none'; void main.offsetWidth; main.style.animation = '';
       qsa('[data-pgallery-thumb]', root).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }));

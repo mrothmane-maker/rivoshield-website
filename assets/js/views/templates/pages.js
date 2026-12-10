@@ -162,7 +162,7 @@ ${crumbs(t, [[t('collections.title'), t.url('/collections.html')], [t.pick(cat.n
         <p class="fit-box__result" data-fit-result data-default="${esc(fitDefault)}" aria-live="polite">${esc(fitDefault)}</p>
       </div>
       <div class="product-actions">
-        <a class="rs-btn rs-btn--blue rs-fasteners" data-ask-whatsapp="${p.id}" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`RIVOSHIELD: ${t.pick(p.name)}`)}" target="_blank" rel="noopener">${icon('whatsapp')}${esc(t('product.quote'))}</a>
+        <a class="rs-btn rs-btn--blue rs-fasteners" data-order-part="${p.id}" href="${t.url('/builder.html')}?add=${p.id}#send">${icon('bag')}${esc(t('product.quote'))}${icon('arrow')}</a>
         ${btn(t('btn.add'), '', { variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"`, ico: 'plus' })}
         <button type="button" class="icon-btn fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="${esc(t('btn.save'))}">${icon('heart')}</button>
       </div>
@@ -323,6 +323,28 @@ export function account(t) {
   <div class="container">
     <header class="page-head"><p class="rs-label">${esc(t('header.account'))}</p><h1 class="page-title" data-account-title>${esc(t('account.title'))}</h1></header>
     <div data-account><noscript>${esc(t('account.signInPrompt'))}</noscript></div>
+  </div>
+</section>`;
+}
+
+/** Order: confirmation right after ordering (?new=1) and tracking. Filled by OrderPageView. */
+export function orderPage(t) {
+  return `
+<section class="section section--top order-page">
+  <div class="container">
+    <header class="page-head"><p class="rs-label">${esc(t('order.label'))}</p><h1 class="page-title" data-order-title>${esc(t('order.track'))}</h1></header>
+    <div data-order-page aria-live="polite"><noscript>${esc(t('order.needSignIn'))}</noscript></div>
+  </div>
+</section>`;
+}
+
+/** Owner tools: orders, products, visitors. French only; filled by AdminView after an admin check. */
+export function adminPage() {
+  return `
+<section class="section section--top admin-page">
+  <div class="container container--wide">
+    <header class="page-head"><p class="rs-label">Atelier</p><h1 class="page-title">Administration</h1></header>
+    <div data-admin><noscript>Activez JavaScript pour ouvrir l’administration.</noscript></div>
   </div>
 </section>`;
 }

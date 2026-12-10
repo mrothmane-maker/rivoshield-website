@@ -7,9 +7,13 @@ import { productById } from '../data/products.js';
 import { icon } from './templates/icons.js';
 import { esc, btn } from './templates/layout.js';
 import { CONFIG } from '../config.js';
+import { cloudFor } from '../services/CloudService.js';
+import { PHASE_LABEL } from '../data/orders.js';
+import { formatDH } from '../data/products.js';
 
 const SECTIONS = [
-  ['overview', 'grid'], ['profile', 'user'], ['privacy', 'shield'], ['help', 'help'], ['about', 'info'],
+  ['overview', 'grid'],
+  ['orders', 'bag'], ['profile', 'user'], ['privacy', 'shield'], ['help', 'help'], ['about', 'info'],
 ];
 const PROVIDER_NAME = { 'google.com': 'Google', 'microsoft.com': 'Microsoft', 'facebook.com': 'Facebook', 'apple.com': 'Apple', password: 'email' };
 const ERR = { invalid: 'auth.errInvalid', network: 'auth.errNetwork', 'too-many': 'auth.errTooMany', cancelled: 'settings.cancelled', unavailable: 'auth.localMode' };
@@ -47,7 +51,7 @@ export class AccountView {
       const title = qs('[data-account-title]');
       if (title) title.textContent = t('account.title');
       const v = this.garage.vehicle;
-      const keeps = [['truck', t('account.garage')], ['grid', t('account.setup')], ['heart', t('account.favorites')], ['whatsapp', t('account.quotes')]];
+      const keeps = [['truck', t('account.garage')], ['grid', t('account.setup')], ['heart', t('account.favorites')], ['bag', t('order.mine')]];
       this.root.innerHTML = `<div class="account-guest-wrap">
         <div class="account-guest rs-card rs-fasteners" style="padding:var(--space-5)" data-auth-inline></div>
         <aside class="account-keeps" aria-labelledby="keeps-t">
@@ -62,6 +66,7 @@ export class AccountView {
     }
     this.mode = 'member';
     const u = user.user;
+    this.watchOrders(u);
     const sec = this.section;
     qs('[data-account-title]').textContent = t('account.hello', { name: u.name });
     this.root.innerHTML = `<div class="account-grid">
@@ -96,24 +101,41 @@ export class AccountView {
     return `<section class="account-card rs-card rs-fasteners"><h2>${esc(title)}</h2>${intro ? `<p class="set-intro">${esc(intro)}</p>` : ''}${body}</section>`;
   }
 
+  /** Live list of this account's orders (cloud), shown in Overview and Orders. */
+  watchOrders(u) {
+    if (this.ordersUid === u.uid) return;
+    this.offOrders?.();
+    this.ordersUid = u.uid;
+    this.myOrders = null;
+    this.offOrders = cloudFor(this.user).watchMyOrders(u.uid, (list) => { this.myOrders = list; if (['overview', 'orders'].includes(this.section)) this.render(); }, () => { this.myOrders = []; });
+  }
+  orderList(list) {
+    const { t } = this;
+    if (!list) return `<p class="muted" role="status">…</p>`;
+    if (!list.length) return `<p class="empty-state">${esc(t('order.none'))}</p>${btn(t('builder.title'), t.url('/builder.html'), { size: 'sm', ico: 'arrow' })}`;
+    return `<ul class="my-orders">${list.map((o) => `<li><a class="my-order" href="${t.url('/order.html')}?id=${encodeURIComponent(o.id)}">
+      <span class="my-order__top"><strong><bdi dir="ltr">${esc(o.number)}</bdi></strong><span class="status-pill status-pill--${o.status}">${esc(t.pick(PHASE_LABEL[o.status]))}</span></span>
+      <span class="muted">${esc(this.date(o.createdAt))} · ${esc(o.vehicle?.name || '')} · ${o.total == null ? esc(t('order.onQuote')) : esc(formatDH(o.total, t.lang))}</span>
+      ${o.priceState === 'quoted' && o.status !== 'cancelled' ? `<span class="my-order__flag">${esc(t('order.quotedT'))}</span>` : ''}</a></li>`).join('')}</ul>`;
+  }
+  orders() {
+    return this.card(this.t('order.mine'), this.orderList(this.myOrders));
+  }
+
   /* ---------- sections ---------- */
   overview() {
     const { t, garage, setup, userData } = this;
     const v = garage.vehicle;
     const favs = userData.data.favorites.map(productById).filter(Boolean);
-    const quotes = userData.data.quotes;
     return `
       ${this.card(t('account.garage'), v ? `<div class="stage"><div class="stage__truck">${renderTruck({ vehicle: v, paint: garage.currentPaint, parts: [], uid: 'acc' })}</div></div>
         <p><strong>${esc(vehicleName(v))}</strong> · <bdi dir="ltr">${esc(v.years)}</bdi> · ${esc(t.pick(PAINTS[garage.currentPaint]?.label))}</p>
         ${btn(t('account.open'), t.url('/builder.html#parts'), { size: 'sm', ico: 'arrow' })}`
         : `<p class="empty-state">${esc(t('account.noTruck'))}</p>${btn(t('header.chooseTruck'), t.url('/builder.html'), { size: 'sm', ico: 'arrow' })}`)}
-      ${this.card(t('account.setup'), setup.count ? `<ul class="summary">${setup.products.map((p) => `<li><span>${esc(t.pick(p.name))}</span><span>${esc(t(`status.${p.status}`))}</span></li>`).join('')}</ul>${btn(t('btn.whatsapp'), t.url('/builder.html#send'), { size: 'sm', variant: 'blue', ico: 'whatsapp' })}`
+      ${this.card(t('account.setup'), setup.count ? `<ul class="summary">${setup.products.map((p) => `<li><span>${esc(t.pick(p.name))}</span><span>${esc(t(`status.${p.status}`))}</span></li>`).join('')}</ul>${btn(t('order.send'), t.url('/builder.html#send'), { size: 'sm', variant: 'blue', ico: 'arrow' })}`
         : `<p class="empty-state">${esc(t('builder.empty'))}</p>`)}
       ${this.card(t('account.favorites'), favs.length ? `<div class="product-grid product-grid--shop">${favs.map((p) => productCard(p, t)).join('')}</div>` : `<p class="empty-state">${esc(t('account.noFav'))}</p>`)}
-      ${this.card(t('account.quotes'), quotes.length ? `<ul class="quote-history">${quotes.map((q) => {
-        const qv = VEHICLES.find((x) => x.id === q.truckId);
-        return `<li><span><strong>${esc(qv ? vehicleName(qv) : t('quote.other'))}</strong>: ${esc(q.parts.map((id) => t.pick(productById(id)?.name)).join(', ') || '—')}</span><time datetime="${esc(q.date)}">${esc(new Date(q.date).toLocaleDateString(t.lang))}</time></li>`;
-      }).join('')}</ul>` : `<p class="empty-state">${esc(t('account.noQuotes'))}</p>`)}`;
+      ${this.card(t('order.mine'), `${this.orderList(this.myOrders?.slice(0, 3))}${this.myOrders?.length > 3 ? `<p><a class="link-arrow" href="#orders">${esc(t('order.all'))}</a></p>` : ''}`)}`;
   }
   profile(u) {
     const { t } = this;

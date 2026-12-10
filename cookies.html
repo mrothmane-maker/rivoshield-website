@@ -33,10 +33,10 @@
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
   <link rel="preload" href="/assets/fonts/synth/Synth-Thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/components.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/site.css?v=mxhux0oa">
-  <link rel="modulepreload" href="/assets/js/app.js?v=mxhux0oa">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/components.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/site.css?v=mxhwo80w">
+  <link rel="modulepreload" href="/assets/js/app.js?v=mxhwo80w">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://rivoshield.com/#org","name":"RIVOSHIELD","url":"https://rivoshield.com","logo":"https://rivoshield.com/assets/img/logo/rivoshield-logo-light-bg.png","description":"Galeries de benne, pare-chocs et hard-tops pour pick-up. Conçus sur SolidWorks, fabriqués au Maroc.","contactPoint":{"@type":"ContactPoint","telephone":"+212625028762","contactType":"sales","areaServed":"MA","availableLanguage":["fr","ar","en"]},"sameAs":["https://www.instagram.com/rivoshield","https://www.facebook.com/profile.php?id=61575867934991"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://rivoshield.com/"},{"@type":"ListItem","position":2,"name":"Politique de cookies","item":"https://rivoshield.com/cookies.html"}]}]}</script>
 </head>
 <body data-page="legal" data-legal="cookies" id="top">
@@ -153,13 +153,13 @@
   </ol></nav>
 <section class="section section--top legal">
   <div class="container">
-    <header class="page-head legal__head"><p class="rs-label">Informations légales</p><h1 class="page-title">Cookies &amp; stockage local</h1><p class="legal__date">Dernière mise à jour : 10 décembre 2026</p><p class="section-intro">RIVOSHIELD n’utilise aucun cookie publicitaire, aucun outil de mesure d’audience et aucun pixel de réseau social. Le site garde seulement dans votre navigateur ce qui sert à le faire fonctionner. C’est pourquoi nous ne vous affichons pas de bandeau de consentement.</p></header>
+    <header class="page-head legal__head"><p class="rs-label">Informations légales</p><h1 class="page-title">Cookies &amp; stockage local</h1><p class="legal__date">Dernière mise à jour : 10 décembre 2026</p><p class="section-intro">RIVOSHIELD n’utilise aucun cookie publicitaire, aucun outil de mesure d’audience tiers et aucun pixel de réseau social. Le site garde seulement dans votre navigateur ce qui sert à le faire fonctionner, et compte les visites sans cookie ni identifiant durable. C’est pourquoi nous ne vous affichons pas de bandeau de consentement.</p></header>
     <div class="legal__grid">
       <nav class="legal__toc" aria-label="Sur cette page"><p class="legal__toc-h">Sur cette page</p><ol><li><a href="#list">Ce qui est stocké</a></li><li><a href="#third">Services tiers</a></li><li><a href="#control">Garder le contrôle</a></li></ol></nav>
       <div class="prose legal__body"><section class="legal__sec" id="list" aria-labelledby="h-list">
       <h2 id="h-list">Ce qui est stocké</h2>
       
-      <ul><li>rs-garage : le pick-up que vous avez choisi.</li><li>rs-setup : votre configuration (pièces ajoutées).</li><li>rs-lang et rs-theme : votre langue et votre apparence (clair ou sombre).</li><li>rs-signed-in, rs-email-link : savoir si vous êtes connecté et terminer une connexion par lien e-mail.</li><li>Firebase (IndexedDB) : la session de votre compte, si vous vous connectez.</li></ul>
+      <ul><li>rs-garage : le pick-up que vous avez choisi.</li><li>rs-setup : votre configuration (pièces ajoutées).</li><li>rs-lang et rs-theme : votre langue et votre apparence (clair ou sombre).</li><li>rs-signed-in, rs-email-link : savoir si vous êtes connecté et terminer une connexion par lien e-mail.</li><li>rs-order-draft : le formulaire de commande en cours, pour ne rien perdre si vous vous connectez au milieu.</li><li>rs-sid (sessionStorage) : un identifiant tiré au hasard pour le compteur « en ce moment ». Il disparaît à la fermeture de l’onglet.</li><li>Firebase (IndexedDB) : la session de votre compte, si vous vous connectez.</li></ul>
       <p>Ces éléments ne sont jamais lus par un tiers et ne servent pas à vous suivre d’un site à l’autre.</p>
     </section><section class="legal__sec" id="third" aria-labelledby="h-third">
       <h2 id="h-third">Services tiers</h2>
@@ -170,7 +170,7 @@
       <h2 id="h-control">Garder le contrôle</h2>
       
       
-      <p>Vous pouvez tout effacer avec le bouton « Effacer les données de cet appareil » dans votre compte, ou dans les réglages de votre navigateur. Le site fonctionne alors comme à votre première visite.</p><p>Si nous ajoutons un jour un outil de mesure d’audience ou de publicité, nous vous demanderons votre accord avant, et nous mettrons cette page à jour.</p>
+      <p>Vous pouvez tout effacer avec le bouton « Effacer les données de cet appareil » dans votre compte, ou dans les réglages de votre navigateur. Le site fonctionne alors comme à votre première visite.</p><p>Si nous ajoutons un jour un outil de mesure d’audience tiers ou de publicité, nous vous demanderons votre accord avant, et nous mettrons cette page à jour.</p>
     </section></div>
     </div>
     <nav class="legal__others" aria-label="Autres documents légaux"><p class="legal__toc-h">Autres documents légaux</p><ul><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions d’utilisation</a></li><li><a href="/terms-of-sale.html">Conditions de vente</a></li><li><a href="/legal-notice.html">Mentions légales</a></li><li><a href="/cookies.html" aria-current="page">Cookies</a></li><li><a href="/accessibility.html">Accessibilité</a></li></ul></nav>
@@ -233,6 +233,6 @@
   <div class="modal__panel rs-card rs-fasteners" role="dialog" aria-modal="true" aria-labelledby="auth-title" data-auth-root></div>
 </div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=mxhux0oa"></script>
+<script type="module" src="/assets/js/app.js?v=mxhwo80w"></script>
 </body>
 </html>

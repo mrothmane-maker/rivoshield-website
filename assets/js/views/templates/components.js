@@ -1,7 +1,7 @@
 /** Reusable content views (pure string templates). */
 import { CONFIG } from '../../config.js';
 import { VEHICLES, PAINTS, vehicleName } from '../../data/vehicles.js';
-import { PRODUCTS, categoryById, productById, formatPrice } from '../../data/products.js';
+import { PRODUCTS, categoryById, productById, formatPrice, imgUrl } from '../../data/products.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
@@ -21,8 +21,11 @@ export function partsFor(productIds) {
   return [...parts];
 }
 
-export const img = (name, alt, { size = '', cls = '', lazy = true, w = 1600, h = 900 } = {}) =>
-  `<img class="${cls}" src="/assets/img/products/${name}${size ? `-${size}` : ''}.jpg"${size ? '' : ` srcset="/assets/img/products/${name}-sm.jpg 640w, /assets/img/products/${name}-md.jpg 1080w, /assets/img/products/${name}.jpg ${w}w" sizes="(max-width: 760px) calc(100vw - 32px), 50vw"`} alt="${esc(alt)}" width="${size === 'sm' ? 640 : w}" height="${size === 'sm' ? 360 : h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
+// Built-in renders are JPEG; photos the owner uploads in /admin/ are synced as cloud/<id>.webp
+export const img = (name, alt, { size = '', cls = '', lazy = true, w = 1600, h = 900 } = {}) => {
+  const src = (s) => imgUrl(name, s);
+  return `<img class="${cls}" src="${src(size)}"${size ? '' : ` srcset="${src('sm')} 640w, ${src('md')} 1080w, ${src('')} ${w}w" sizes="(max-width: 760px) calc(100vw - 32px), 50vw"`} alt="${esc(alt)}" width="${size === 'sm' ? 640 : w}" height="${size === 'sm' ? 360 : h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
+};
 
 // Where each part sits on the 640x260 truck drawing: product cards zoom onto it so ten
 // accessories on the same truck do not read as ten identical pictures.
@@ -174,10 +177,16 @@ export function quoteForm(t, { id = 'quote' } = {}) {
   </div>
   <fieldset class="field chips-field"><legend class="rs-field-label">${esc(t('quote.parts'))}</legend>
     <div class="chip-checks">${parts.map((p) => `<label class="chip-check"><input type="checkbox" name="parts" value="${p.id}"><span class="rs-chip">${esc(t.pick(p.name))}</span></label>`).join('')}</div></fieldset>
+  <fieldset class="field pay-field"><legend class="rs-field-label">${esc(t('order.payment'))}</legend>
+    <div class="chip-checks">
+      <label class="chip-check"><input type="radio" name="payment" value="workshop" checked><span class="rs-chip">${esc(t('order.payWorkshop'))}</span></label>
+      <label class="chip-check"><input type="radio" name="payment" value="delivery"><span class="rs-chip">${esc(t('order.payDelivery'))}</span></label>
+    </div></fieldset>
+  <div class="field" data-address hidden><label class="rs-field-label" for="${id}-address">${esc(t('order.address'))}</label><textarea class="rs-input" id="${id}-address" name="address" rows="2" autocomplete="street-address" placeholder="${esc(t('order.addressPh'))}"></textarea><p class="field__err" hidden></p></div>
   <div class="field"><label class="rs-field-label" for="${id}-notes">${esc(t('quote.notes'))}</label><textarea class="rs-input" id="${id}-notes" name="notes" rows="3" placeholder="${esc(t('quote.notesPh'))}"></textarea></div>
   <div class="quote-form__foot">
-    <button type="submit" class="rs-btn rs-btn--blue rs-fasteners" data-guide-stop>${icon('whatsapp')} ${esc(t('quote.send'))}</button>
-    <p class="quote-form__reassure">${esc(t('quote.reassure'))}</p>
+    <button type="submit" class="rs-btn rs-btn--blue rs-fasteners" data-guide-stop data-order-submit><span data-order-label>${esc(t('order.send'))}</span> ${icon('arrow')}</button>
+    <p class="quote-form__reassure">${esc(t('order.reassure'))}</p>
   </div>
   <div class="quote-form__feedback" data-quote-feedback aria-live="polite"></div>
 </form>`;

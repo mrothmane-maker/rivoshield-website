@@ -26,6 +26,7 @@ import { QuoteFormView } from '../views/QuoteFormView.js';
 import { NextStepView } from '../views/NextStepView.js';
 import { partsFor } from '../views/templates/components.js';
 import { PAGE_CONTROLLERS } from './PageControllers.js';
+import { startStats } from '../services/CloudService.js';
 
 export class AppController {
   constructor() {
@@ -66,6 +67,7 @@ export class AppController {
     // Page controller
     const page = document.body.dataset.page;
     PAGE_CONTROLLERS[page]?.(this, models);
+    startStats(this.user);
   }
 
   /** Visitors who picked a language once land on it next time (never for search engines' first visit). */
@@ -80,7 +82,7 @@ export class AppController {
     } catch { /* ignore */ }
   }
 
-  quoteForm(form) { return new QuoteFormView(form, this.t, { garage: this.garage, setup: this.setup, user: this.user, userData: this.userData, toast: this.toast }); }
+  quoteForm(form) { return new QuoteFormView(form, this.t, { garage: this.garage, setup: this.setup, user: this.user, userData: this.userData, toast: this.toast, openAuth: (mode) => this.auth.open(mode) }); }
 
   goToPicker() {
     const picker = document.getElementById('picker');

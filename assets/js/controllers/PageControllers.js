@@ -64,6 +64,8 @@ function BuilderController(app, m) {
   view.onTogglePart = (id) => app.togglePart(id);
   view.onNeedTruck = () => app.toast.show(app.t('builder.pickFirst'), 'truck');
   view.onQuoteForm = (form) => form && app.quoteForm(form);
+  // opened straight on the send step (#send): its form was drawn before this handler existed
+  if (view.step === 3) view.onQuoteForm(root.querySelector('[data-quote-form]'));
   view.onShare = async (url) => {
     try { await navigator.clipboard.writeText(url); app.toast.show(app.t('toast.copied'), 'copy'); }
     catch { prompt(app.t('btn.share'), url); }
@@ -80,7 +82,19 @@ function AccountController(app, m) {
   view.onToast = (msg, ico) => app.toast.show(msg, ico);
 }
 
+function OrderController(app, m) {
+  const root = qs('[data-order-page]');
+  if (root) import('../views/OrderPageView.js').then(({ OrderPageView }) => new OrderPageView(root, app.t, { user: m.user, toast: app.toast, openAuth: (mode) => app.auth.open(mode) }));
+}
+
+function AdminController(app, m) {
+  const root = qs('[data-admin]');
+  if (root) import('../views/AdminView.js').then(({ AdminView }) => new AdminView(root, app.t, { user: m.user, toast: app.toast, openAuth: (mode) => app.auth.open(mode) }));
+}
+
 export const PAGE_CONTROLLERS = {
+  order: OrderController,
+  admin: AdminController,
   home: HomeController,
   collections: ShopController,
   product: ProductController,

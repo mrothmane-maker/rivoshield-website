@@ -1,0 +1,36 @@
+# Copies the products edited in /admin/ (Firestore) into the static pages, every hour.
+# Commits only when something changed. Reads public data only: no secret needed.
+name: Sync products from admin
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-products
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull products and photos
+        run: node tools/sync-cloud.mjs
+      - name: Rebuild pages
+        run: node tools/build.mjs
+      - name: Commit if changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "No product change."; exit 0; fi
+          git config user.name "rivoshield-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Sync products from admin"
+          git push

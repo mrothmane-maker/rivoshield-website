@@ -33,10 +33,10 @@
   <script>(function(){try{var s=localStorage.getItem('rs-theme');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=s||(m?'light':'dark');}catch(e){}})();(function(){function q(e){var v=e.viewTransition;if(v){['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){});});}}addEventListener('pagereveal',q);addEventListener('pageswap',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/Transition/.test(r.message||''))e.preventDefault();});})();</script>
   <link rel="preload" href="/assets/fonts/synth/Synth-Thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ReadexPro-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/components.css?v=mxhux0oa">
-  <link rel="stylesheet" href="/assets/css/site.css?v=mxhux0oa">
-  <link rel="modulepreload" href="/assets/js/app.js?v=mxhux0oa">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/components.css?v=mxhwo80w">
+  <link rel="stylesheet" href="/assets/css/site.css?v=mxhwo80w">
+  <link rel="modulepreload" href="/assets/js/app.js?v=mxhwo80w">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://rivoshield.com/#org","name":"RIVOSHIELD","url":"https://rivoshield.com","logo":"https://rivoshield.com/assets/img/logo/rivoshield-logo-light-bg.png","description":"Pickup truck luggage racks, bumpers and canopies. Designed in SolidWorks, built in Morocco.","contactPoint":{"@type":"ContactPoint","telephone":"+212625028762","contactType":"sales","areaServed":"MA","availableLanguage":["fr","ar","en"]},"sameAs":["https://www.instagram.com/rivoshield","https://www.facebook.com/profile.php?id=61575867934991"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rivoshield.com/en/"},{"@type":"ListItem","position":2,"name":"Cookie policy","item":"https://rivoshield.com/en/cookies.html"}]}]}</script>
 </head>
 <body data-page="legal" data-legal="cookies" id="top">
@@ -153,13 +153,13 @@
   </ol></nav>
 <section class="section section--top legal">
   <div class="container">
-    <header class="page-head legal__head"><p class="rs-label">Legal information</p><h1 class="page-title">Cookies &amp; local storage</h1><p class="legal__date">Last updated: 10 December 2026</p><p class="section-intro">RIVOSHIELD uses no advertising cookies, no analytics tool and no social media pixel. The site keeps in your browser only what it needs to work. That is why we do not show you a consent banner.</p></header>
+    <header class="page-head legal__head"><p class="rs-label">Legal information</p><h1 class="page-title">Cookies &amp; local storage</h1><p class="legal__date">Last updated: 10 December 2026</p><p class="section-intro">RIVOSHIELD uses no advertising cookies, no third-party analytics and no social media pixel. The site keeps in your browser only what it needs to work, and counts visits with no cookie and no lasting id. That is why we do not show you a consent banner.</p></header>
     <div class="legal__grid">
       <nav class="legal__toc" aria-label="On this page"><p class="legal__toc-h">On this page</p><ol><li><a href="#list">What is stored</a></li><li><a href="#third">Third-party services</a></li><li><a href="#control">Staying in control</a></li></ol></nav>
       <div class="prose legal__body"><section class="legal__sec" id="list" aria-labelledby="h-list">
       <h2 id="h-list">What is stored</h2>
       
-      <ul><li>rs-garage: the pickup you chose.</li><li>rs-setup: your configuration (parts added).</li><li>rs-lang and rs-theme: your language and appearance (light or dark).</li><li>rs-signed-in, rs-email-link: whether you are signed in, and finishing an email-link sign-in.</li><li>Firebase (IndexedDB): your account session, if you sign in.</li></ul>
+      <ul><li>rs-garage: the pickup you chose.</li><li>rs-setup: your configuration (parts added).</li><li>rs-lang and rs-theme: your language and appearance (light or dark).</li><li>rs-signed-in, rs-email-link: whether you are signed in, and finishing an email-link sign-in.</li><li>rs-order-draft: the order form in progress, so nothing is lost if you sign in halfway.</li><li>rs-sid (sessionStorage): a random id for the &quot;right now&quot; counter. It is gone when you close the tab.</li><li>Firebase (IndexedDB): your account session, if you sign in.</li></ul>
       <p>None of this is read by a third party or used to follow you across sites.</p>
     </section><section class="legal__sec" id="third" aria-labelledby="h-third">
       <h2 id="h-third">Third-party services</h2>
@@ -170,7 +170,7 @@
       <h2 id="h-control">Staying in control</h2>
       
       
-      <p>You can clear everything with the &quot;Clear data on this device&quot; button in your account, or in your browser settings. The site then behaves as on your first visit.</p><p>If we ever add analytics or advertising, we will ask for your consent first and update this page.</p>
+      <p>You can clear everything with the &quot;Clear data on this device&quot; button in your account, or in your browser settings. The site then behaves as on your first visit.</p><p>If we ever add third-party analytics or advertising, we will ask for your consent first and update this page.</p>
     </section></div>
     </div>
     <nav class="legal__others" aria-label="Other legal documents"><p class="legal__toc-h">Other legal documents</p><ul><li><a href="/en/privacy.html">Privacy</a></li><li><a href="/en/terms.html">Terms of use</a></li><li><a href="/en/terms-of-sale.html">Terms of sale</a></li><li><a href="/en/legal-notice.html">Legal notice</a></li><li><a href="/en/cookies.html" aria-current="page">Cookies</a></li><li><a href="/en/accessibility.html">Accessibility</a></li></ul></nav>
@@ -233,6 +233,6 @@
   <div class="modal__panel rs-card rs-fasteners" role="dialog" aria-modal="true" aria-labelledby="auth-title" data-auth-root></div>
 </div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=mxhux0oa"></script>
+<script type="module" src="/assets/js/app.js?v=mxhwo80w"></script>
 </body>
 </html>

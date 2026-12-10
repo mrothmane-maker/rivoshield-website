@@ -7,6 +7,8 @@
  * excludes: products that cannot be fitted at the same time (adding one removes the other).
  * A spec value of null is displayed as "to confirm" (TODO-VERIFY in README).
  */
+import { CLOUD_PRODUCTS } from './cloud.js';
+
 const P = (fr, en, ar) => ({ fr, en, ar });
 
 export const CATEGORIES = [
@@ -28,7 +30,7 @@ const STEEL3 = P('Acier de construction découpé laser 3,0 mm', '3.0 mm laser-c
 const BUMPER_STEEL = P('Acier haute résistance 4,0 et 6,0 mm', '4.0 and 6.0 mm high-tensile steel', 'فولاذ عالي المقاومة 4.0 و6.0 مم');
 const ZINC = P('Primaire zinc + peinture poudre', 'Zinc primer + powder coat', 'طبقة زنك + طلاء بودرة');
 
-export const PRODUCTS = [
+const BASE = [
   {
     id: 'luggage-rack', cat: 'racks', status: 'available', acc: 'rack', featured: true, price: 6740, excludes: ['hard-top-canopy'],
     interests: ['overland', 'desert', 'work', 'fishing'],
@@ -160,12 +162,42 @@ export const PRODUCTS = [
   },
 ];
 
+/**
+ * Admin edits win over the built-in catalogue: price, status, texts and photos (shown first).
+ * A product the owner added from /admin/ is new here; a hidden one leaves the site.
+ */
+const filled = (o) => o && Object.values(o).some(Boolean) ? o : null;
+const pick = (a, b) => (b && (b.fr || b.en || b.ar) ? { fr: b.fr || a?.fr || '', en: b.en || b.fr || a?.en || '', ar: b.ar || b.fr || a?.ar || '' } : a);
+function merge(base, cloud) {
+  const out = base.map((p) => {
+    const c = cloud.find((x) => x.id === p.id);
+    if (!c) return p;
+    return { ...p, cat: c.cat || p.cat, status: c.status || p.status, price: c.price ?? null, hidden: !!c.hidden,
+      name: pick(p.name, filled(c.name)), short: pick(p.short, filled(c.short)), desc: pick(p.desc, filled(c.desc)),
+      images: [...(c.images || []), ...(p.images || [])] };
+  });
+  for (const c of cloud) {
+    if (base.some((p) => p.id === c.id)) continue;
+    out.push({ id: c.id, cat: c.cat || 'accessories', status: c.status || 'request', price: c.price ?? null, hidden: !!c.hidden,
+      interests: [], specs: [], images: c.images || [], name: pick(null, c.name), short: pick(null, c.short) || P('', '', ''), desc: pick(null, c.desc) || P('', '', ''), cloud: true });
+  }
+  return out.filter((p) => !p.hidden);
+}
+
+export const PRODUCTS = merge(BASE, CLOUD_PRODUCTS);
+/** The catalogue as written in this file, before admin edits (the admin page edits on top of it). */
+export const BUILT_IN = BASE;
+
 export const productById = (id) => PRODUCTS.find((p) => p.id === id);
 
 /** "6 740 DH" style label, or '' when the product is quoted. */
-export const formatPrice = (p, lang = 'fr') => {
-  if (!p?.price) return '';
-  const num = String(p.price).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+export const formatPrice = (p, lang = 'fr') => (p?.price ? formatDH(p.price, lang) : '');
+/** An amount in dirhams: "6 740 DH" / "6 740 درهم". */
+export const formatDH = (n, lang = 'fr') => {
+  if (n == null || n === '') return '';
+  const num = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
   return lang === 'ar' ? `${num} درهم` : `${num} DH`;
 };
+/** URL of a product image: built-in renders are JPEG, admin photos (cloud/<id>) are WebP. */
+export const imgUrl = (name, size = '') => `/assets/img/products/${name}${size ? `-${size}` : ''}.${name.startsWith('cloud/') ? 'webp' : 'jpg'}`;
 export const categoryById = (id) => CATEGORIES.find((c) => c.id === id);
