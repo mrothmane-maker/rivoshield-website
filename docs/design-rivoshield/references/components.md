@@ -15,6 +15,7 @@ Classes (in `components.css`): `rs-btn`, plus one modifier; `rs-fasteners` on th
 | Outline | `rs-btn--outline` | `border-strong` frame on `surface` | Secondary actions next to a primary. Add `rs-btn--on-photo` over a hero image. |
 | Small | `rs-btn--sm` | any of the above | Cards, filters (`chamfer-sm`, 40px high). |
 
+- Hover: a laser line cuts under the label and the arrow moves 4px. The key plate floods to black (`on-key`) with bronze lettering.
 - Labels: `button` style (Readex Pro 600, uppercase, 0.08em tracking), 1–3 words, verbs.
 - Height `control-height` (52px); inline padding `space-5`.
 - Fastener dots: only on the key action, in `on-key`.
@@ -154,7 +155,8 @@ The guide's floating plate. It names the visitor's next action from what they ha
 | Pickup chosen, no parts | Voir les pièces pour {pickup} | catalogue filtered by pickup |
 | Parts in the configuration | Finaliser ma demande ({n}) | configurator, send step |
 
-- It is the key action (bronze, fasteners). Desktop: bottom centre with a "Next step" kicker; phone: full-width bar.
+- It is the key action (bronze, fasteners). Desktop: bottom inline-end corner with a "Next step" kicker; phone: full-width bar.
+- Steps aside while the visitor scrolls down; returns on scroll up or once the page has been still for about 0.7 s.
 - Shown once the visitor is past the first screen. Hidden while the hero buttons, the pickup picker, a quote form, the configurator or the footer is in view (each already shows an action). Product pages show only the last state.
 - When shown: `inert` off, `html.has-next` sets `scroll-padding-bottom` so focus is never hidden under it.
 

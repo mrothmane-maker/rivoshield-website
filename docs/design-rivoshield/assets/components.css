@@ -55,7 +55,9 @@
 @keyframes rsRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(var(--rs, 30)); opacity: 0; } }
 .rs-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .rs-btn--blue { background-color: var(--key); color: var(--on-key); }
-.rs-btn--blue:hover { background-color: var(--key-hover); }
+/* key hover: the bronze plate floods to a black plate with bronze lettering and a bronze laser line */
+.rs-btn--blue { --laser: var(--key); }
+.rs-btn--blue:hover { background-color: var(--on-key); color: var(--key); }
 /* outline: border drawn as an outer plate, inner plate in surface colour */
 .rs-btn--outline { --laser: var(--accent-text); background-color: var(--border-strong); color: var(--ink); }
 .rs-btn--outline::before {
