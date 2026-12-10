@@ -1,4 +1,5 @@
 import { qsa } from '../core/dom.js';
+import { clock } from '../core/clock.js';
 import { vehicleName } from '../data/vehicles.js';
 import { icon } from './templates/icons.js';
 import { esc } from './templates/layout.js';
@@ -9,8 +10,9 @@ import { esc } from './templates/layout.js';
  *   no pickup chosen          -> choose my pickup
  *   pickup, no parts          -> see the parts for that pickup
  *   parts in the configuration -> finish my request
- * Phones: a bar at the bottom. Desktop: a small plate, bottom centre. It steps aside while the
- * page already shows the same kind of action (hero buttons, the builder, quote forms, footer).
+ * Phones: a bar at the bottom. Desktop: a small plate in the bottom corner. It steps aside while the
+ * page already shows the same kind of action (hero buttons, the builder, quote forms, footer), and
+ * while the visitor scrolls down to read; it comes back on scroll up or once the page is still.
  */
 const HIDE_ON = '.hero__ctas, #picker, [data-quote-form], .site-footer, .builder';
 const PAGES = new Set(['home', 'collections', 'category', 'vehicles', 'vehicle', 'product', 'about']);
@@ -38,6 +40,15 @@ export class NextStepView {
     qsa(HIDE_ON).forEach((n) => io.observe(n));
     const sentinel = document.querySelector('main > :first-child');
     if (sentinel) new IntersectionObserver(([e]) => { this.past = !e.isIntersecting || e.boundingClientRect.top < -window.innerHeight * 0.5; this.sync(); }, { threshold: [0, 0.4] }).observe(sentinel);
+    // step aside while reading down; read on the shared clock, no scroll listener of its own
+    let last = window.scrollY, still = 0;
+    this.reading = false;
+    clock.add(() => {
+      const y = window.scrollY, d = y - last;
+      last = y;
+      if (d > 2) { still = 0; if (!this.reading) { this.reading = true; this.sync(); } }
+      else if (d < -2 || (this.reading && ++still > 40)) { still = 0; if (this.reading) { this.reading = false; this.sync(); } }
+    });
     garage.subscribe(() => this.render());
     setup.subscribe(() => this.render());
     this.render();
@@ -67,7 +78,7 @@ export class NextStepView {
   }
   sync() {
     if (!this.el) return;
-    const show = !!this.action && this.past && this.covering.size === 0;
+    const show = !!this.action && this.past && this.covering.size === 0 && !this.reading;
     this.el.classList.toggle('is-shown', show);
     this.el.inert = !show;
     document.documentElement.classList.toggle('has-next', show);
