@@ -133,7 +133,7 @@ export default {
     since: 'عضو منذ {date}', open: 'افتح في المصمم',
   },
   settings: {
-    nav: { overview: 'نظرة عامة', orders: 'طلباتي', profile: 'الملف الشخصي والأمان', privacy: 'البيانات والخصوصية', help: 'المساعدة والدعم', about: 'حول RIVOSHIELD' },
+    nav: { overview: 'نظرة عامة', orders: 'طلباتي', profile: 'الملف الشخصي والأمان', privacy: 'البيانات والخصوصية', help: 'المساعدة والدعم', about: 'حول RIVOSHIELD', admin: 'إدارة الورشة' },
     save: 'حفظ', cancelled: 'تم الإلغاء.',
     profile: { title: 'الملف الشخصي', verified: 'البريد الإلكتروني مؤكد', unverified: 'البريد الإلكتروني غير مؤكد بعد', resend: 'إعادة إرسال البريد', resent: 'تم إرسال بريد التأكيد.', saved: 'تم حفظ الاسم' },
     security: {

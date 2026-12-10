@@ -133,7 +133,7 @@ export default {
     since: 'Membre depuis le {date}', open: 'Ouvrir dans le configurateur',
   },
   settings: {
-    nav: { overview: 'Aperçu', orders: 'Mes commandes', profile: 'Profil & sécurité', privacy: 'Données & confidentialité', help: 'Aide & support', about: 'À propos de RIVOSHIELD' },
+    nav: { overview: 'Aperçu', orders: 'Mes commandes', profile: 'Profil & sécurité', privacy: 'Données & confidentialité', help: 'Aide & support', about: 'À propos de RIVOSHIELD', admin: 'Administration (atelier)' },
     save: 'Enregistrer', cancelled: 'Annulé.',
     profile: { title: 'Profil', verified: 'E-mail confirmé', unverified: 'E-mail pas encore confirmé', resend: 'Renvoyer l’e-mail', resent: 'E-mail de confirmation envoyé.', saved: 'Nom enregistré' },
     security: {

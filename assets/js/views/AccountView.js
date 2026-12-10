@@ -67,6 +67,7 @@ export class AccountView {
     this.mode = 'member';
     const u = user.user;
     this.watchOrders(u);
+    this.checkAdmin(u);
     const sec = this.section;
     qs('[data-account-title]').textContent = t('account.hello', { name: u.name });
     this.root.innerHTML = `<div class="account-grid">
@@ -75,6 +76,7 @@ export class AccountView {
         <div><strong>${esc(u.name)}</strong><br><small class="muted">${esc(u.email || '')}</small></div>
         <nav class="account-nav" aria-label="${esc(t('header.account'))}">
           ${SECTIONS.map(([id, ico]) => `<a href="#${id}" class="account-nav__item${id === sec ? ' is-active' : ''}"${id === sec ? ' aria-current="page"' : ''}>${icon(ico)}<span>${esc(t(`settings.nav.${id}`))}</span>${icon('chevron')}</a>`).join('')}
+          ${this.isAdmin ? `<a href="/admin/" class="account-nav__item account-nav__item--admin" hreflang="fr">${icon('gear')}<span>${esc(t('settings.nav.admin'))}</span>${icon('chevron')}</a>` : ''}
         </nav>
         <button type="button" class="rs-btn rs-btn--outline rs-btn--sm rs-fasteners" data-signout>${icon('logout')} ${esc(t('auth.signOut'))}</button>
       </aside>
@@ -99,6 +101,15 @@ export class AccountView {
   }
   card(title, body, intro = '') {
     return `<section class="account-card rs-card rs-fasteners"><h2>${esc(title)}</h2>${intro ? `<p class="set-intro">${esc(intro)}</p>` : ''}${body}</section>`;
+  }
+
+  /** Admins (Firestore admins/{uid}) get a link to /admin/ in the side menu. */
+  async checkAdmin(u) {
+    if (this.adminUid === u.uid) return;
+    this.adminUid = u.uid;
+    this.isAdmin = false;
+    const yes = await cloudFor(this.user).isAdmin(u.uid).catch(() => false);
+    if (yes && this.adminUid === u.uid && this.mode === 'member') { this.isAdmin = true; this.render(); }
   }
 
   /** Live list of this account's orders (cloud), shown in Overview and Orders. */
