@@ -4,21 +4,22 @@ Each component has a guideline below and an HTML snippet in `assets/snippets/<Na
 
 ## Button
 
-Buttons are chamfered steel plates: all four corners cut at 45° (`chamfer-md`). Only the key action carries the four fastener dots, like the one bolted plate on a clean panel.
+Buttons are one solid plate with **two opposite corners cut at 45°** (top start and bottom end; mirrored in Arabic) and a small square bracket marked inside each of the two square corners, in the label colour at 55%. No outline, no border, no fastener dots: one colour per button.
 
-Classes (in `components.css`): `rs-btn`, plus one modifier; `rs-fasteners` on the key action.
+Classes (in `components.css`): `rs-btn`, plus one modifier. (`rs-fasteners` on a button is ignored now.)
 
 | Variant | Class | Fill | Use |
 |---|---|---|---|
 | Primary | `rs-btn` | `accent-ui` (ink plate) | Normal actions: Browse setups, Add to setup, See product |
-| Key | `rs-btn--blue rs-fasteners` | `key` bronze #C9A46A, dark label | The ONE next action of the screen: Choose my pickup, See the parts, Request a quote. Max one per screen. (Class name kept for compatibility; it is bronze.) |
-| Outline | `rs-btn--outline` | `border-strong` frame on `surface` | Secondary actions next to a primary. Add `rs-btn--on-photo` over a hero image. |
-| Small | `rs-btn--sm` | any of the above | Cards, filters (`chamfer-sm`, 40px high). |
+| Key | `rs-btn--blue` | `key` bronze #C9A46A, dark label | The ONE next action of the screen: Choose my pickup, Order this part. Max one per screen. (Class name kept for compatibility; it is bronze.) |
+| Secondary | `rs-btn--outline` | solid `border` plate, `ink` label | Secondary actions next to a primary. Add `rs-btn--on-photo` over a hero image (solid near-black plate, white label). |
+| Small | `rs-btn--sm` | any of the above | Cards, filters (9px cut, 44px high). |
 
-- Hover: a laser line cuts under the label and the arrow moves 4px. The key plate floods to black (`on-key`) with bronze lettering.
+- Hover: the plate changes tone (key floods to black with bronze lettering), the brackets brighten and the arrow moves 4px.
+- Press: the cuts bite deeper (12 → 20px), the brackets snap out to the corners, and two thin diamonds open from the press point (`ButtonFxView.js`). Off with reduced motion.
 - Labels: `button` style (Readex Pro 600, uppercase, 0.08em tracking), 1–3 words, verbs.
 - Height `control-height` (52px); inline padding `space-5`.
-- Fastener dots: only on the key action, in `on-key`.
+- Arrow icons carry `data-dir` and flip in RTL.
 - Focus: 3px `focus` outline, 3px offset. Never remove it.
 - Contrast: dark label on bronze is 8.4:1 (dark theme) and 5.6:1 (light). Never put a white label on bronze.
 

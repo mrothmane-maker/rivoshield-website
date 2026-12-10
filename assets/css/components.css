@@ -2,7 +2,7 @@
    Load after tokens.css (which holds the self-hosted @font-face rules). */
 
 /* ---------- Chamfer: 45° cut on all four corners ---------- */
-.rs-chamfer, .rs-btn, .rs-card, .rs-input, .rs-chip {
+.rs-chamfer, .rs-card, .rs-input, .rs-chip {
   --c: var(--chamfer-md);
   clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)),
                      calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
@@ -26,56 +26,64 @@
 }
 
 /* ---------- Buttons ----------
-   Default plate is the ink plate (accent-ui, on-accent-ui label). The bronze key (.rs-btn--blue) is for ONE action per screen; the class name is kept for compatibility.
-   Hover = "the cut": a laser line runs along the bottom edge, the plate darkens and the arrow steps forward. */
+   One solid plate, no outline, no dots. Two opposite corners cut at 45° (top start, bottom end),
+   with a small square bracket marked inside the two square corners.
+   Default plate = ink (accent-ui). The bronze key (.rs-btn--blue) is for ONE action per screen; the class name is kept for compatibility.
+   Hover: the plate changes tone and the arrow steps forward.
+   Press: the cuts bite deeper, the brackets snap out to the corners, and a diamond opens from the
+   press point (assets/js/views/ButtonFxView.js). */
+@property --cut { syntax: '<length>'; inherits: false; initial-value: 12px; }
+@property --tick { syntax: '<length>'; inherits: false; initial-value: 7px; }
 .rs-btn {
-  --laser: rgba(255,255,255,.85);
+  --cut: 12px; --tick: 7px; --tick-len: 9px;
   position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: var(--control-height); padding: 0 var(--space-5);
   font-family: var(--font-tech); font-size: 14px; line-height: 20px; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-  border: 0; cursor: pointer; color: var(--on-accent-ui); background-color: var(--accent-ui);
-  background-image: linear-gradient(var(--laser), var(--laser)); background-repeat: no-repeat;
-  background-size: 0% 2px; background-position: left calc(100% - 5px);
+  border: 0; cursor: pointer; color: var(--on-accent-ui); background: var(--accent-ui);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
   overflow: hidden; -webkit-tap-highlight-color: transparent;
-  transition: background-color .2s ease, background-size .45s var(--ease-cut, ease), transform .3s var(--ease-settle, ease);
+  transition: background-color .2s ease, color .2s ease, --cut .35s var(--ease-settle, ease), --tick .35s var(--ease-settle, ease), transform .3s var(--ease-settle, ease);
 }
-[dir="rtl"] .rs-btn { background-position: right calc(100% - 5px); }
+[dir="rtl"] .rs-btn { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+/* the two inner corner brackets (the square corners of the sketch) */
+.rs-btn::after {
+  content: ""; position: absolute; inset: var(--tick); pointer-events: none; opacity: .55;
+  background:
+    linear-gradient(currentColor, currentColor) right top / var(--tick-len) 1.5px,
+    linear-gradient(currentColor, currentColor) right top / 1.5px var(--tick-len),
+    linear-gradient(currentColor, currentColor) left bottom / var(--tick-len) 1.5px,
+    linear-gradient(currentColor, currentColor) left bottom / 1.5px var(--tick-len);
+  background-repeat: no-repeat; transition: opacity .2s ease;
+}
+[dir="rtl"] .rs-btn::after { background-position: left top, left top, right bottom, right bottom; }
 .rs-btn .ico { transition: transform .3s var(--ease-settle, ease); }
-.rs-btn:hover { background-color: var(--accent-ui-hover); background-size: 100% 2px; }
+.rs-btn:hover { background-color: var(--accent-ui-hover); }
+.rs-btn:hover::after { opacity: .9; }
 .rs-btn:hover .ico:last-child:not(:first-child) { transform: translateX(4px); }
-[dir="rtl"] .rs-btn:hover .ico:last-child:not(:first-child) { transform: scaleX(-1) translateX(4px); }
-.rs-btn:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
-/* ripple from the press point (assets/js/views/ButtonFxView.js) */
+[dir="rtl"] .rs-btn:hover .ico:last-child:not(:first-child), [dir="rtl"] .rs-btn:hover .ico[data-dir] { transform: scaleX(-1) translateX(4px); }
+.rs-btn:hover .ico[data-dir] { transform: translateX(4px); }
+.rs-btn:active { --cut: 20px; --tick: 3px; transform: translateY(1px) scale(.985); transition-duration: .12s; }
+/* press: diamonds open from the press point */
 .rs-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; pointer-events: none;
-  background: radial-gradient(circle, rgba(255,255,255,.4), rgba(255,255,255,.12) 45%, transparent 70%);
-  animation: rsRipple .6s var(--ease-settle, ease) forwards; }
-.rs-btn--outline .rs-ripple { background: radial-gradient(circle, rgba(150,121,105,.45), rgba(150,121,105,.12) 45%, transparent 70%); }
-@keyframes rsRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(var(--rs, 30)); opacity: 0; } }
+  border: 1.5px solid currentColor; opacity: 0; transform: rotate(45deg) scale(0);
+  animation: rsDiamond .55s var(--ease-settle, ease) forwards; }
+.rs-ripple + .rs-ripple { animation-delay: .09s; }
+@keyframes rsDiamond { 0% { transform: rotate(45deg) scale(0); opacity: .7; } 100% { transform: rotate(45deg) scale(var(--rs, 30)); opacity: 0; } }
 .rs-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* key: bronze plate; hover floods to black with bronze lettering */
 .rs-btn--blue { background-color: var(--key); color: var(--on-key); }
-/* key hover: the bronze plate floods to a black plate with bronze lettering and a bronze laser line */
-.rs-btn--blue { --laser: var(--key); }
 .rs-btn--blue:hover { background-color: var(--on-key); color: var(--key); }
-/* outline: border drawn as an outer plate, inner plate in surface colour */
-.rs-btn--outline { --laser: var(--accent-text); background-color: var(--border-strong); color: var(--ink); }
-.rs-btn--outline::before {
-  content: ""; position: absolute; inset: 1.5px; z-index: -1; background-color: var(--surface);
-  background-image: linear-gradient(var(--laser), var(--laser)); background-repeat: no-repeat; background-size: 0% 2px; background-position: left calc(100% - 4px);
-  transition: background-color .2s ease, background-size .45s var(--ease-cut, ease);
-  clip-path: polygon(calc(var(--c) - 1px) 0, calc(100% - var(--c) + 1px) 0, 100% calc(var(--c) - 1px), 100% calc(100% - var(--c) + 1px),
-                     calc(100% - var(--c) + 1px) 100%, calc(var(--c) - 1px) 100%, 0 calc(100% - var(--c) + 1px), 0 calc(var(--c) - 1px));
-}
-.rs-btn--outline:hover { background-color: var(--accent); }
-.rs-btn--outline:hover::before { background-color: var(--accent-tint); background-size: 100% 2px; }
-[dir="rtl"] .rs-btn--outline::before { background-position: right calc(100% - 4px); }
-.rs-btn--outline { background-image: none; }
-.rs-btn--outline.rs-fasteners::after { --dot: var(--fastener); }
-.rs-btn--on-photo.rs-btn--outline::before { background-color: rgba(20,17,15,.8); }
-.rs-btn--on-photo.rs-btn--outline:hover::before { background-color: rgba(20,17,15,.95); }
-.rs-btn--on-photo.rs-btn--outline { --laser: #fff; color: #fff; background-color: rgba(255,255,255,.75); }
-.rs-btn--sm { --c: var(--chamfer-sm); min-height: 44px; padding: 0 20px; font-size: 13px; }
+/* secondary ("outline" kept as the class name): a quiet solid plate, no line around it */
+.rs-btn--outline { background-color: var(--border); color: var(--ink); }
+.rs-btn--outline:hover { background-color: var(--border-strong); }
+.rs-btn--on-photo.rs-btn--outline { background-color: rgba(11,12,14,.82); color: #fff; }
+.rs-btn--on-photo.rs-btn--outline:hover { background-color: rgba(11,12,14,.96); }
+.rs-btn--sm { --cut: 9px; --tick: 6px; --tick-len: 7px; min-height: 44px; padding: 0 20px; font-size: 13px; }
+.rs-btn--sm:active { --cut: 15px; --tick: 3px; }
+/* the dots belonged to the old plate: buttons are one clean colour now */
+.rs-btn.rs-fasteners::after { content: ""; }
 
 /* ---------- Cards ---------- */
 .rs-card {
@@ -107,19 +115,18 @@
   color: var(--accent-text); margin: 0 0 var(--space-2); }
 .rs-label::before { content: "+"; color: var(--accent-text); font-size: 18px; margin-right: 8px; font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card, .rs-btn .ico, .rs-btn--outline::before { transition: none; } .rs-ripple { display: none; } .rs-btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rs-btn, .rs-card, .rs-btn .ico, .rs-btn::after { transition: none; } .rs-ripple { display: none; } .rs-btn:active { transform: none; } }
 
 /* ---------- Chamfer outline ----------
    Plates with an inset outline (box-shadow) lose it where clip-path cuts the corners.
    The outline width/colour live in --edge-w / --edge-c; this layer draws the four
    45° segments so the line runs all around the plate, chamfers included. */
-.hdr__search, .garage-chip, .vehicle-card, .part-toggle, .cat-tabs button, .product-card, .rs-btn.is-added:not(.rs-btn--outline),
-.gallery__nav .icon-btn, .fav-btn, .google-btn, .shop__search, .part-row, .part-row__check { position: relative; }
+.hdr__search, .garage-chip, .vehicle-card, .part-toggle, .cat-tabs button, .product-card, .gallery__nav .icon-btn, .fav-btn, .google-btn, .shop__search, .part-row, .part-row__check { position: relative; }
 /* each plate starts without outline: the variables must not leak from a parent plate */
 :where(.hdr__search, .garage-chip, .vehicle-card, .part-toggle, .cat-tabs button, .product-card, .rs-btn, .icon-btn, .fav-btn, .google-btn,
   .shop__search, .part-row, .part-row__check, .rs-input) { --edge-w: 0px; --edge-c: transparent; }
 .hdr__search::before, .garage-chip::before, .vehicle-card::before, .part-toggle::before, .cat-tabs button::before, .product-card::before,
-.rs-btn.is-added:not(.rs-btn--outline)::before, .gallery__nav .icon-btn::before, .fav-btn::before, .google-btn::before, .shop__search::before,
+.gallery__nav .icon-btn::before, .fav-btn::before, .google-btn::before, .shop__search::before,
 .part-row::before, .part-row__check::before {
   --e: var(--edge-c, transparent); --w: var(--edge-w, 0px);
   background-image:
@@ -131,7 +138,7 @@
   background-position: left top, right top, left bottom, right bottom;
 }
 .hdr__search::before, .garage-chip::before, .vehicle-card::before, .part-toggle::before, .cat-tabs button::before, .product-card::before,
-.rs-btn.is-added:not(.rs-btn--outline)::before, .gallery__nav .icon-btn::before, .fav-btn::before, .google-btn::before, .shop__search::before,
+.gallery__nav .icon-btn::before, .fav-btn::before, .google-btn::before, .shop__search::before,
 .part-row::before, .part-row__check::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 /* inputs cannot hold pseudo-elements: the segments go in their own background */
 .rs-input { background-image:
