@@ -14,7 +14,8 @@ import { esc } from './templates/layout.js';
  * page already shows the same kind of action (hero buttons, the builder, quote forms, footer), and
  * while the visitor scrolls down to read; it comes back on scroll up or once the page is still.
  */
-const HIDE_ON = '.hero__ctas, #picker, [data-quote-form], .site-footer, .builder';
+// one key action per screen: it also steps aside when the page shows its own bronze key, or a grid of cards with their own buttons
+const HIDE_ON = '.hero__ctas, #picker, [data-quote-form], .site-footer, .builder, .product-grid, .vehicle-grid, main .rs-btn--blue';
 const PAGES = new Set(['home', 'collections', 'category', 'vehicles', 'vehicle', 'product', 'about']);
 
 export class NextStepView {
