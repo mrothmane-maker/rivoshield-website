@@ -173,7 +173,15 @@ let count = 0;
 for (const lang of LANG_ORDER) {
   const t = makeT(lang);
   const prefix = lang === DEFAULT_LANG ? '' : `${lang}/`;
-  for (const page of list) { if (page.onlyLang && page.onlyLang !== lang) continue; write(prefix + page.file, renderPage(t, page)); count++; }
+  for (const page of list) {
+    // a page that exists in one language only (admin): the other languages send the visitor to it
+    if (page.onlyLang && page.onlyLang !== lang) {
+      const to = `${langPrefix(page.onlyLang)}${page.path}`;
+      write(prefix + page.file, `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>RIVOSHIELD</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${SITE}${to}"></head><body><a href="${to}">${to}</a></body></html>\n`);
+      continue;
+    }
+    write(prefix + page.file, renderPage(t, page)); count++;
+  }
 }
 
 // 404 (GitHub Pages serves the root one for every missing URL)
