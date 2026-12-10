@@ -194,7 +194,7 @@ ${crumbs(t, [[t('nav.vehicles'), t.url('/vehicles/')], [name]])}
         <div><dt>${esc(t('picker.depth'))}</dt><dd>${bed ? `${esc(bed.depth)} <small>mm</small>` : esc(t('specs.toConfirm'))}</dd></div>
       </dl>
       <p class="fit-status fit-status--${v.fit}">${icon(v.fit === 'confirmed' ? 'check' : 'cad')} ${esc(t(v.fit === 'confirmed' ? 'picker.confirmed' : 'picker.check'))}</p>
-      <div class="hero__ctas">${btn(t('vehicle.build'), t.url(`/builder.html?vehicle=${v.id}`), { ico: 'arrow', attrs: `data-set-vehicle="${v.id}"` })}</div>
+      <div class="hero__ctas">${btn(t('vehicle.build'), t.url(`/builder.html?vehicle=${v.id}`), { ico: 'arrow', variant: 'blue', attrs: `data-set-vehicle="${v.id}" data-guide-stop` })}</div>
     </div>
     <div class="vehicle-hero__stage" data-reveal>
       ${v.photo ? `${vehicleVisual(v, { size: '', lazy: false, cls: 'vstudio--hero' })}${v.credit ? `<p class="photo-credit">${esc(t('vehicle.photoCredit'))} <a href="${photoCreditUrl(v)}" target="_blank" rel="noopener nofollow">Wikimedia Commons</a></p>` : ''}` : `<div class="stage"><div class="stage__truck is-driving">${renderTruck({ vehicle: v, parts: HERO_PARTS, uid: 'vh', label: name })}</div></div>`}
@@ -245,7 +245,7 @@ ${crumbs(t, [[t('nav.workshop')]])}
   <div class="container about-grid">
     <div data-reveal><p class="rs-label">${esc(t('about.label'))}</p><h1 class="page-title">${esc(t('about.title'))}</h1>
       <p class="lead">${esc(t('about.p1'))}</p><p>${esc(t('about.p2'))}</p>
-      <div class="hero__ctas">${btn(t('hero.cta1'), t.url('/builder.html'), { ico: 'arrow' })}</div></div>
+      <div class="hero__ctas">${btn(t('hero.cta1'), t.url('/builder.html'), { ico: 'arrow', variant: 'blue', attrs: 'data-guide-stop' })}</div></div>
     <figure class="about-figure rs-chamfer" data-reveal>${img('rack-9', 'RIVOSHIELD luggage rack fitted on a pickup', { lazy: false, w: 1600, h: 1235 })}</figure>
   </div>
 </section>
@@ -336,7 +336,7 @@ export function notFound(t) {
       <p class="rs-label">404 · ${esc(t('notFound.label'))}</p>
       <h1 class="page-title">${esc(t('notFound.title'))}</h1>
       <p class="section-intro">${esc(t('notFound.text'))}</p>
-      <div class="notfound__ctas">${btn(t('notFound.home'), t.url('/'), { ico: 'arrow' })}${btn(t('notFound.products'), t.url('/collections.html'), { variant: 'outline' })}</div>
+      <div class="notfound__ctas">${btn(t('notFound.home'), t.url('/'), { ico: 'arrow', variant: 'blue' })}${btn(t('notFound.products'), t.url('/collections.html'), { variant: 'outline' })}</div>
     </div>
   </div>
 </section>`;
