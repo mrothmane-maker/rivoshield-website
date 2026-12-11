@@ -4,7 +4,8 @@
  * from the same view templates the browser uses, so Google indexes real HTML.
  * Usage: node tools/build.mjs
  */
-import { writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../assets/js/config.js';
@@ -18,7 +19,17 @@ import * as pages from '../assets/js/views/templates/pages.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = CONFIG.siteUrl;
-const VERSION = Date.now().toString(36);
+// cache tag for CSS/JS links: a fingerprint of their contents, so a rebuild with no code change
+// writes the same pages (the hourly product sync then commits only real changes)
+const VERSION = (() => {
+  const h = createHash('sha1');
+  const walk = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true }).sort((x, y) => x.name.localeCompare(y.name)).forEach((e) => {
+    const rel = `${dir}/${e.name}`;
+    if (e.isDirectory()) walk(rel); else if (/\.(css|js)$/.test(e.name)) h.update(rel).update(readFileSync(join(ROOT, rel)));
+  });
+  ['assets/css', 'assets/js'].forEach(walk);
+  return h.digest('hex').slice(0, 10);
+})();
 
 /** Every page: path (URL without language prefix), file, template and meta. */
 function pageList() {
