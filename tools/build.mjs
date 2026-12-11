@@ -54,7 +54,7 @@ function pageList() {
       title: (t) => (LEGAL[t.lang] || LEGAL.fr)[k].metaTitle, desc: (t) => (LEGAL[t.lang] || LEGAL.fr)[k].desc, priority: '0.3',
     })),
     { id: 'order', path: '/order.html', file: 'order.html', nav: '', render: (t) => pages.orderPage(t), title: (t) => t('meta.orderTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
-    { id: 'admin', path: '/admin/', file: 'admin/index.html', nav: '', render: () => pages.adminPage(), title: (t) => t('meta.adminTitle'), desc: () => 'Administration RIVOSHIELD', noindex: true, onlyLang: 'fr' },
+    { id: 'admin', path: '/admin/', file: 'admin/index.html', nav: '', render: (t) => pages.adminPage(t), title: (t) => t('meta.adminTitle'), desc: (t) => t('meta.adminTitle'), noindex: true },
     { id: 'account', path: '/account.html', file: 'account.html', nav: '', render: (t) => pages.account(t), title: (t) => t('meta.accountTitle'), desc: (t) => t('meta.homeDesc'), noindex: true },
   ];
   return list;

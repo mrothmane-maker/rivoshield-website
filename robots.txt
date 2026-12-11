@@ -4,5 +4,7 @@ Disallow: /account.html
 Disallow: /en/account.html
 Disallow: /ar/account.html
 Disallow: /admin/
+Disallow: /en/admin/
+Disallow: /ar/admin/
 
 Sitemap: https://rivoshield.com/sitemap.xml

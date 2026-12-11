@@ -100,6 +100,7 @@ export default {
   },
   vehicle: { label: 'Véhicule', title: 'Accessoires {vehicle}', intro: 'Galerie, pare-chocs et hard-top pour {vehicle} double cabine ({years}).', build: 'Configurer ce pick-up', parts: 'Pièces pour ce pick-up', other: 'Autres pick-ups', photoCredit: 'Photo du modèle de série (fond retouché), licence libre :' },
   product: { fitQ: 'Est-ce que ça va sur mon pick-up ?', fitDefault: 'Vérifié sur {list}. Pour les autres pick-ups, nous confirmons les cotes avec vous avant la découpe.', quote: 'Commander cette pièce', label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
+  admin: { label: 'Atelier', title: 'Administration', noscript: 'Activez JavaScript pour ouvrir l’administration.' },
   about: {
     visitLabel: 'Sur place', visitT: 'Passer à l’atelier', visitP: 'Venez voir une pièce avant de commander, ou apportez votre pick-up pour la prise de cotes. Prévenez-nous sur WhatsApp avant de passer.', visitProcess: 'Voir les cinq étapes du plan à la tôle', visitCoords: 'Coordonnées', visitHours: 'Horaires', visitCall: 'Prévenir sur WhatsApp',
     label: 'Atelier', title: 'Conçu sur SolidWorks, fabriqué au Maroc',

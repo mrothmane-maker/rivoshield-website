@@ -76,7 +76,7 @@ export class AccountView {
         <div><strong>${esc(u.name)}</strong><br><small class="muted">${esc(u.email || '')}</small></div>
         <nav class="account-nav" aria-label="${esc(t('header.account'))}">
           ${SECTIONS.map(([id, ico]) => `<a href="#${id}" class="account-nav__item${id === sec ? ' is-active' : ''}"${id === sec ? ' aria-current="page"' : ''}>${icon(ico)}<span>${esc(t(`settings.nav.${id}`))}</span>${icon('chevron')}</a>`).join('')}
-          ${this.isAdmin ? `<a href="/admin/" class="account-nav__item account-nav__item--admin" hreflang="fr">${icon('gear')}<span>${esc(t('settings.nav.admin'))}</span>${icon('chevron')}</a>` : ''}
+          ${this.isAdmin ? `<a href="${t.url('/admin/')}" class="account-nav__item account-nav__item--admin">${icon('gear')}<span>${esc(t('settings.nav.admin'))}</span>${icon('chevron')}</a>` : ''}
         </nav>
         <button type="button" class="rs-btn rs-btn--outline rs-btn--sm rs-fasteners" data-signout>${icon('logout')} ${esc(t('auth.signOut'))}</button>
       </aside>

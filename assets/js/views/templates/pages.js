@@ -339,12 +339,12 @@ export function orderPage(t) {
 }
 
 /** Owner tools: orders, products, visitors. French only; filled by AdminView after an admin check. */
-export function adminPage() {
+export function adminPage(t) {
   return `
 <section class="section section--top admin-page">
   <div class="container container--wide">
-    <header class="page-head"><p class="rs-label">Atelier</p><h1 class="page-title">Administration</h1></header>
-    <div data-admin><noscript>Activez JavaScript pour ouvrir l’administration.</noscript></div>
+    <header class="page-head"><p class="rs-label">${esc(t('admin.label'))}</p><h1 class="page-title">${esc(t('admin.title'))}</h1></header>
+    <div data-admin><noscript>${esc(t('admin.noscript'))}</noscript></div>
   </div>
 </section>`;
 }

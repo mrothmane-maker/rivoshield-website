@@ -100,6 +100,7 @@ export default {
   },
   vehicle: { label: 'السيارة', title: 'إكسسوارات {vehicle}', intro: 'حمالة ومصدات وغطاء صلب لسيارة {vehicle} بكابينة مزدوجة ({years}).', build: 'صمم هذه السيارة', parts: 'قطع لهذه السيارة', other: 'سيارات أخرى', photoCredit: 'صورة الطراز الأصلي (خلفية معدلة)، رخصة حرة:' },
   product: { fitQ: 'هل تناسب سيارتي؟', fitDefault: 'تم التحقق على {list}. لباقي السيارات نؤكد المقاسات معك قبل القطع.', quote: 'اطلب هذه القطعة', label: 'المنتج', gallery: 'الصور', illustration: 'معروض على {vehicle}', related: 'يتناسب مع', ask: 'اسأل عن هذه القطعة', fitOn: 'ركّبها على سيارتي' },
+  admin: { label: 'الورشة', title: 'الإدارة', noscript: 'فعّل JavaScript لفتح صفحة الإدارة.' },
   about: {
     visitLabel: 'في الورشة', visitT: 'زوروا الورشة', visitP: 'تعالوا لرؤية القطعة قبل الطلب، أو أحضروا سيارتكم لأخذ القياسات. راسلونا على واتساب قبل الزيارة.', visitProcess: 'شاهد المراحل الخمس من الرسم إلى الفولاذ', visitCoords: 'الإحداثيات', visitHours: 'أوقات العمل', visitCall: 'راسلونا على واتساب',
     label: 'الورشة', title: 'تصميم على SolidWorks، صناعة مغربية',
