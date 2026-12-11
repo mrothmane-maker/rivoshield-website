@@ -24,10 +24,10 @@ The rules mean:
 ## 3. Make yourself admin
 
 1. On https://rivoshield.com/account.html, sign in with the account you will use as owner.
-2. Open https://rivoshield.com/admin/. It says "this account is not an admin" and shows your **UID** (a code like `Xk3…`). Copy it.
+2. Open https://rivoshield.com/admin/. It says "this account is not an admin" and shows your **UID** (a code like `Xk3…`). Press **Copier l’UID**: it copies the exact code, with no space at the end (a trailing space makes Firestore treat it as a different document).
 3. Firestore Database → **Data** → **Start collection** → Collection ID `admins` → Document ID: paste the UID →
    add one field `role` (string) = `owner` → **Save**.
-4. Reload `/admin/`. You now see the tabs **Commandes**, **Produits**, **Statistiques**.
+4. Reload `/admin/`. You now see the tabs **Commandes**, **Produits**, **Statistiques**. From then on, the account page (Compte) has an **Administration (atelier)** link in its side menu.
 
 Repeat step 3 for anyone else who should manage orders. To remove someone, delete their document.
 

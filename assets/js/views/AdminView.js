@@ -63,7 +63,13 @@ export class AdminView {
     if (!this.admin) {
       this.stop();
       this.root.innerHTML = `<div class="notice notice--error"><strong>Accès réservé</strong><p>Ce compte (${esc(u.email || u.uid)}) n’est pas administrateur.</p>
-        <p class="muted">Pour l’ajouter : Firebase console &gt; Firestore &gt; collection <code>admins</code> &gt; document dont l’ID est <code>${esc(u.uid)}</code> (voir docs/ADMIN-SETUP.md).</p></div>`;
+        <p class="muted">Pour l’ajouter : Firebase console &gt; Firestore &gt; collection <code>admins</code> &gt; document dont l’ID est <code>${esc(u.uid)}</code> (voir docs/ADMIN-SETUP.md).</p>
+        <div class="notice__actions"><button type="button" class="rs-btn rs-btn--outline rs-btn--sm rs-fasteners" data-copy-uid>${icon('copy')} Copier l’UID</button></div></div>`;
+      // copies the exact UID, with no space before or after (a pasted trailing space makes a different document ID)
+      on(qs('[data-copy-uid]', this.root), 'click', async () => {
+        try { await navigator.clipboard.writeText(u.uid.trim()); this.toast?.show('UID copié. Collez-le comme ID du document.', 'copy'); }
+        catch { this.toast?.show('Copie impossible : sélectionnez l’UID à la main.', 'close'); }
+      });
       return;
     }
     this.start();
