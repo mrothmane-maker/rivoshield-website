@@ -49,8 +49,7 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
 ## Current step
 
 The owner has finished admin setup (step 3 of `docs/ADMIN-SETUP.md`) and can open the admin page
-in all three languages. Nothing is in progress. The work branch and `main` hold the same code,
-except AGENTS.md, CLAUDE.md and this file, which are on the work branch only.
+in all three languages. Nothing is in progress. The work branch and `main` hold the same code.
 
 ## Next steps
 
