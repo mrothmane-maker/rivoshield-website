@@ -1,5 +1,6 @@
 # Dependencies and local work
 node_modules
+*-debug.log
 tools/.work/
 *.zip
 
