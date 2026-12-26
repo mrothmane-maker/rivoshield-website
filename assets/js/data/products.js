@@ -167,7 +167,8 @@ const BASE = [
  * A product the owner added from /admin/ is new here; a hidden one leaves the site.
  */
 const filled = (o) => o && Object.values(o).some(Boolean) ? o : null;
-const pick = (a, b) => (b && (b.fr || b.en || b.ar) ? { fr: b.fr || a?.fr || '', en: b.en || b.fr || a?.en || '', ar: b.ar || b.fr || a?.ar || '' } : a);
+// one language is enough: an empty one shows the built-in text, then a language that is filled
+const pick = (a, b) => (b && (b.fr || b.en || b.ar) ? { fr: b.fr || a?.fr || b.en || b.ar, en: b.en || b.fr || a?.en || b.ar, ar: b.ar || b.fr || a?.ar || b.en } : a);
 function merge(base, cloud) {
   const out = base.map((p) => {
     const c = cloud.find((x) => x.id === p.id);

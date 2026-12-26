@@ -10,6 +10,7 @@ tracking, customer accounts and an owner admin page, in French, English and Arab
 - `README.md`: features, architecture and the folder map, plus how to edit and publish.
 - `DESIGN.md`: concept, palette, type, motion and standards. Read it before any visual change.
 - `docs/ADMIN-SETUP.md`, `docs/SIGN-IN-SETUP.md`: Firebase setup the owner follows.
+- `tests/`: `npm test` (pages, order, admin, contrast, HTML) and `npm run rules` (Firestore rules).
 - `docs/design-rivoshield/`: the brand design-system skill (zipped next to it). Keep it in step
   with `DESIGN.md` when tokens, fonts or components change.
 

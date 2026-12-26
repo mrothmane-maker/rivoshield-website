@@ -1,8 +1,8 @@
 # Sign-in setup (Firebase, free plan)
 
-The website already contains all the sign-in code. It needs one free Firebase project,
-owned by the RIVOSHIELD Google account, to start working. Until then, accounts are saved on
-the visitor's device only and the Google / Microsoft / Facebook buttons stay hidden.
+The Firebase project is set up and its keys are in `assets/js/config.js`. These steps explain how
+to change it, or to redo it from scratch. If the keys are ever removed, accounts are saved on the
+visitor's device only and the Google / Microsoft / Facebook buttons stay hidden.
 
 Free on the Spark plan: email + password, email sign-in link, Google, Microsoft, Facebook.
 Not used, because they are paid: Apple (Apple Developer account, 99 USD / year) and

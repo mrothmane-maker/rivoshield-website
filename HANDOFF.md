@@ -64,15 +64,8 @@ in all three languages. Nothing is in progress. The work branch and `main` hold 
 
 ## Known issues
 
-- `DESIGN.md` points to `brand/design-rivoshield/` (the skill is in `docs/design-rivoshield/`) and
-  to a `contrast.py` that is not in the repo.
-- `README.md` "Google sign-in" section predates the Firebase setup and reads as if sign-in were
-  not active yet.
-- `tools/build.mjs` still has the `onlyLang` redirect code; no page uses it since the admin page
-  became trilingual. Harmless.
-- Product names in the admin require French (it builds the page address).
-- Test scripts used so far (Firestore rules emulator tests, Playwright checks, html-validate
-  config) lived in a temporary folder and are not in the repo.
+None open. The earlier list (stale references in `DESIGN.md` and `README.md`, unused redirect code
+in the build, French-only product names in the admin, tests missing from the repo) is fixed.
 
 ## How to run/test
 
@@ -85,6 +78,17 @@ Rebuilds every page; expect "Built 151 pages and sitemap.xml". Run it after any 
 python3 -m http.server 8080
 ```
 Serves the site at http://localhost:8080.
+
+```bash
+cd tests && npm install && npm test
+```
+Pages in three languages, a full order, the admin product form, contrast and HTML validity, side by
+side in about 30 seconds. Run it before every push to `main`.
+
+```bash
+cd tests && npm run rules
+```
+Tests `firestore.rules` in the local emulator (Java). Run it after any change to the rules.
 
 - On localhost the site uses a fake database in the browser: any signed-in account is admin and
   orders stay in that browser. Add `?cloud=firebase` to the address to use the real project.

@@ -43,7 +43,8 @@ assets/
 tools/
   build.mjs              generates every page in 3 languages + sitemap.xml (npm run build)
   brand-colors.py        builds the full-colour brand logos in assets/img/brands/color/
-docs/                    setup guides (sign-in)
+tests/                   checks: pages, order, admin, contrast, HTML, Firestore rules (see Tests)
+docs/                    setup guides (sign-in, admin) and the design-system skill
 ```
 
 ### Edit and publish
@@ -57,14 +58,36 @@ docs/                    setup guides (sign-in)
 
 Preview locally: `python3 -m http.server 8080` then open http://localhost:8080.
 
-## Google sign-in (Firebase), 10 minutes
+### Tests
 
-Until this is done, accounts work **on the visitor's device only** and the Google button explains it is not active yet.
+The site needs no packages; the checks do. They use the test database, never the real Firebase project.
 
-1. https://console.firebase.google.com → *Add project* → *Add app* → Web.
-2. *Authentication* → *Sign-in method* → enable **Google** and **Email/Password**.
-3. *Authentication* → *Settings* → *Authorized domains* → add `rivoshield.com` and `www.rivoshield.com`.
-4. Copy `apiKey`, `authDomain`, `projectId`, `appId` into `assets/js/config.js` → `firebase`, then rebuild and push.
+```bash
+cd tests && npm install
+```
+
+```bash
+npm test
+```
+
+`npm test` checks the main pages in three languages (script errors, phone width, accessibility), a full order,
+the admin product form, colour contrast and HTML validity. It needs Playwright with Chromium: already in the
+cloud environment, elsewhere run `npm i --no-save playwright && npx playwright install chromium` in `tests/`.
+
+```bash
+npm run rules
+```
+
+`npm run rules` tests `firestore.rules` in the local Firestore emulator (needs Java 21 or newer).
+
+## Sign-in and orders (Firebase)
+
+Accounts, orders, the admin page and the visitor counters run on the free Firebase plan and are active.
+The project keys are in `assets/js/config.js` → `firebase` (public by design; `firestore.rules` protects the data).
+
+- Sign-in methods and authorized domains: `docs/SIGN-IN-SETUP.md`.
+- Security rules and admin access: `docs/ADMIN-SETUP.md`.
+- On localhost the site uses a test database kept in the browser; add `?cloud=firebase` to use the real project.
 
 ## Being found on Google
 

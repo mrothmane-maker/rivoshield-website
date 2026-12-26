@@ -46,6 +46,7 @@ Repeat step 3 for anyone else who should manage orders. To remove someone, delet
 - **Products**: edit price, texts (FR / EN / AR), status, photos, or hide a product. Changes are saved in
   Firestore at once, and orders use the new price at once. The public pages show them after the next
   sync (step 5).
+  A name in one language is enough; the other languages show it until you translate it.
 
 ## 5. Publishing product changes on the pages
 

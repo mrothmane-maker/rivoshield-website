@@ -1,7 +1,7 @@
 # RIVOSHIELD: design system and concept
 
 Source of truth for the redesign (December 2026). The brand rules live in the
-`design-rivoshield` skill (`brand/design-rivoshield/` in this repo); this file records the
+`design-rivoshield` skill (`docs/design-rivoshield/` in this repo); this file records the
 concept and the decisions built on top of them.
 
 ## Brief
@@ -77,7 +77,7 @@ screen and under reduced motion). The plate cut ("CutDriver") stays for product 
 Research note: black and white palettes read as unique and authentic in luxury advertising
 (Atlantis Press study via CXL); a single metallic accent kept near 10% of the surface guides
 attention to actions without looking cheap. Contrast is measured, not assumed
-(`contrast.py`, WCAG 2.2 AA: text 4.5:1, controls 3:1).
+(`tests/contrast.mjs`, WCAG 2.2 AA: text 4.5:1, controls 3:1).
 
 | Role | Dark "Nuit" (default) | Light "Porcelaine" |
 |---|---|---|

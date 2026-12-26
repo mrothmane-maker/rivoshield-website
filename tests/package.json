@@ -1,0 +1,17 @@
+{
+  "name": "rivoshield-tests",
+  "private": true,
+  "description": "Checks for the RIVOSHIELD website. The site itself needs none of these packages.",
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "rules": "firebase emulators:exec --config ../firebase.json --only firestore --project demo-rs \"node rules.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "axe-core": "^4.10.0",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.39.0",
+    "html-validate": "^11.0.0"
+  }
+}

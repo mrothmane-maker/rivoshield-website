@@ -22,10 +22,12 @@ const STATUS_ALL = [...PHASES, CANCELLED];
 let LANG = 'fr';
 let a = adminText('fr');
 const LOCALE = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-MA' };
-const pick = (o) => (o == null ? '' : typeof o === 'string' ? o : o[LANG] || o.fr || o.en || '');
+const pick = (o) => (o == null ? '' : typeof o === 'string' ? o : o[LANG] || o.fr || o.en || o.ar || '');
 const dh = (n) => formatDH(n, LANG);
 const fmt = (d, time = true) => (d ? new Intl.DateTimeFormat(LOCALE[LANG] || 'fr-FR', { day: '2-digit', month: 'short', ...(time ? { hour: '2-digit', minute: '2-digit' } : { year: 'numeric' }) }).format(d) : '');
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+/** Page address of a new product: the typed ID, else the French or English name, else (Arabic only) range + 4 characters. */
+const newId = (typed, name, cat) => (typed.trim() ? slug(typed) : [name.fr, name.en].map(slug).find((s) => s.length >= 3) || `${cat}-${crypto.randomUUID().slice(0, 4)}`);
 
 /** Photo for Firestore (1 MiB per document): three WebP sizes made in the browser. */
 async function encodePhoto(file) {
@@ -234,7 +236,7 @@ export class AdminView {
     const L = [['fr', 'Français'], ['en', 'English'], ['ar', 'العربية']];
     const field = (k, label, rows = 1) => L.map(([l, ln]) => `<div class="field"><label class="rs-field-label" for="pf-${k}-${l}">${label} (${ln})</label>${rows > 1
       ? `<textarea class="rs-input" id="pf-${k}-${l}" name="${k}_${l}" rows="${rows}"${l === 'ar' ? ' dir="rtl"' : ''}>${esc(p[k]?.[l] || '')}</textarea>`
-      : `<input class="rs-input" id="pf-${k}-${l}" name="${k}_${l}" value="${esc(p[k]?.[l] || '')}"${l === 'ar' ? ' dir="rtl"' : ''}${k === 'name' && l === 'fr' ? ' required' : ''}>`}</div>`).join('');
+      : `<input class="rs-input" id="pf-${k}-${l}" name="${k}_${l}" value="${esc(p[k]?.[l] || '')}"${l === 'ar' ? ' dir="rtl"' : ''}>`}</div>`).join('');
     const photos = p.photos || [];
     return `<form class="admin-product rs-card" data-product-form novalidate>
       <h2>${esc(isNew ? a('newProduct') : pick(p.name))}</h2>
@@ -245,11 +247,11 @@ export class AdminView {
         <div class="field"><label class="rs-field-label" for="pf-price">${esc(a('priceLabel'))}</label><input class="rs-input" id="pf-price" name="price" type="number" min="0" step="10" inputmode="numeric" value="${p.price ?? ''}"></div>
       </div>
       <label class="check-row"><input type="checkbox" name="hidden"${p.hidden ? ' checked' : ''}> ${esc(a('hideProduct'))}</label>
-      <fieldset class="admin-fieldset"><legend>${esc(a('name'))}</legend><div class="form-grid form-grid--3">${field('name', esc(a('name')))}</div></fieldset>
+      <fieldset class="admin-fieldset"><legend>${esc(a('name'))}</legend><div class="form-grid form-grid--3">${field('name', esc(a('name')))}</div><p class="muted">${esc(a('nameHint'))}</p></fieldset>
       <fieldset class="admin-fieldset"><legend>${esc(a('shortLegend'))}</legend><div class="form-grid form-grid--3">${field('short', esc(a('summary')), 2)}</div></fieldset>
       <fieldset class="admin-fieldset"><legend>${esc(a('description'))}</legend><div class="form-grid form-grid--3">${field('desc', esc(a('description')), 5)}</div></fieldset>
       <fieldset class="admin-fieldset"><legend>${esc(a('photos'))}</legend>
-        <div class="admin-photos" data-photos>${photos.map((id, i) => `<figure class="admin-photo" data-photo="${esc(id)}"><img alt="Photo ${i + 1}" data-photo-img="${esc(id)}"><button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="Retirer la photo ${i + 1}">${icon('close')}</button></figure>`).join('')}</div>
+        <div class="admin-photos" data-photos>${photos.map((id, i) => `<figure class="admin-photo" data-photo="${esc(id)}"><img alt="${esc(a('photo', { n: i + 1 }))}" data-photo-img="${esc(id)}"><button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="${esc(a('removePhoto', { n: i + 1 }))}">${icon('close')}</button></figure>`).join('')}</div>
         <label class="rs-btn rs-btn--outline rs-btn--sm admin-upload">${icon('plus')} ${esc(a('addPhotos'))}<input type="file" accept="image/*" multiple data-upload hidden></label>
         <p class="muted">${esc(a('photosHint'))}</p>
       </fieldset>
@@ -264,7 +266,7 @@ export class AdminView {
     const hydrate = () => qsa('[data-photo-img]', f).forEach(async (img) => { if (img.src) return; const ph = await this.cloud.photo(img.dataset.photoImg).catch(() => null); if (ph) img.src = ph.sm || ph.lg; });
     hydrate();
     const drawPhotos = () => {
-      qs('[data-photos]', f).innerHTML = photos.map((id, i) => `<figure class="admin-photo"><img alt="Photo ${i + 1}" data-photo-img="${esc(id)}"><button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="Retirer la photo ${i + 1}">${icon('close')}</button></figure>`).join('');
+      qs('[data-photos]', f).innerHTML = photos.map((id, i) => `<figure class="admin-photo"><img alt="${esc(a('photo', { n: i + 1 }))}" data-photo-img="${esc(id)}"><button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="${esc(a('removePhoto', { n: i + 1 }))}">${icon('close')}</button></figure>`).join('');
       hydrate(); bindDel();
     };
     const bindDel = () => qsa('[data-photo-del]', f).forEach((b) => on(b, 'click', () => { photos = photos.filter((x) => x !== b.dataset.photoDel); this.cloud.deletePhoto(b.dataset.photoDel).catch(() => {}); drawPhotos(); }));
@@ -284,13 +286,14 @@ export class AdminView {
     });
     on(f, 'submit', async (e) => {
       e.preventDefault();
-      const id = p.id || slug(f.id.value || f.name_fr.value);
-      if (!id || id.length < 3) { this.toast?.show(a('needId'), 'close'); return; }
-      if (!p.id && (builtIn(id) || (this.cloudProducts || []).some((x) => x.id === id))) { this.toast?.show(a('idTaken'), 'close'); return; }
       const tri = (k) => ({ fr: f[`${k}_fr`].value.trim(), en: f[`${k}_en`].value.trim(), ar: f[`${k}_ar`].value.trim() });
+      const name = tri('name');
+      if (!name.fr && !name.en && !name.ar) { this.toast?.show(a('needName'), 'close'); return; }
+      const id = p.id || newId(f.id.value, name, f.cat.value);
+      if (id.length < 3) { this.toast?.show(a('needId'), 'close'); return; }
+      if (!p.id && (builtIn(id) || (this.cloudProducts || []).some((x) => x.id === id))) { this.toast?.show(a('idTaken'), 'close'); return; }
       const price = f.price.value === '' ? null : Math.max(0, Math.round(Number(f.price.value)));
-      const doc = { id, cat: f.cat.value, status: f.status.value, price, hidden: f.hidden.checked, name: tri('name'), short: tri('short'), desc: tri('desc'), photos };
-      if (!doc.name.fr) { this.toast?.show(a('needFrName'), 'close'); return; }
+      const doc = { id, cat: f.cat.value, status: f.status.value, price, hidden: f.hidden.checked, name, short: tri('short'), desc: tri('desc'), photos };
       try { await this.cloud.saveProduct(doc); this.toast?.show(a('productSaved'), 'check'); this.editing = id; await this.loadProducts(); this.render(); }
       catch (err) { console.warn(err); this.toast?.show(a('saveErr'), 'close'); }
     });
