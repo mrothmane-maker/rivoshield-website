@@ -41,9 +41,9 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
   - Header: round icon buttons, even spacing, no overflow from 320 px up in the three languages.
   - Traffic: the live-visitor signal is sent at most once per 4 minutes per visit.
 
-- **Mega menu** (2026-12-31, on the work branch, not published): the bar and the panel are solid
+- **Mega menu** (published 2026-12-31): the bar and the panel are solid
   while the menu is open (`is-menu-open`), so its text is readable over the video.
-- **Order tracking** (2026-12-31, same branch, not published): steps are diamonds in the logo blue
+- **Order tracking** (published 2026-12-31): steps are diamonds in the logo blue
   (owner's choice, the one use of blue in the UI); shorter WhatsApp button text that fits.
 - **Hero clips, in progress**: the owner wants only attractive off-road pickups and 4x4s (no
   ordinary cars, small tyres, quads or motorcycles). Check each clip's licence on its Mixkit page
