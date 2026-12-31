@@ -33,19 +33,20 @@ export class HeroView {
     const n = CONFIG.heroClips;
     const sfx = window.matchMedia('(max-width: 760px)').matches ? '-sm' : '';
     const url = (i) => `/assets/video/clips/${String(i + 1).padStart(2, '0')}${sfx}.mp4`;
-    // Fisher-Yates shuffle; a new order every visit and every time the list runs out,
-    // never repeating the clip that just played.
-    const shuffle = (last) => {
+    // Fisher-Yates shuffle: other clips, in another order, on every visit.
+    const shuffle = () => {
       const a = [...Array(n).keys()];
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      if (a[0] === last && n > 1) [a[0], a[1]] = [a[1], a[0]];
       return a;
     };
-    this.queue = shuffle(-1);
+    const PER_VISIT = 5; // clips downloaded per visit; then they loop from the browser's cache
+    this.queue = shuffle();
     // the cover photo (picked in the page, before it appears) is the first frame of this clip: start with it
     const first0 = window.__rsHeroFirst;
     if (Number.isInteger(first0) && first0 < n) this.queue = [first0, ...this.queue.filter((x) => x !== first0)];
-    this.next = () => { if (!this.queue.length) this.queue = shuffle(this.current); return this.queue.shift(); };
+    const picked = this.queue.slice(0, PER_VISIT);
+    this.queue = [...picked];
+    this.next = () => { if (!this.queue.length) this.queue = [...picked]; return this.queue.shift(); };
     const make = () => {
       const v = document.createElement('video');
       Object.assign(v, { muted: true, playsInline: true, preload: 'none' });
@@ -64,11 +65,21 @@ export class HeroView {
         nxt.play().catch(() => {});
         nxt.classList.add('is-front'); cur.classList.remove('is-front');
         this.front = 1 - this.front; this.video = nxt; this.current = +nxt.dataset.clip;
-        setTimeout(() => { cur.pause(); load(cur); this.swapping = false; }, 1100);
+        setTimeout(() => { cur.pause(); this.waiting = cur; this.swapping = false; }, 1100);
       };
       if (nxt.readyState >= 3) go(); else nxt.addEventListener('canplay', go, { once: true });
     };
+    // The next clip is fetched once the current one is fully downloaded (never two at a time), or
+    // 3 s before its end on a slow line.
+    const fetchNext = (v) => {
+      if (!this.waiting || v !== this.video || !v.duration) return;
+      const b = v.buffered, got = b.length ? b.end(b.length - 1) : 0;
+      if (got < v.duration - 0.3 && v.currentTime < v.duration - 3) return;
+      const w = this.waiting; this.waiting = null;
+      w.preload = 'auto'; load(w);
+    };
     this.layers.forEach((v) => {
+      v.addEventListener('timeupdate', () => fetchNext(v));
       // start the crossfade ~0.8 s before the end of the clip
       v.addEventListener('timeupdate', () => { if (v === this.video && this.playing && v.duration && v.currentTime > v.duration - 0.8) swap(); });
       v.addEventListener('ended', () => { if (v === this.video) swap(); });
@@ -76,8 +87,7 @@ export class HeroView {
     const first = this.layers[0];
     first.preload = 'auto';
     load(first);
-    // the second clip is fetched only once the first one plays (never competes with the first paint)
-    first.addEventListener('playing', () => { const b = this.layers[1]; b.preload = 'auto'; load(b); }, { once: true });
+    this.waiting = this.layers[1];
     first.classList.add('is-front');
     this.video = first; this.current = +first.dataset.clip;
     first.poster = qs('[data-hero-poster]', this.root)?.currentSrc || CONFIG.heroPoster;

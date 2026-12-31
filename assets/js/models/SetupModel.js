@@ -1,12 +1,12 @@
 import { Observable } from '../core/Observable.js';
 import { storage } from '../core/storage.js';
-import { productById, PRODUCTS } from '../data/products.js';
+import { productById, canOrder, PRODUCTS } from '../data/products.js';
 
 /** The visitor's setup: the parts they want on their truck (acts as the quote basket). */
 export class SetupModel extends Observable {
   constructor() {
     super();
-    this.items = (storage.get('rs-setup', []) || []).filter((id) => productById(id));
+    this.items = (storage.get('rs-setup', []) || []).filter((id) => canOrder(productById(id)));
   }
   has(id) { return this.items.includes(id); }
   get count() { return this.items.length; }
@@ -15,8 +15,8 @@ export class SetupModel extends Observable {
   /** Adds a product and what it mounts on. Returns the ids added automatically. */
   add(id) {
     const p = productById(id);
-    if (!p || this.has(id)) return [];
-    const auto = (p.requires || []).filter((r) => !this.has(r));
+    if (!canOrder(p) || this.has(id)) return [];
+    const auto = (p.requires || []).filter((r) => !this.has(r) && canOrder(productById(r)));
     // Parts that cannot share the truck with what is being added (e.g. rack vs canopy)
     const excluded = new Set([id, ...auto].flatMap((x) => productById(x)?.excludes || []).filter((x) => this.has(x)));
     const dependents = PRODUCTS.filter((q) => q.requires?.some((r) => excluded.has(r))).map((q) => q.id);
@@ -38,6 +38,6 @@ export class SetupModel extends Observable {
   }
   toggle(id) { if (this.has(id)) { this.remove(id); return false; } this.add(id); return true; }
   clear() { this.items = []; this.#save(); this.emit({ type: 'clear' }); }
-  load(items) { if (Array.isArray(items) && items.length) { this.items = items.filter((id) => productById(id)); this.#save(); this.emit({ type: 'load' }); } }
+  load(items) { if (Array.isArray(items) && items.length) { this.items = items.filter((id) => canOrder(productById(id))); this.#save(); this.emit({ type: 'load' }); } }
   #save() { storage.set('rs-setup', this.items); }
 }

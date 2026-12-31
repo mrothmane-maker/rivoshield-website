@@ -17,6 +17,9 @@ function HomeController(app, m) {
     const view = new PickerView(picker, app.t, m);
     view.onTogglePart = (id) => app.togglePart(id);
   }
+  // the parts drawing pulses only while it is on screen
+  const still = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)));
+  new Set(qsa('.rs-part.is-highlight').map((p) => p.closest('svg'))).forEach((svg) => still.observe(svg));
   // Category tabs filter the home product grid
   const tabs = qsa('[data-cat-tab]');
   const cards = qsa('[data-product-grid] [data-product-card]');

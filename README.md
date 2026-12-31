@@ -125,7 +125,7 @@ A product with `price` in `assets/js/data/products.js` (in dirhams) shows it eve
 Shown on the site as "À confirmer / To confirm" until filled in `assets/js/data/products.js` and `assets/js/data/vehicles.js`:
 
 - Weight and lead time of every product; rear bumper load rating.
-- Accessories added as ideas, marked "On request": light bar mount, rooftop tent kit, jerry can holder, recovery board mount, awning brackets, rock sliders. Remove any you do not want to offer.
+- Accessories added as ideas, marked "Coming soon", so they cannot be ordered yet: light bar mount, rooftop tent kit, jerry can holder, recovery board mount, awning brackets, rock sliders. Delete any you do not want to show from the admin page (Products → Delete this product).
 - Load-bay sizes for Fiat Titano, Peugeot Landtrek, GWM Poer, KIA Tasman. Model years shown per truck.
 - Fit marked "checked" only for Toyota Hilux and Fiat Titano (from the old site); the others say "confirmed before production".
 - `email` and `instagram` in `assets/js/config.js`; workshop city and opening hours (`contact.hours` in the i18n files).

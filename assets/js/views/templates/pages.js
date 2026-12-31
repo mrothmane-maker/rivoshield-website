@@ -1,7 +1,7 @@
 /** Page bodies (pure string templates). Rendered by tools/build.mjs, enhanced by controllers. */
 import { CONFIG } from '../../config.js';
 import { VEHICLES, vehicleName, photoCreditUrl } from '../../data/vehicles.js';
-import { PRODUCTS, CATEGORIES, INTERESTS, categoryById, formatPrice } from '../../data/products.js';
+import { PRODUCTS, CATEGORIES, INTERESTS, categoryById, canOrder, formatPrice } from '../../data/products.js';
 import { LEGAL, LEGAL_PAGES, LEGAL_PATHS } from '../../data/legal.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
@@ -121,7 +121,7 @@ ${crumbs(t, c ? [[t('collections.title'), t.url('/collections.html')], [title]] 
           <label class="shop__sort"><span class="sr-only">${esc(t('collections.sort'))}</span><select class="rs-input" data-filter="sort">
             <option value="featured">${esc(t('collections.sortFeatured'))}</option><option value="status">${esc(t('collections.sortStatus'))}</option><option value="name">${esc(t('collections.sortName'))}</option></select></label>
         </div>
-        <div class="product-grid product-grid--shop" data-product-grid>${PRODUCTS.map((p) => productCard(p, t, { h: 2 })).join('')}</div>
+        <div class="product-grid product-grid--shop" data-product-grid>${PRODUCTS.map((p, i) => productCard(p, t, { h: 2, lazy: i > 0 })).join('')}</div>
         <p class="empty" data-empty hidden>${esc(t('collections.none'))}</p>
       </div>
     </div>
@@ -162,8 +162,8 @@ ${crumbs(t, [[t('collections.title'), t.url('/collections.html')], [t.pick(cat.n
         <p class="fit-box__result" data-fit-result data-default="${esc(fitDefault)}" aria-live="polite">${esc(fitDefault)}</p>
       </div>
       <div class="product-actions">
-        <a class="rs-btn rs-btn--blue rs-fasteners" data-order-part="${p.id}" href="${t.url('/builder.html')}?add=${p.id}#send">${icon('bag')}${esc(t('product.quote'))}${icon('arrow')}</a>
-        ${btn(t('btn.add'), '', { variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"`, ico: 'plus' })}
+        ${canOrder(p) ? `<a class="rs-btn rs-btn--blue rs-fasteners" data-order-part="${p.id}" href="${t.url('/builder.html')}?add=${p.id}#send">${icon('bag')}${esc(t('product.quote'))}${icon('arrow')}</a>
+        ${btn(t('btn.add'), '', { variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"`, ico: 'plus' })}` : `<p class="note">${esc(t('product.soonNote'))}</p>`}
         <button type="button" class="icon-btn fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="${esc(t('btn.save'))}">${icon('heart')}</button>
       </div>
       <p>${esc(t.pick(p.desc))}</p>

@@ -1,4 +1,5 @@
 /** Admin page: opens in three languages, and a product can be added with its name in one language only. */
+import { fileURLToPath } from 'node:url';
 import { report, signIn, start } from './lib.mjs';
 
 const { base, browser, stop } = await start();
@@ -34,6 +35,34 @@ const typed = await add('', { id: 'mon-support', name_fr: 'Support test' });
 check('typed ID is kept', typed?.id === 'mon-support', JSON.stringify(typed));
 check('no name at all is refused', (await add('', { id: 'sans-nom' })) === null);
 check('an ID already used is refused', (await add('', { id: 'mon-support', name_fr: 'Autre' })) === null);
+// built-in products: photos are shown and can be reordered or removed; the product can be deleted and restored
+page.on('dialog', (d) => d.accept());
+const rack = async () => (await saved()).find((p) => p.id === 'luggage-rack');
+await page.goto(`${base}/admin/#products`); await page.reload();
+await page.click('[data-edit=luggage-rack]');
+await page.waitForSelector('[data-photo-img]');
+await page.waitForTimeout(500);
+const imgs = await page.$$eval('[data-photo-img]', (l) => l.map((i) => i.naturalWidth > 0));
+check('the rack shows its photos', imgs.length === 9 && imgs.every(Boolean), JSON.stringify(imgs));
+await page.click('[data-photo-main="site:rack-8"]');
+await page.click('[data-photo-del="site:rack-1"]');
+await page.setInputFiles('[data-upload]', fileURLToPath(new URL('../assets/img/products/rack-2-sm.jpg', import.meta.url)));
+await page.waitForFunction(() => document.querySelectorAll('[data-photo-img]').length === 9);
+await page.click('[data-product-form] button[type=submit]');
+await page.waitForTimeout(500);
+const r = await rack();
+check('photo order, removal and upload are saved', r?.gallery && r.photos.length === 9 && r.photos[0] === 'site:rack-8' && !r.photos.includes('site:rack-1') && !r.photos[8].startsWith('site:'), JSON.stringify(r?.photos));
+await page.click('[data-del-product]');
+await page.waitForSelector('.admin-deleted');
+check('a built-in product can be deleted', (await rack()).deleted && !(await page.$('[data-edit=luggage-rack]')));
+await page.click('.admin-deleted summary');
+await page.click('[data-restore=luggage-rack]');
+await page.waitForSelector('[data-edit=luggage-rack]');
+check('and restored with its edits', !(await rack()).deleted && (await rack()).photos[0] === 'site:rack-8');
+await page.click('[data-edit=mon-support]');
+await page.click('[data-del-product]');
+await page.waitForTimeout(500);
+check('an added product is erased', !(await saved()).some((p) => p.id === 'mon-support'));
 check('no script error', !errors.length, errors.join(' | '));
 await stop();
 done();

@@ -43,7 +43,10 @@ Repeat step 3 for anyone else who should manage orders. To remove someone, delet
 - **Phases**: choose the phase (Confirmée, En fabrication, Terminée, Livrée, or Annulée), add a message
   for the client if you want, save. The client sees it at once.
 - **Check prices before confirming**: the order stores the price shown to the client when they ordered.
-- **Products**: edit price, texts (FR / EN / AR), status, photos, or hide a product. Changes are saved in
+- **Products**: edit price, texts (FR / EN / AR), status, photos, or hide or delete a product.
+  Photos: add, remove, or choose which one comes first, then press **Enregistrer**. A deleted product that
+  came with the site waits under **Produits supprimés** and can be restored; one you added is erased.
+  **Bientôt** (coming soon) shows a product without letting anyone order it. Changes are saved in
   Firestore at once, and orders use the new price at once. The public pages show them after the next
   sync (step 5).
   A name in one language is enough; the other languages show it until you translate it.
@@ -65,10 +68,10 @@ GitHub → **Actions** → **Sync products from admin** → **Run workflow**.
 | | Free per day | What uses it |
 |---|---|---|
 | Document reads | 50 000 | admin page, order pages, the hourly sync |
-| Document writes | 20 000 | each page view (+1 counter) and each 45 s heartbeat of an open tab |
+| Document writes | 20 000 | each page view (+1 counter) and one heartbeat per visit, repeated every 4 minutes |
 | Storage | 1 GiB | orders, products, photos (about 300 to 600 KB per photo) |
 
-20 000 writes a day is roughly 3 000 to 5 000 page views. Orders share the same daily quota: if the
+20 000 writes a day is roughly 15 000 page views, or 3 000 visits of 5 pages. Orders share the same daily quota: if the
 counters ever use it up, new orders are refused until midnight (Pacific time). Check **Usage** in the
 console once a week. If traffic gets close, either switch to the Blaze plan (pay as you go, see
 https://firebase.google.com/pricing) or turn the counter off by setting `stats: false` in `assets/js/config.js`.

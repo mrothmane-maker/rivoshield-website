@@ -99,7 +99,7 @@ export default {
     results: '{n} products', none: 'No product matches. Clear the filters or ask us on WhatsApp.',
   },
   vehicle: { label: 'Vehicle', title: '{vehicle} accessories', intro: 'Racks, bumpers and canopy for the {vehicle} double cab ({years}).', build: 'Build this truck', parts: 'Parts for this truck', other: 'Other pickups', photoCredit: 'Stock model photo (background edited), free licence:' },
-  product: { fitQ: 'Does it fit my truck?', fitDefault: 'Checked on the {list}. For other pickups we confirm the measurements with you before cutting.', quote: 'Order this part', label: 'Product', gallery: 'Gallery', illustration: 'Shown on {vehicle}', related: 'Goes well with', ask: 'Ask about this part', fitOn: 'Fit on my truck' },
+  product: { soonNote: 'Not on sale yet. Message us on WhatsApp if you are interested in this product.', fitQ: 'Does it fit my truck?', fitDefault: 'Checked on the {list}. For other pickups we confirm the measurements with you before cutting.', quote: 'Order this part', label: 'Product', gallery: 'Gallery', illustration: 'Shown on {vehicle}', related: 'Goes well with', ask: 'Ask about this part', fitOn: 'Fit on my truck' },
   admin: { label: 'Workshop', title: 'Admin', noscript: 'Turn on JavaScript to open the admin page.' },
   about: {
     visitLabel: 'In person', visitT: 'Visit the workshop', visitP: 'See a part before you order, or bring your pickup in to be measured. Message us on WhatsApp before you come.', visitProcess: 'See the five steps from drawing to steel', visitCoords: 'Coordinates', visitHours: 'Opening hours', visitCall: 'Message us on WhatsApp',
@@ -180,7 +180,7 @@ export default {
     send: 'Place order', sending: 'Sending your order…', payment: 'Cash payment', payWorkshop: 'At the workshop (Ben Guerir)', payDelivery: 'On delivery',
     address: 'Delivery address', addressPh: 'District, street, landmark', reassure: 'Cash only, at the workshop or on delivery. Parts without a listed price get a quote before production.',
     signInT: 'Sign in to place your order', signInP: 'Your order is linked to your account: you follow every production step and keep your quote as a PDF.', signIn: 'Sign in', signUp: 'Create an account',
-    signedIn: 'You are signed in. Tap Place order to send it.', noParts: 'Add at least one part.', failed: 'The order did not go through. Check your connection and try again.',
+    signedIn: 'You are signed in. Tap Place order to send it.', noParts: 'Add at least one part.', gone: 'This product is no longer available: {names}. It was removed from your order, check it and send again.', failed: 'The order did not go through. Check your connection and try again.',
     label: 'Order', number: 'Order no.', date: 'Date', status: 'Step', items: 'Parts', qty: 'Qty', unit: 'Unit price', line: 'Total', total: 'Total', totalPending: 'Total after quote',
     onQuote: 'On quote', vehicle: 'Pickup', color: 'Colour', pay: 'Payment', notes: 'Notes', customer: 'Customer', track: 'Order tracking',
     doneT: 'Order sent', doneP: 'Thank you {name}. The workshop has your order {number}. We will call you on {phone} to confirm the measurements{quote}.', doneQuote: ' and send the price of the quoted parts',

@@ -4,8 +4,9 @@
  * parts drawn as line work (off-road wheel, luggage rack, hex bolt, laser-cut plate). The camera
  * turns a little with the pointer; scrolling pushes the road forward.
  *
- * Performance: runs on the shared clock (core/clock.js, GSAP's ticker once loaded), 30 fps on
- * phones with a coarser grid, nothing in a hidden tab, a single still frame with "reduce motion".
+ * Performance: runs on the shared clock (core/clock.js, GSAP's ticker once loaded), 30 fps whatever
+ * the screen's refresh rate, grid lines outside the screen are skipped, nothing in a hidden tab, a
+ * single still frame with "reduce motion".
  */
 import { clock } from '../core/clock.js';
 const TAU = Math.PI * 2;
@@ -16,6 +17,7 @@ const PALETTE = {
   dark: { line: '196,199,205', a: 0.5, blue: 1.35, green: '201,164,106', ga: 0.9, asphalt: '5,6,7', asA: 0.55, dash: '244,243,240' },
   light: { line: '40,42,46', a: 0.55, blue: 1.1, green: '120,92,52', ga: 0.9, asphalt: '96,98,102', asA: 0.12, dash: '255,255,255' },
 };
+const FRAME = 0.03;               // seconds between two drawings: 30 fps on 60, 90, 120 and 144 Hz screens
 const RW = 2.3;                   // road half width (two lanes)
 /** Road centre (world x) at a world row: long, gentle curves through the valley. */
 const roadX = (g) => 2.4 * Math.sin(g * DZ * 0.03) + 1.6 * Math.sin(g * DZ * 0.012 + 1.3);
@@ -147,7 +149,7 @@ export class BackgroundFxView {
     this.lastInput = 0;
     this.travel = 0; this.boost = 0;    // forward motion of the landscape
     this.side = 0; this.sideV = 0; this.pushX = 0;
-    this.spin = 0; this.time = 0; this.skip = 0;
+    this.spin = 0; this.time = 0; this.wait = 0;
     this.rows = new Map();
     this.scrollY = window.scrollY;
     this.tick = this.tick.bind(this);
@@ -189,9 +191,10 @@ export class BackgroundFxView {
   }
 
   tick(now, dt) {
-    // phones: 30 fps is plenty for a background and halves the cost
-    if (this.phone && (this.skip ^= 1)) return;
-    if (this.phone) dt *= 2;
+    // timed, not "every other frame": a 120 Hz screen must not draw twice as often
+    this.wait += dt;
+    if (this.wait < FRAME) return;
+    dt = this.wait; this.wait = 0;
     const s = now / 1000;
     this.time = s;
     const y = window.scrollY, dy = y - this.scrollY; this.scrollY = y;
@@ -316,6 +319,12 @@ export class BackgroundFxView {
     }
     const pal = this.pal || PALETTE.dark, LINE = pal.line;
     const amax = (phone ? 0.12 : 0.15) * pal.a;
+    // one grid segment between two projected points, unless it lies wholly past one edge of the screen
+    const seg = (a, b) => {
+      const ax = pts[a * 2], ay = pts[a * 2 + 1], bx = pts[b * 2], by = pts[b * 2 + 1];
+      if ((ax < -2 && bx < -2) || (ax > W + 2 && bx > W + 2) || (ay < -2 && by < -2) || (ay > H + 2 && by > H + 2)) return;
+      ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+    };
     for (let i = 0; i < ROWS - 1; i++) {
       const z = zs[i];
       const a = amax * smooth(Z0 - DZ * 0.5, Z0 + DZ * 2.5, z) * (1 - smooth(ZMAX * 0.5, ZMAX - DZ, z));
@@ -325,10 +334,9 @@ export class BackgroundFxView {
       for (let c = 0; c < COLS; c++) {
         const id = i * COLS + c, nx = id + COLS;
         if (!ok[id]) continue;
-        const x = pts[id * 2], y = pts[id * 2 + 1];
         // the grid stops at the road: the asphalt stays clean
-        if (c > 0 && ok[id - 1] && !(onRoad[id] && onRoad[id - 1])) { ctx.moveTo(pts[(id - 1) * 2], pts[(id - 1) * 2 + 1]); ctx.lineTo(x, y); }
-        if (ok[nx] && !(onRoad[id] && onRoad[nx])) { ctx.moveTo(x, y); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
+        if (c > 0 && ok[id - 1] && !(onRoad[id] && onRoad[id - 1])) seg(id - 1, id);
+        if (ok[nx] && !(onRoad[id] && onRoad[nx])) seg(id, nx);
       }
       ctx.stroke();
       // green: the summits (every segment whose both ends are above PEAK), brighter near the top
@@ -337,8 +345,8 @@ export class BackgroundFxView {
       for (let c = 0; c < COLS; c++) {
         const id = i * COLS + c, nx = id + COLS;
         if (!ok[id] || hs[id] < PEAK) continue;
-        if (c > 0 && ok[id - 1] && hs[id - 1] >= PEAK) { ctx.moveTo(pts[(id - 1) * 2], pts[(id - 1) * 2 + 1]); ctx.lineTo(pts[id * 2], pts[id * 2 + 1]); }
-        if (ok[nx] && hs[nx] >= PEAK) { ctx.moveTo(pts[id * 2], pts[id * 2 + 1]); ctx.lineTo(pts[nx * 2], pts[nx * 2 + 1]); }
+        if (c > 0 && ok[id - 1] && hs[id - 1] >= PEAK) seg(id - 1, id);
+        if (ok[nx] && hs[nx] >= PEAK) seg(id, nx);
       }
       ctx.stroke();
       // blue: every 7th contour line rolls toward you (stops at the road)
@@ -347,7 +355,7 @@ export class BackgroundFxView {
         ctx.beginPath();
         for (let c = 1; c < COLS; c++) {
           const id = i * COLS + c;
-          if (ok[id] && ok[id - 1] && !(onRoad[id] || onRoad[id - 1])) { ctx.moveTo(pts[(id - 1) * 2], pts[(id - 1) * 2 + 1]); ctx.lineTo(pts[id * 2], pts[id * 2 + 1]); }
+          if (ok[id] && ok[id - 1] && !(onRoad[id] || onRoad[id - 1])) seg(id - 1, id);
         }
         ctx.stroke();
       }

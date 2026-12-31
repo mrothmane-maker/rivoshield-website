@@ -6,12 +6,12 @@
  */
 import { writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../assets/js/config.js';
 import { makeT, LANG_ORDER, langPrefix, DEFAULT_LANG } from '../assets/js/i18n/index.js';
 import { VEHICLES, vehicleName } from '../assets/js/data/vehicles.js';
-import { PRODUCTS, CATEGORIES } from '../assets/js/data/products.js';
+import { PRODUCTS, CATEGORIES, imgUrl } from '../assets/js/data/products.js';
 import { SHOTS } from '../assets/js/data/shots.js';
 import { LEGAL, LEGAL_PAGES, LEGAL_PATHS } from '../assets/js/data/legal.js';
 import { header, footer, overlays, esc } from '../assets/js/views/templates/layout.js';
@@ -29,6 +29,22 @@ const VERSION = (() => {
   });
   ['assets/css', 'assets/js'].forEach(walk);
   return h.digest('hex').slice(0, 10);
+})();
+
+// Every module app.js imports, directly or not. The page asks for them all at once; otherwise the
+// browser finds them level by level, one network round trip each time. A script at the end of the
+// body does it, because it waits for the styles: plain <link> tags delayed them, and the first paint.
+const MODULES = (() => {
+  const seen = new Set();
+  const walk = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const code = readFileSync(join(ROOT, file), 'utf8');
+    for (const m of code.matchAll(/^(?:import|export)\s(?:[^'"]*?\sfrom\s*)?['"](\.[^'"]+)['"]/gm)) walk(posix.join(posix.dirname(file), m[1]));
+  };
+  walk('assets/js/app.js');
+  seen.delete('assets/js/app.js'); // linked on its own, with the cache tag
+  return [...seen];
 })();
 
 /** Every page: path (URL without language prefix), file, template and meta. */
@@ -93,7 +109,7 @@ function jsonLd(t, page) {
       '@type': 'Product', name: t.pick(p.name), description: t.pick(p.desc), sku: `RS-${p.id}`, url,
       brand: { '@type': 'Brand', name: 'RIVOSHIELD' }, manufacturer: { '@id': `${SITE}/#org` },
       category: t.pick(CATEGORIES.find((c) => c.id === p.cat).name),
-      image: (p.images || []).slice(0, 4).map((i) => `${SITE}/assets/img/products/${i}.jpg`),
+      image: (p.images || []).slice(0, 4).map((i) => `${SITE}${imgUrl(i)}`),
       countryOfOrigin: 'MA',
       ...(p.price ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'MAD', availability: 'https://schema.org/MadeToOrder', url, seller: { '@id': `${SITE}/#org` } } } : {}),
     });
@@ -165,6 +181,7 @@ ${page.render(t)}
 </main>
 ${footer(t, page)}
 ${overlays(t)}
+<script>${JSON.stringify(MODULES.map((m) => m.slice('assets/js/'.length)))}.forEach(function(m){var l=document.createElement('link');l.rel='modulepreload';l.href='/assets/js/'+m;document.head.append(l);});</script>
 <script type="module" src="/assets/js/app.js?v=${VERSION}"></script>
 </body>
 </html>

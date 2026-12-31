@@ -102,7 +102,14 @@ export class QuoteFormView {
     const paint = truckId === this.garage.vehicleId ? this.garage.currentPaint : '';
     this.busy(true);
     const live = await livePrices(parts);
-    const items = parts.map((id) => { const p = productById(id); return { id, name: t.pick(p?.name), price: id in live ? live[id] : (p?.price ?? null), qty: 1 }; });
+    const gone = parts.filter((id) => live[id]?.off);
+    if (gone.length) { // hidden in /admin/ since this page was built
+      qsa('input[name="parts"]', f).forEach((c) => { if (gone.includes(c.value)) c.checked = false; });
+      this.busy(false);
+      this.feedback(`<div class="notice notice--error" role="alert">${esc(t('order.gone', { names: gone.map((id) => t.pick(productById(id)?.name)).join(', ') }))}</div>`);
+      return;
+    }
+    const items = parts.map((id) => { const p = productById(id); return { id, name: t.pick(p?.name), price: id in live ? live[id].price : (p?.price ?? null), qty: 1 }; });
     const total = orderTotal(items);
     const order = {
       uid: u.uid, number: orderNumber(), lang: t.lang, status: 'received',

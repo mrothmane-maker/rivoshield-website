@@ -92,7 +92,7 @@ attention to actions without looking cheap. Contrast is measured, not assumed
 | Logo plus | `#0070BB`, in the logo files only | same |
 
 Bronze marks exactly one thing per screen: the next action. Everything else is ink on ground.
-No gradients except the photo veil, no glow, no border-radius.
+No gradients except the photo veil, no glow, no border-radius (one exception, asked by the owner: the header's icon buttons are round).
 
 ## Type
 

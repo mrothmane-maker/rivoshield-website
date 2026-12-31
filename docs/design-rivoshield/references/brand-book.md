@@ -38,7 +38,7 @@ This design system is for the RIVOSHIELD **websites**. Read this file first, the
 | Ink plate | `accent-ui` + `on-accent-ui` | #F4F3F0 + #0B0C0E / #0E0F11 + #FFFFFF | Normal buttons |
 | Logo blue | `brand-blue` | #0070BB | Inside the logo files only |
 
-Why: black and white palettes read as unique and authentic in luxury advertising, and a single metallic accent kept near 10% of the surface guides attention to actions (CXL, Atlantis Press). Bronze marks exactly one thing per screen: the next action. No glow, no border-radius, no gradient except the photo veil.
+Why: black and white palettes read as unique and authentic in luxury advertising, and a single metallic accent kept near 10% of the surface guides attention to actions (CXL, Atlantis Press). Bronze marks exactly one thing per screen: the next action. No glow, no border-radius (except the round header icons), no gradient except the photo veil.
 
 ### Type
 - **Synth** (display), Taras Pasternak, Pasternak Fonts. Weight 100, UPPERCASE, tracking 0.02em. Hero clamp(46px, 6.6vw, 104px) / 1.04; section clamp(38px, 4.8vw, 68px). Latin only.
@@ -47,7 +47,7 @@ Why: black and white palettes read as unique and authentic in luxury advertising
 - Self-hosted woff2, `font-display: swap`, preload Synth.
 
 ### Shape: chamfer, few fasteners
-- **No rounded corners.** All four corners cut at 45°: `chamfer-sm` 6px (inputs, chips), `chamfer-md` 10px (buttons), `chamfer-lg` 18px (cards, images).
+- **No rounded corners**, with one exception chosen by the owner: the header's icon buttons (search, WhatsApp, account, cart, theme) are 44px circles. All four corners cut at 45°: `chamfer-sm` 6px (inputs, chips), `chamfer-md` 10px (buttons), `chamfer-lg` 18px (cards, images).
 - **Fastener dots** only on the key action: the one bolted plate on a clean panel.
 - 8px grid `space-1`…`space-9`; content max `content-max`.
 

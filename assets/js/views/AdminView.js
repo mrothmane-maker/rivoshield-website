@@ -1,6 +1,6 @@
 import { qs, qsa, on } from '../core/dom.js';
 import { CONFIG } from '../config.js';
-import { BUILT_IN, CATEGORIES, formatDH } from '../data/products.js';
+import { BUILT_IN, CATEGORIES, formatDH, imgUrl } from '../data/products.js';
 
 const builtIn = (id) => BUILT_IN.find((p) => p.id === id);
 import { PHASES, CANCELLED, PHASE_LABEL, PAYMENTS, orderTotal } from '../data/orders.js';
@@ -89,7 +89,9 @@ export class AdminView {
     this.offOrders = this.cloud.watchAllOrders((list) => {
       const before = new Set(this.orders.map((o) => o.id));
       if (this.orders.length && list.some((o) => !before.has(o.id))) this.toast?.show(a('newOrder'), 'bag');
-      this.orders = list; this.render();
+      this.orders = list;
+      // on the other tabs only the badge changes: redrawing the page would wipe a product being edited
+      if (this.tab === 'orders' || !qs('[data-admin-body]', this.root)) this.render(); else this.renderTabs();
     }, err);
     this.offLive = this.cloud.watchLive((l) => { this.live = l; if (this.tab === 'stats') this.renderLive(); }, err);
     this.cloud.cleanLive().catch(() => {});
@@ -102,17 +104,19 @@ export class AdminView {
   /* ---------- shell ---------- */
   render() {
     if (!this.admin) return;
-    const fresh = this.orders.filter((o) => o.status === 'received').length;
-    document.title = `${fresh ? `(${fresh}) ` : ''}${a('pageTitle')} | RIVOSHIELD`;
-    const tabs = [['orders', a('tabOrders'), fresh], ['products', a('tabProducts'), 0], ['stats', a('tabStats'), 0]];
-    this.root.innerHTML = `
-      <nav class="admin-tabs" aria-label="${esc(a('sections'))}">${tabs.map(([k, l, n]) => `<a href="#${k}" class="admin-tab${this.tab === k ? ' is-active' : ''}"${this.tab === k ? ' aria-current="page"' : ''}>${esc(l)}${n ? ` <span class="admin-badge" aria-label="${esc(a('newCount', { n }))}">${n}</span>` : ''}</a>`).join('')}
-        ${this.cloud.cloud ? '' : `<span class="admin-local">${esc(a('localMode'))}</span>`}</nav>
-      <div class="admin-body" data-admin-body></div>`;
+    this.root.innerHTML = `<nav class="admin-tabs" aria-label="${esc(a('sections'))}" data-admin-tabs></nav><div class="admin-body" data-admin-body></div>`;
+    this.renderTabs();
     const body = qs('[data-admin-body]', this.root);
     if (this.tab === 'products') this.renderProducts(body);
     else if (this.tab === 'stats') this.renderStats(body);
     else this.renderOrders(body);
+  }
+  renderTabs() {
+    const fresh = this.orders.filter((o) => o.status === 'received').length;
+    document.title = `${fresh ? `(${fresh}) ` : ''}${a('pageTitle')} | RIVOSHIELD`;
+    const tabs = [['orders', a('tabOrders'), fresh], ['products', a('tabProducts'), 0], ['stats', a('tabStats'), 0]];
+    qs('[data-admin-tabs]', this.root).innerHTML = `${tabs.map(([k, l, n]) => `<a href="#${k}" class="admin-tab${this.tab === k ? ' is-active' : ''}"${this.tab === k ? ' aria-current="page"' : ''}>${esc(l)}${n ? ` <span class="admin-badge" aria-label="${esc(a('newCount', { n }))}">${n}</span>` : ''}</a>`).join('')}
+        ${this.cloud.cloud ? '' : `<span class="admin-local">${esc(a('localMode'))}</span>`}`;
   }
 
   /* ---------- orders ---------- */
@@ -214,7 +218,8 @@ export class AdminView {
   }
   renderProducts(body) {
     if (!this.cloudProducts) { body.innerHTML = `<p class="muted" role="status">${esc(a('loadingProducts'))}</p>`; return; }
-    const list = this.merged();
+    const all = this.merged();
+    const list = all.filter((p) => !p.deleted), gone = all.filter((p) => p.deleted);
     const edit = this.editing === 'new' ? { id: '', cat: 'accessories', status: 'request', name: {}, short: {}, desc: {}, photos: [] } : list.find((p) => p.id === this.editing);
     body.innerHTML = `
       <p class="muted admin-note">${esc(a('productsNote'))}</p>
@@ -224,11 +229,20 @@ export class AdminView {
           ${list.map((p) => `<button type="button" role="listitem" class="admin-row${p.id === this.editing ? ' is-active' : ''}" data-edit="${esc(p.id)}">
             <span class="admin-row__top"><strong>${esc(pick(p.name))}</strong>${p.hidden ? `<span class="status-pill">${esc(a('hiddenTag'))}</span>` : ''}</span>
             <span class="muted">${esc(pick(CATEGORIES.find((c) => c.id === p.cat)?.name))} · ${esc(p.price ? dh(p.price) : a('onQuote'))}${p._edited ? ` · ${esc(a('edited'))}` : ''}${p._builtIn ? '' : ` · ${esc(a('added'))}`}</span></button>`).join('')}
+          ${gone.length ? `<details class="admin-deleted"><summary>${esc(a('deletedList', { n: gone.length }))}</summary><ul>${gone.map((p) => `<li><span>${esc(pick(p.name))}</span><button type="button" class="link-btn" data-restore="${esc(p.id)}">${esc(a('restore'))}</button></li>`).join('')}</ul></details>` : ''}
         </div>
         <div class="admin-detail">${edit ? this.productForm(edit) : `<p class="muted">${esc(a('pickProduct'))}</p>`}</div>
       </div>`;
     on(qs('[data-new]', body), 'click', () => { this.editing = 'new'; this.render(); });
     qsa('[data-edit]', body).forEach((b) => on(b, 'click', () => { this.editing = b.dataset.edit; this.render(); }));
+    qsa('[data-restore]', body).forEach((b) => on(b, 'click', async () => {
+      const { deleted, ...doc } = this.cloudProducts.find((x) => x.id === b.dataset.restore);
+      try {
+        // edited before it was deleted: keep those edits; otherwise back to the built-in version
+        if (doc.name) await this.cloud.saveProduct({ ...doc, hidden: false }); else await this.cloud.deleteProduct(doc.id);
+        this.editing = doc.id; await this.loadProducts(); this.render();
+      } catch (err) { console.warn(err); this.toast?.show(a('saveErr'), 'close'); }
+    }));
     if (edit) this.bindProductForm(qs('[data-product-form]', body), edit);
   }
   productForm(p) {
@@ -237,7 +251,6 @@ export class AdminView {
     const field = (k, label, rows = 1) => L.map(([l, ln]) => `<div class="field"><label class="rs-field-label" for="pf-${k}-${l}">${label} (${ln})</label>${rows > 1
       ? `<textarea class="rs-input" id="pf-${k}-${l}" name="${k}_${l}" rows="${rows}"${l === 'ar' ? ' dir="rtl"' : ''}>${esc(p[k]?.[l] || '')}</textarea>`
       : `<input class="rs-input" id="pf-${k}-${l}" name="${k}_${l}" value="${esc(p[k]?.[l] || '')}"${l === 'ar' ? ' dir="rtl"' : ''}>`}</div>`).join('');
-    const photos = p.photos || [];
     return `<form class="admin-product rs-card" data-product-form novalidate>
       <h2>${esc(isNew ? a('newProduct') : pick(p.name))}</h2>
       <div class="form-grid">
@@ -251,26 +264,39 @@ export class AdminView {
       <fieldset class="admin-fieldset"><legend>${esc(a('shortLegend'))}</legend><div class="form-grid form-grid--3">${field('short', esc(a('summary')), 2)}</div></fieldset>
       <fieldset class="admin-fieldset"><legend>${esc(a('description'))}</legend><div class="form-grid form-grid--3">${field('desc', esc(a('description')), 5)}</div></fieldset>
       <fieldset class="admin-fieldset"><legend>${esc(a('photos'))}</legend>
-        <div class="admin-photos" data-photos>${photos.map((id, i) => `<figure class="admin-photo" data-photo="${esc(id)}"><img alt="${esc(a('photo', { n: i + 1 }))}" data-photo-img="${esc(id)}"><button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="${esc(a('removePhoto', { n: i + 1 }))}">${icon('close')}</button></figure>`).join('')}</div>
+        <div class="admin-photos" data-photos></div>
         <label class="rs-btn rs-btn--outline rs-btn--sm admin-upload">${icon('plus')} ${esc(a('addPhotos'))}<input type="file" accept="image/*" multiple data-upload hidden></label>
         <p class="muted">${esc(a('photosHint'))}</p>
       </fieldset>
       <div class="admin-actions">
         <button type="submit" class="rs-btn rs-btn--blue rs-fasteners">${esc(a('save'))}</button>
-        ${!isNew && p._edited ? `<button type="button" class="link-btn" data-reset>${esc(p._builtIn ? a('revert') : a('deleteProduct'))}</button>` : ''}
+        ${p._builtIn && p._edited ? `<button type="button" class="link-btn" data-reset>${esc(a('revert'))}</button>` : ''}
+        ${isNew ? '' : `<button type="button" class="link-btn admin-danger" data-del-product>${esc(a('deleteProduct'))}</button>`}
       </div>
     </form>`;
   }
+  /** The product's whole gallery, in order: ids of uploaded photos, and 'site:<name>' for those that ship with the site. */
+  galleryOf(p) { return p.gallery ? [...(p.photos || [])] : [...(p.photos || []), ...(builtIn(p.id)?.images || []).map((n) => `site:${n}`)]; }
+  photoFigures(photos) {
+    return photos.map((id, i) => `<figure class="admin-photo"><img alt="${esc(a('photo', { n: i + 1 }))}" data-photo-img="${esc(id)}"${id.startsWith('site:') ? ` src="${esc(imgUrl(id.slice(5), 'sm'))}"` : ''}>
+      ${i ? `<button type="button" class="admin-photo__main" data-photo-main="${esc(id)}" aria-label="${esc(a('makeMainN', { n: i + 1 }))}">${esc(a('makeMain'))}</button>` : `<span class="admin-photo__main">${esc(a('mainPhoto'))}</span>`}
+      <button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="${esc(a('removePhoto', { n: i + 1 }))}">${icon('close')}</button></figure>`).join('');
+  }
   bindProductForm(f, p) {
-    let photos = [...(p.photos || [])];
-    const hydrate = () => qsa('[data-photo-img]', f).forEach(async (img) => { if (img.src) return; const ph = await this.cloud.photo(img.dataset.photoImg).catch(() => null); if (ph) img.src = ph.sm || ph.lg; });
-    hydrate();
+    let photos = this.galleryOf(p);
+    const removed = []; // uploaded photos taken out: deleted from the cloud only once the product is saved without them
+    const box = qs('[data-photos]', f);
     const drawPhotos = () => {
-      qs('[data-photos]', f).innerHTML = photos.map((id, i) => `<figure class="admin-photo"><img alt="${esc(a('photo', { n: i + 1 }))}" data-photo-img="${esc(id)}"><button type="button" class="icon-btn" data-photo-del="${esc(id)}" aria-label="${esc(a('removePhoto', { n: i + 1 }))}">${icon('close')}</button></figure>`).join('');
-      hydrate(); bindDel();
+      box.innerHTML = this.photoFigures(photos);
+      qsa('[data-photo-img]:not([src])', box).forEach(async (img) => { const ph = await this.cloud.photo(img.dataset.photoImg).catch(() => null); if (ph) img.src = ph.sm || ph.lg; });
     };
-    const bindDel = () => qsa('[data-photo-del]', f).forEach((b) => on(b, 'click', () => { photos = photos.filter((x) => x !== b.dataset.photoDel); this.cloud.deletePhoto(b.dataset.photoDel).catch(() => {}); drawPhotos(); }));
-    bindDel();
+    drawPhotos();
+    on(box, 'click', (e) => {
+      const del = e.target.closest('[data-photo-del]')?.dataset.photoDel, main = e.target.closest('[data-photo-main]')?.dataset.photoMain;
+      if (del) { photos = photos.filter((x) => x !== del); if (!del.startsWith('site:')) removed.push(del); }
+      if (main) photos = [main, ...photos.filter((x) => x !== main)];
+      if (del || main) { drawPhotos(); this.toast?.show(a('photoPending'), 'check'); }
+    });
     on(qs('[data-upload]', f), 'change', async (e) => {
       const files = [...e.target.files];
       for (const file of files) {
@@ -279,11 +305,18 @@ export class AdminView {
       }
       e.target.value = '';
     });
-    const reset = qs('[data-reset]', f);
-    if (reset) on(reset, 'click', async () => {
-      if (!confirm(p._builtIn ? a('confirmRevert') : a('confirmDeleteProduct'))) return;
-      await this.cloud.deleteProduct(p.id); this.editing = null; await this.loadProducts(); this.render();
-    });
+    const change = async (question, action, done) => {
+      if (!confirm(question)) return;
+      try { await action(); this.editing = null; this.toast?.show(done, 'check'); await this.loadProducts(); this.render(); }
+      catch (err) { console.warn(err); this.toast?.show(a('saveErr'), 'close'); }
+    };
+    const dropPhotos = (ids) => Promise.all(ids.filter((id) => !id.startsWith('site:')).map((id) => this.cloud.deletePhoto(id).catch(() => {})));
+    on(qs('[data-reset]', f), 'click', () => change(a('confirmRevert'), async () => { await this.cloud.deleteProduct(p.id); await dropPhotos(p.photos || []); }, a('productSaved')));
+    // A product that ships with the site is marked deleted (it can be restored); one added here is erased with its photos
+    on(qs('[data-del-product]', f), 'click', () => change(a(p._builtIn ? 'confirmDeleteBuiltIn' : 'confirmDeleteProduct', { name: pick(p.name) }), async () => {
+      if (p._builtIn) { const { _builtIn, _edited, ...own } = (this.cloudProducts || []).find((x) => x.id === p.id) || {}; await this.cloud.saveProduct({ ...own, id: p.id, price: p.price ?? null, hidden: true, deleted: true }); }
+      else { await this.cloud.deleteProduct(p.id); await dropPhotos(p.photos || []); }
+    }, a('productDeleted')));
     on(f, 'submit', async (e) => {
       e.preventDefault();
       const tri = (k) => ({ fr: f[`${k}_fr`].value.trim(), en: f[`${k}_en`].value.trim(), ar: f[`${k}_ar`].value.trim() });
@@ -293,8 +326,8 @@ export class AdminView {
       if (id.length < 3) { this.toast?.show(a('needId'), 'close'); return; }
       if (!p.id && (builtIn(id) || (this.cloudProducts || []).some((x) => x.id === id))) { this.toast?.show(a('idTaken'), 'close'); return; }
       const price = f.price.value === '' ? null : Math.max(0, Math.round(Number(f.price.value)));
-      const doc = { id, cat: f.cat.value, status: f.status.value, price, hidden: f.hidden.checked, name, short: tri('short'), desc: tri('desc'), photos };
-      try { await this.cloud.saveProduct(doc); this.toast?.show(a('productSaved'), 'check'); this.editing = id; await this.loadProducts(); this.render(); }
+      const doc = { id, cat: f.cat.value, status: f.status.value, price, hidden: f.hidden.checked, name, short: tri('short'), desc: tri('desc'), photos, gallery: true };
+      try { await this.cloud.saveProduct(doc); await dropPhotos(removed); this.toast?.show(a('productSaved'), 'check'); this.editing = id; await this.loadProducts(); this.render(); }
       catch (err) { console.warn(err); this.toast?.show(a('saveErr'), 'close'); }
     });
   }

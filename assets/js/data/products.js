@@ -1,6 +1,6 @@
 /**
  * RIVOSHIELD catalogue.
- * status: 'available' | 'soon' | 'request'
+ * status: 'available' | 'soon' | 'request' ('soon' = shown on the site, cannot be ordered yet)
  * acc: which part of the truck illustration this product draws (see views/templates/truck.js)
  * requires: products that must be fitted first (the builder adds them automatically)
  * price: fixed price in MAD (dirhams), shown on the site; without it the product is "price on quote".
@@ -105,7 +105,7 @@ const BASE = [
     ],
   },
   {
-    id: 'light-bar-mount', cat: 'accessories', status: 'request', acc: 'lightbar', requires: ['luggage-rack'],
+    id: 'light-bar-mount', cat: 'accessories', status: 'soon', acc: 'lightbar', requires: ['luggage-rack'],
     interests: ['overland', 'desert'],
     name: P('Support de rampe LED', 'Light bar mount', 'حامل إضاءة LED'),
     short: P('Platine acier pour rampe LED à l’avant du rack.', 'Steel bracket for an LED bar at the front of the rack.', 'دعامة فولاذية لإضاءة LED في مقدمة الحمالة.'),
@@ -113,7 +113,7 @@ const BASE = [
     specs: [['material', STEEL3], ['mounting', P('Sur galerie RIVOSHIELD', 'On the RIVOSHIELD rack', 'على حمالة RIVOSHIELD')], ['weight', null]],
   },
   {
-    id: 'rooftop-tent-kit', cat: 'accessories', status: 'request', acc: 'tent', requires: ['luggage-rack'],
+    id: 'rooftop-tent-kit', cat: 'accessories', status: 'soon', acc: 'tent', requires: ['luggage-rack'],
     interests: ['overland', 'desert', 'fishing'],
     name: P('Kit de fixation tente de toit', 'Rooftop tent mounting kit', 'طقم تثبيت خيمة السقف'),
     short: P('Rails et platines pour poser votre tente sur la galerie.', 'Rails and plates to fit your tent on the rack.', 'قضبان وصفائح لتثبيت خيمتك على الحمالة.'),
@@ -121,7 +121,7 @@ const BASE = [
     specs: [['material', STEEL3], ['mounting', P('Sur galerie RIVOSHIELD', 'On the RIVOSHIELD rack', 'على حمالة RIVOSHIELD')], ['weight', null]],
   },
   {
-    id: 'jerrycan-holder', cat: 'accessories', status: 'request', acc: 'jerrycan', requires: ['luggage-rack'],
+    id: 'jerrycan-holder', cat: 'accessories', status: 'soon', acc: 'jerrycan', requires: ['luggage-rack'],
     interests: ['overland', 'desert'],
     name: P('Support jerrycan', 'Jerry can holder', 'حامل جركن'),
     short: P('Pour un jerrycan 20 L, verrouillable, sur panneau latéral.', 'Holds one 20 L can, lockable, on the side panel.', 'يحمل جركن 20 لتر، قابل للقفل، على اللوح الجانبي.'),
@@ -129,7 +129,7 @@ const BASE = [
     specs: [['material', STEEL3], ['mounting', P('Panneau latéral de galerie', 'Rack side panel', 'اللوح الجانبي للحمالة')], ['weight', null]],
   },
   {
-    id: 'recovery-board-mount', cat: 'accessories', status: 'request', acc: 'boards', requires: ['luggage-rack'],
+    id: 'recovery-board-mount', cat: 'accessories', status: 'soon', acc: 'boards', requires: ['luggage-rack'],
     interests: ['desert', 'overland'],
     name: P('Support plaques de désensablement', 'Recovery board mount', 'حامل ألواح الإنقاذ'),
     short: P('Deux plaques à portée de main pour les dunes.', 'Two boards within reach for the dunes.', 'لوحان في المتناول للكثبان.'),
@@ -137,7 +137,7 @@ const BASE = [
     specs: [['material', STEEL3], ['mounting', P('Panneau latéral de galerie', 'Rack side panel', 'اللوح الجانبي للحمالة')], ['weight', null]],
   },
   {
-    id: 'awning-bracket', cat: 'accessories', status: 'request', acc: 'awning', requires: ['luggage-rack'],
+    id: 'awning-bracket', cat: 'accessories', status: 'soon', acc: 'awning', requires: ['luggage-rack'],
     interests: ['overland', 'fishing'],
     name: P('Équerres d’auvent', 'Awning brackets', 'دعامات المظلة'),
     short: P('Fixation latérale pour auvent 2 à 2,5 m.', 'Side mount for a 2 to 2.5 m awning.', 'تثبيت جانبي لمظلة من 2 إلى 2.5 م.'),
@@ -145,7 +145,7 @@ const BASE = [
     specs: [['material', STEEL3], ['mounting', P('Sur galerie RIVOSHIELD', 'On the RIVOSHIELD rack', 'على حمالة RIVOSHIELD')], ['weight', null]],
   },
   {
-    id: 'rock-sliders', cat: 'accessories', status: 'request', acc: 'sliders',
+    id: 'rock-sliders', cat: 'accessories', status: 'soon', acc: 'sliders',
     interests: ['overland', 'desert'],
     name: P('Protections de bas de caisse', 'Rock sliders', 'واقيات جانبية'),
     short: P('Tube acier sous les portes, sert aussi de marchepied.', 'Steel tube under the doors that doubles as a step.', 'أنبوب فولاذي أسفل الأبواب يعمل كدرجة أيضاً.'),
@@ -175,7 +175,8 @@ function merge(base, cloud) {
     if (!c) return p;
     return { ...p, cat: c.cat || p.cat, status: c.status || p.status, price: c.price ?? null, hidden: !!c.hidden,
       name: pick(p.name, filled(c.name)), short: pick(p.short, filled(c.short)), desc: pick(p.desc, filled(c.desc)),
-      images: [...(c.images || []), ...(p.images || [])] };
+      // once the owner has arranged the photos, their list is the whole gallery
+      images: c.gallery ? (c.images || []) : [...(c.images || []), ...(p.images || [])] };
   });
   for (const c of cloud) {
     if (base.some((p) => p.id === c.id)) continue;
@@ -188,6 +189,9 @@ function merge(base, cloud) {
 export const PRODUCTS = merge(BASE, CLOUD_PRODUCTS);
 /** The catalogue as written in this file, before admin edits (the admin page edits on top of it). */
 export const BUILT_IN = BASE;
+
+/** Can go in a setup or an order. The workshop does not make the "soon" ones yet. */
+export const canOrder = (p) => !!p && p.status !== 'soon';
 
 export const productById = (id) => PRODUCTS.find((p) => p.id === id);
 

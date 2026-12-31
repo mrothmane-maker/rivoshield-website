@@ -14,6 +14,7 @@ import { writeFileSync, mkdirSync, readdirSync, unlinkSync, readFileSync, exists
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../assets/js/config.js';
+import { BUILT_IN } from '../assets/js/data/products.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DRY = process.argv.includes('--dry');
@@ -67,7 +68,11 @@ const clean = [];
 
 for (const p of products) {
   const images = [];
+  const own = BUILT_IN.find((b) => b.id === p.id)?.images || [];
   for (const ph of Array.isArray(p.photos) ? p.photos : []) {
+    // 'site:rack-1' is a photo that ships with the site, kept in the place the owner gave it
+    const site = /^site:(.+)$/.exec(String(ph))?.[1];
+    if (site) { if (own.includes(site)) images.push(site); continue; }
     if (!SAFE_ID.test(String(ph))) continue;
     const name = String(ph);
     const files = { '': `${name}.webp`, md: `${name}-md.webp`, sm: `${name}-sm.webp` };
@@ -96,6 +101,7 @@ for (const p of products) {
     hidden: !!p.hidden,
     name: tri(p.name), short: tri(p.short), desc: tri(p.desc),
     images,
+    gallery: !!p.gallery,
   });
 }
 

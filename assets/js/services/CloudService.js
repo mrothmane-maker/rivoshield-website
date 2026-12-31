@@ -17,8 +17,10 @@ import { CONFIG, localDev } from '../config.js';
 import { storage } from '../core/storage.js';
 
 const FIREBASE_VERSION = '10.12.2';
-const LIVE_EVERY = 45_000; // heartbeat while the tab is visible
-export const LIVE_WINDOW = 120_000; // "right now" = a heartbeat in the last 2 minutes
+// Counters and orders share one daily quota (Spark: 20 000 writes), so a visitor writes little: one
+// heartbeat per session every 4 minutes at most, whatever the number of pages, and none on leaving.
+const LIVE_EVERY = 240_000;
+export const LIVE_WINDOW = 300_000; // "right now" = a heartbeat in the last 5 minutes
 
 /** YYYY-MM-DD in Morocco time (the workshop's day). */
 export function dayKey(d = new Date()) {
@@ -114,7 +116,6 @@ class FirestoreCloud {
     const { fs, db } = this;
     await fs.setDoc(fs.doc(db, 'live', sid()), { at: fs.Timestamp.now(), page });
   }
-  async leave() { await this.ready; await this.fs.deleteDoc(this.fs.doc(this.db, 'live', sid())).catch(() => {}); }
   async statsDays(days) {
     await this.ready;
     const { fs, db } = this;
@@ -133,7 +134,7 @@ class FirestoreCloud {
         }, (e) => onError?.(e));
       };
       listen();
-      timer = setInterval(listen, 30_000); // move the 2-minute window forward
+      timer = setInterval(listen, 30_000); // move the 5-minute window forward
     });
     return () => { off(); clearInterval(timer); };
   }
@@ -173,7 +174,6 @@ class LocalCloud {
   async deletePhoto(id) { const all = this.#all('photos'); delete all[id]; this.#put('photos', all); }
   async hit({ visit }) { const all = this.#all('stats'); const d = dayKey(); const s = all[d] || { views: 0, visits: 0 }; all[d] = { views: s.views + 1, visits: s.visits + (visit ? 1 : 0) }; storage.set('rs-cloud-stats', all); }
   async beat(page) { const all = this.#all('live'); all[sid()] = { at: new Date().toISOString(), page }; storage.set('rs-cloud-live', all); }
-  async leave() { const all = this.#all('live'); delete all[sid()]; storage.set('rs-cloud-live', all); }
   async statsDays(days) { const all = this.#all('stats'); return Object.fromEntries(days.filter((d) => all[d]).map((d) => [d, all[d]])); }
   watchLive(cb) {
     const run = () => { const now = Date.now(); cb(Object.entries(this.#all('live')).map(([id, v]) => ({ id, ...v, at: new Date(v.at) })).filter((x) => now - x.at < LIVE_WINDOW)); };
@@ -207,12 +207,12 @@ const restStats = {
   beat(page) {
     return fetch(`${REST()}/live/${sid()}?key=${CONFIG.firebase.apiKey}`, { method: 'PATCH', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { at: { timestampValue: new Date().toISOString() }, page: { stringValue: page.slice(0, 120) } } }) });
   },
-  leave() { return fetch(`${REST()}/live/${sid()}?key=${CONFIG.firebase.apiKey}`, { method: 'DELETE', keepalive: true }); },
 };
 
 /**
  * Latest prices the owner set in /admin/, read straight from Firestore at order time, so an
- * order never waits for the hourly site rebuild. Returns { id: price|null } for the ids found;
+ * order never waits for the hourly site rebuild. Returns { id: { price, off } } for the ids found
+ * (off: hidden, deleted or not made yet, so it cannot be ordered);
  * on any error or after 2.5 s it returns {} and the prices built into the page are used.
  */
 export async function livePrices(ids) {
@@ -222,7 +222,7 @@ export async function livePrices(ids) {
     const db = `projects/${CONFIG.firebase.projectId}/databases/(default)/documents`;
     const r = await fetch(`https://firestore.googleapis.com/v1/${db}:batchGet?key=${CONFIG.firebase.apiKey}`, {
       method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ documents: ids.map((id) => `${db}/products/${id}`), mask: { fieldPaths: ['price', 'hidden'] } }),
+      body: JSON.stringify({ documents: ids.map((id) => `${db}/products/${id}`), mask: { fieldPaths: ['price', 'hidden', 'status'] } }),
     });
     if (!r.ok) return {};
     const out = {};
@@ -230,7 +230,7 @@ export async function livePrices(ids) {
       const f = row.found?.fields; if (!f) continue;
       const id = row.found.name.split('/').pop();
       const n = Number(f.price?.integerValue ?? f.price?.doubleValue);
-      out[id] = Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+      out[id] = { price: Number.isFinite(n) && n > 0 ? Math.round(n) : null, off: !!f.hidden?.booleanValue || f.status?.stringValue === 'soon' };
     }
     return out;
   } catch { return {}; } finally { clearTimeout(timer); }
@@ -247,12 +247,17 @@ export function startStats(userModel) {
     let first = false;
     try { first = !sessionStorage.getItem('rs-visit'); sessionStorage.setItem('rs-visit', '1'); } catch { /* ignore */ }
     Promise.resolve(api.hit({ visit: first })).catch(() => {});
-    let timer = 0;
-    const beat = () => { if (document.visibilityState === 'visible') Promise.resolve(api.beat(location.pathname)).catch(() => {}); };
-    const startBeat = () => { clearInterval(timer); beat(); timer = setInterval(beat, LIVE_EVERY); };
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') startBeat(); else { clearInterval(timer); Promise.resolve(api.leave()).catch(() => {}); } });
-    window.addEventListener('pagehide', () => Promise.resolve(api.leave()).catch(() => {}));
-    startBeat();
+    // checked often, sent rarely: the last heartbeat's time is shared by all pages of the session
+    const beat = () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        if (Date.now() - Number(sessionStorage.getItem('rs-beat') || 0) < LIVE_EVERY) return;
+        sessionStorage.setItem('rs-beat', String(Date.now()));
+      } catch { return; } // no storage: nothing to space the writes with
+      Promise.resolve(api.beat(location.pathname)).catch(() => {});
+    };
+    beat();
+    setInterval(beat, 30_000);
   };
   // after the page has settled, so the counter never costs the first paint
   ('requestIdleCallback' in window ? requestIdleCallback : (f) => setTimeout(f, 1500))(run, { timeout: 4000 });

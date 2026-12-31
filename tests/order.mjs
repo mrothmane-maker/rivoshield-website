@@ -11,6 +11,10 @@ page.on('dialog', (d) => d.accept());
 
 try {
   await page.goto(`${base}/builder.html?vehicle=toyota-hilux&parts=luggage-rack,led-light-bar-mount#send`, { waitUntil: 'load' });
+  await page.click('[data-step-btn="2"]');
+  const rows = await page.$$eval('[data-part-row]', (l) => l.map((b) => b.dataset.partRow));
+  check('the configurator offers only what can be ordered', rows.join() === 'luggage-rack', rows.join());
+  await page.click('[data-step-btn="3"]');
   const form = page.locator('form[data-quote-form]').first();
   await form.locator('[name=name]').fill('Client Test');
   await form.locator('[name=phone]').fill('+212 600 000 000');

@@ -1,7 +1,7 @@
 import { qs, qsa, on } from '../core/dom.js';
 import { mountTruck } from './TruckStage.js';
 import { VEHICLES, vehicleName, PAINTS } from '../data/vehicles.js';
-import { PRODUCTS, CATEGORIES, productById, formatPrice } from '../data/products.js';
+import { PRODUCTS, CATEGORIES, productById, canOrder, formatPrice } from '../data/products.js';
 import { icon } from './templates/icons.js';
 import { esc, btn } from './templates/layout.js';
 import { paintSwatches, partsFor, quoteForm, builderStep1 } from './templates/components.js';
@@ -98,8 +98,8 @@ export class BuilderView {
       html = builderStep1(t);
     } else if (this.step === 2) {
       html = `<div class="builder__step"><h2 tabindex="-1">${esc(t('builder.s2t'))}</h2>
-        ${CATEGORIES.filter((c) => c.id !== 'custom').map((c) => `<div class="builder__group"><h3>${esc(t.pick(c.name))}</h3>
-          ${PRODUCTS.filter((p) => p.cat === c.id).map((p) => `<button type="button" class="part-row" data-part-row="${p.id}" aria-pressed="false">
+        ${CATEGORIES.filter((c) => c.id !== 'custom' && PRODUCTS.some((p) => p.cat === c.id && canOrder(p))).map((c) => `<div class="builder__group"><h3>${esc(t.pick(c.name))}</h3>
+          ${PRODUCTS.filter((p) => p.cat === c.id && canOrder(p)).map((p) => `<button type="button" class="part-row" data-part-row="${p.id}" aria-pressed="false">
             <span><strong>${esc(t.pick(p.name))}</strong><small>${esc(t(`status.${p.status}`))} · ${esc(t.pick(p.short))}</small></span>
             <span class="part-row__check rs-chamfer">${icon('check')}</span></button>`).join('')}</div>`).join('')}
         <div class="builder__nav">${btn(t('btn.back'), '', { variant: 'outline', size: 'sm', attrs: 'data-go="1"' })}${btn(t('btn.next'), '', { ico: 'arrow', attrs: 'data-go="3"' })}</div>

@@ -29,7 +29,7 @@ const fr = {
       { id: 'collect', h: 'Ce que nous collectons', ul: [
         'Compte : nom, adresse e-mail et photo de profil, reçus quand vous créez un compte ou vous connectez avec Google, Microsoft ou Facebook. Nous ne recevons ni vos contacts, ni vos publications, ni votre mot de passe social.',
         'Commande : nom, téléphone, ville, adresse de livraison si vous choisissez la livraison, modèle et couleur du pick-up, pièces choisies, mode de paiement, message, ainsi que le numéro de commande, son prix et son suivi (étapes et messages de l’atelier). La commande est liée à votre compte.',
-        'Compteur de visites : à chaque page vue, nous ajoutons 1 au total du jour. Pour afficher combien de personnes sont sur le site en ce moment, l’onglet ouvert envoie toutes les 45 secondes un identifiant tiré au hasard, l’adresse de la page et l’heure. Cet identifiant reste dans l’onglet (sessionStorage) et disparaît quand vous le fermez. Nous n’enregistrons ni votre adresse IP, ni votre compte, ni votre navigateur, et la ligne est effacée au plus tard une heure après votre départ.',
+        'Compteur de visites : à chaque page vue, nous ajoutons 1 au total du jour. Pour afficher combien de personnes sont sur le site en ce moment, l’onglet ouvert envoie au plus une fois toutes les 4 minutes un identifiant tiré au hasard, l’adresse de la page et l’heure. Cet identifiant reste dans l’onglet (sessionStorage) et disparaît quand vous le fermez. Nous n’enregistrons ni votre adresse IP, ni votre compte, ni votre navigateur, et la ligne est effacée au plus tard une heure après votre départ.',
         'Sur votre appareil seulement : pick-up choisi, configuration, brouillon de commande, pièces enregistrées, langue et thème. Ils restent dans le stockage de votre navigateur (voir la politique de cookies).',
         'Ce que nous ne collectons pas : aucune donnée bancaire (rien n’est payé sur le site, le paiement se fait en espèces), aucun outil de mesure d’audience tiers, aucun pixel publicitaire.',
       ] },
@@ -186,7 +186,7 @@ const en = {
       { id: 'collect', h: 'What we collect', ul: [
         'Account: name, email address and profile picture, received when you create an account or sign in with Google, Microsoft or Facebook. We never receive your contacts, posts or social password.',
         'Order: name, phone, city, delivery address if you choose delivery, pickup model and colour, chosen parts, payment method, message, plus the order number, its price and its tracking (steps and workshop messages). The order is linked to your account.',
-        'Visit counter: each page view adds 1 to the day’s total. To show how many people are on the site right now, an open tab sends every 45 seconds a random id, the page address and the time. That id stays in the tab (sessionStorage) and is gone when you close it. We store no IP address, no account and no browser details, and the row is erased at most one hour after you leave.',
+        'Visit counter: each page view adds 1 to the day’s total. To show how many people are on the site right now, an open tab sends, at most once every 4 minutes, a random id, the page address and the time. That id stays in the tab (sessionStorage) and is gone when you close it. We store no IP address, no account and no browser details, and the row is erased at most one hour after you leave.',
         'On your device only: chosen pickup, configuration, order draft, saved parts, language and theme. They stay in your browser storage (see the cookie policy).',
         'What we do not collect: no bank details (nothing is paid on the site, payment is in cash), no third-party analytics, no advertising pixel.',
       ] },
@@ -343,7 +343,7 @@ const ar = {
       { id: 'collect', h: 'ما نجمعه', ul: [
         'الحساب: الاسم والبريد الإلكتروني وصورة الملف، نتلقاها عند إنشاء حساب أو تسجيل الدخول عبر Google أو Microsoft أو Facebook. لا نتلقى جهات اتصالك ولا منشوراتك ولا كلمة مرورك.',
         'الطلبية: الاسم والهاتف والمدينة وعنوان التسليم إذا اخترت التوصيل، وطراز البيك أب ولونه، والقطع المختارة، وطريقة الأداء، والرسالة، إضافة إلى رقم الطلبية وثمنها وتتبعها (المراحل ورسائل الورشة). الطلبية مرتبطة بحسابك.',
-        'عداد الزيارات: كل صفحة تُفتح تضيف 1 إلى مجموع اليوم. ولعرض عدد الزوار في هذه اللحظة، يرسل كل تبويب مفتوح كل 45 ثانية معرّفاً عشوائياً وعنوان الصفحة والوقت. يبقى هذا المعرّف داخل التبويب (sessionStorage) ويختفي عند إغلاقه. لا نسجل عنوان IP ولا الحساب ولا بيانات المتصفح، ويُمسح السطر بعد ساعة على الأكثر من مغادرتك.',
+        'عداد الزيارات: كل صفحة تُفتح تضيف 1 إلى مجموع اليوم. ولعرض عدد الزوار في هذه اللحظة، يرسل كل تبويب مفتوح، مرة كل 4 دقائق على الأكثر، معرّفاً عشوائياً وعنوان الصفحة والوقت. يبقى هذا المعرّف داخل التبويب (sessionStorage) ويختفي عند إغلاقه. لا نسجل عنوان IP ولا الحساب ولا بيانات المتصفح، ويُمسح السطر بعد ساعة على الأكثر من مغادرتك.',
         'على جهازك فقط: البيك أب المختار والتجهيز ومسودة الطلبية والقطع المحفوظة واللغة والمظهر. تبقى في ذاكرة متصفحك (انظر سياسة ملفات تعريف الارتباط).',
         'ما لا نجمعه: لا بيانات بنكية (لا يتم أي دفع على الموقع، والأداء نقداً)، ولا أدوات قياس زيارات تابعة للغير، ولا وسوم إعلانية.',
       ] },

@@ -99,7 +99,7 @@ export default {
     results: '{n} produits', none: 'Aucun produit. Effacez les filtres ou demandez-nous sur WhatsApp.',
   },
   vehicle: { label: 'Véhicule', title: 'Accessoires {vehicle}', intro: 'Galerie, pare-chocs et hard-top pour {vehicle} double cabine ({years}).', build: 'Configurer ce pick-up', parts: 'Pièces pour ce pick-up', other: 'Autres pick-ups', photoCredit: 'Photo du modèle de série (fond retouché), licence libre :' },
-  product: { fitQ: 'Est-ce que ça va sur mon pick-up ?', fitDefault: 'Vérifié sur {list}. Pour les autres pick-ups, nous confirmons les cotes avec vous avant la découpe.', quote: 'Commander cette pièce', label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
+  product: { soonNote: 'Pas encore en vente. Écrivez-nous sur WhatsApp si ce produit vous intéresse.', fitQ: 'Est-ce que ça va sur mon pick-up ?', fitDefault: 'Vérifié sur {list}. Pour les autres pick-ups, nous confirmons les cotes avec vous avant la découpe.', quote: 'Commander cette pièce', label: 'Produit', gallery: 'Galerie', illustration: 'Illustré sur {vehicle}', related: 'Va bien avec', ask: 'Demander pour cette pièce', fitOn: 'Monter sur mon pick-up' },
   admin: { label: 'Atelier', title: 'Administration', noscript: 'Activez JavaScript pour ouvrir l’administration.' },
   about: {
     visitLabel: 'Sur place', visitT: 'Passer à l’atelier', visitP: 'Venez voir une pièce avant de commander, ou apportez votre pick-up pour la prise de cotes. Prévenez-nous sur WhatsApp avant de passer.', visitProcess: 'Voir les cinq étapes du plan à la tôle', visitCoords: 'Coordonnées', visitHours: 'Horaires', visitCall: 'Prévenir sur WhatsApp',
@@ -180,7 +180,7 @@ export default {
     send: 'Commander', sending: 'Envoi de la commande…', payment: 'Paiement en espèces', payWorkshop: 'À l’atelier (Ben Guerir)', payDelivery: 'À la livraison',
     address: 'Adresse de livraison', addressPh: 'Quartier, rue, repère', reassure: 'Paiement en espèces uniquement, à l’atelier ou à la livraison. Les pièces sans prix affiché reçoivent un devis avant fabrication.',
     signInT: 'Connectez-vous pour commander', signInP: 'Votre commande est liée à votre compte : vous suivez chaque étape de la fabrication et retrouvez votre devis en PDF.', signIn: 'Se connecter', signUp: 'Créer un compte',
-    signedIn: 'Vous êtes connecté. Touchez Commander pour envoyer.', noParts: 'Ajoutez au moins une pièce.', failed: 'La commande n’est pas partie. Vérifiez votre connexion et réessayez.',
+    signedIn: 'Vous êtes connecté. Touchez Commander pour envoyer.', noParts: 'Ajoutez au moins une pièce.', gone: 'Ce produit n’est plus disponible : {names}. Il a été retiré de votre commande, vérifiez puis renvoyez.', failed: 'La commande n’est pas partie. Vérifiez votre connexion et réessayez.',
     label: 'Commande', number: 'N° de commande', date: 'Date', status: 'Étape', items: 'Pièces', qty: 'Qté', unit: 'Prix unitaire', line: 'Total', total: 'Total', totalPending: 'Total après devis',
     onQuote: 'Sur devis', vehicle: 'Pick-up', color: 'Couleur', pay: 'Paiement', notes: 'Remarques', customer: 'Client', track: 'Suivi de la commande',
     doneT: 'Commande envoyée', doneP: 'Merci {name}. L’atelier a reçu votre commande {number}. Nous vous appelons sur le {phone} pour confirmer les cotes{quote}.', doneQuote: ' et vous envoyer le prix des pièces sur devis',

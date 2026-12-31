@@ -1,7 +1,7 @@
 /** Reusable content views (pure string templates). */
 import { CONFIG } from '../../config.js';
 import { VEHICLES, PAINTS, vehicleName } from '../../data/vehicles.js';
-import { PRODUCTS, categoryById, productById, formatPrice, imgUrl } from '../../data/products.js';
+import { PRODUCTS, categoryById, productById, canOrder, formatPrice, imgUrl } from '../../data/products.js';
 import { renderTruck } from './truck.js';
 import { vehicleVisual } from './vehicleVisual.js';
 import { icon } from './icons.js';
@@ -35,8 +35,8 @@ const FOCUS = {
   awning: [36, 42, 1.7], sliders: [50, 72, 1.5],
 };
 
-export function productMedia(p, t, { vehicle = DEMO_VEHICLE, paint, uid, large = false } = {}) {
-  if (p.images?.length) return img(p.images[0], `${t.pick(p.name)} RIVOSHIELD`, { size: large ? '' : 'sm' });
+export function productMedia(p, t, { vehicle = DEMO_VEHICLE, paint, uid, large = false, lazy = true } = {}) {
+  if (p.images?.length) return img(p.images[0], `${t.pick(p.name)} RIVOSHIELD`, { size: large ? '' : 'sm', lazy });
   if (!p.acc) {
     return `<div class="cad-placeholder" aria-hidden="true">${icon('cad')}<span>SolidWorks · CAD</span></div>`;
   }
@@ -54,7 +54,7 @@ export function productCard(p, t, { lazy = true, h = 3 } = {}) {
   const href = t.url(`/products/${p.id}.html`);
   return `<article class="product-card rs-card rs-fasteners${p.featured ? ' is-featured' : ''}" data-product-card="${p.id}" data-cat="${p.cat}" data-status="${p.status}" data-interests="${p.interests.join(' ')}" data-reveal>
   <a class="product-card__media" href="${href}" tabindex="-1" aria-hidden="true">
-    ${productMedia(p, t)}
+    ${productMedia(p, t, { lazy })}
     ${statusChip(p, t)}
     <span class="rs-chip fit-chip" data-fit-chip hidden></span>
   </a>
@@ -66,7 +66,7 @@ export function productCard(p, t, { lazy = true, h = 3 } = {}) {
       <span class="price${p.price ? ' price--fixed' : ''}">${esc(formatPrice(p, t.lang) || t('price.onQuote'))}</span>
       <span class="product-card__btns">
         <button type="button" class="icon-btn icon-btn--sm fav-btn" data-fav="${p.id}" aria-pressed="false" aria-label="${esc(t('btn.save'))}">${icon('heart')}</button>
-        ${btn(t('btn.add'), '', { size: 'sm', variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"` })}
+        ${canOrder(p) ? btn(t('btn.add'), '', { size: 'sm', variant: 'outline', attrs: `data-add="${p.id}" data-label-add="${esc(t('btn.add'))}" data-label-added="${esc(t('btn.added'))}"` }) : ''}
       </span>
     </footer>
   </div>
@@ -152,10 +152,12 @@ export function faqList(t) {
 export const FAQ_KEYS = [1, 2, 3, 4, 5];
 
 export function gallery(t, shots = []) {
-  const renders = PRODUCTS.find((p) => p.id === 'luggage-rack').images;
+  // the first product with photos (the rack, unless the owner removed it in /admin/)
+  const shown = PRODUCTS.find((p) => p.images?.length);
+  const renders = shown?.images || [];
   const items = [
     ...shots.map((s) => ({ src: s.src, thumb: s.thumb || s.src, alt: s.alt || t('gallery.shots'), tag: t('gallery.shots') })),
-    ...renders.map((r, i) => ({ src: `/assets/img/products/${r}.jpg`, thumb: `/assets/img/products/${r}-sm.jpg`, alt: `${t.pick(PRODUCTS[0].name)} RIVOSHIELD ${i + 1}`, tag: `${String(i + 1).padStart(2, '0')} / ${String(renders.length).padStart(2, '0')}` })),
+    ...renders.map((r, i) => ({ src: imgUrl(r), thumb: imgUrl(r, 'sm'), alt: `${t.pick(shown.name)} RIVOSHIELD ${i + 1}`, tag: `${String(i + 1).padStart(2, '0')} / ${String(renders.length).padStart(2, '0')}` })),
   ];
   return `<div class="gallery" data-gallery>
     <div class="gallery__track" data-gallery-track>${items.map((it, i) => `<figure class="gallery__item rs-chamfer" data-reveal style="--i:${i % 6}">
@@ -166,7 +168,7 @@ export function gallery(t, shots = []) {
 }
 
 export function quoteForm(t, { id = 'quote' } = {}) {
-  const parts = PRODUCTS;
+  const parts = PRODUCTS.filter(canOrder);
   return `<form class="quote-form rs-card rs-fasteners" data-quote-form novalidate>
   <div class="form-grid">
     <div class="field"><label class="rs-field-label" for="${id}-name">${esc(t('quote.name'))}</label><input class="rs-input" id="${id}-name" name="name" autocomplete="name" required placeholder="${esc(t('quote.namePh'))}"><p class="field__err" hidden></p></div>

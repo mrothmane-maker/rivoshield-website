@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-20. Update this file at the end of every work session.
+Last updated: 2026-12-31. Update this file at the end of every work session.
 
 ## Goal
 
@@ -10,7 +10,8 @@ orders, products and stats from one admin page, on free tools only.
 
 ## Done so far
 
-Everything below is live on `main` (rivoshield.com) and on the work branch.
+Everything below is live on `main` (rivoshield.com), except "Speed, products and header", which is
+on the branch `claude/practical-fermat-4souqg` and waits for the owner's yes.
 
 - **Redesign** ("Noir & bronze"): Synth display type, Readex Pro text, Reem Kufi Arabic
   headings, guided motion that leads to the next action, dark and light themes.
@@ -29,7 +30,24 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
 - **Review fixes**: next-step hint never covers content, phone builder folds to the chosen
   truck, footer folds on phones, phone toasts at the top.
 
+- **Speed, products and header** (2026-12-31, not published yet):
+  - Speed: scripts are preloaded after the styles, the background draws only what is visible at
+    30 frames a second, off-screen animations pause, the hero loads one clip at a time.
+  - Only the modular luggage rack can be ordered. Bumpers, canopy and accessories read "Coming
+    soon" and are left out of the configurator and the order form.
+  - Admin: every photo of a product is shown, with put first, remove and add; every product can be
+    deleted, and built-in ones restored from "Deleted products". An incoming order no longer wipes
+    a product form being edited.
+  - Header: round icon buttons, even spacing, no overflow from 320 px up in the three languages.
+  - Traffic: the live-visitor signal is sent at most once per 4 minutes per visit.
+
 ## Decisions (and why)
+
+- **A product is orderable unless its status is `soon`** (`canOrder` in `data/products.js`): one
+  rule for the configurator, the order form and the product pages.
+- **Deleting a built-in product stores a marker in Firestore** (`hidden` and `deleted`), because
+  its data is in the code; products added in the admin are erased with their photos.
+- **Hero limited to 5 clips per visit**: less data on phones.
 
 - **Static pages built by `tools/build.mjs`, no framework**: fast on phones, good for Google,
   free hosting on GitHub Pages, nothing to keep updated.
@@ -48,8 +66,8 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
 
 ## Current step
 
-The owner has finished admin setup (step 3 of `docs/ADMIN-SETUP.md`) and can open the admin page
-in all three languages. Nothing is in progress. The work branch and `main` hold the same code.
+"Speed, products and header" is finished and tested on the work branch. It waits for the owner's
+yes before going to `main`. `firestore.rules` did not change, so nothing to publish in Firebase.
 
 ## Next steps
 
@@ -58,9 +76,10 @@ in all three languages. Nothing is in progress. The work branch and `main` hold 
 2. Owner: give the missing business and legal details ("À compléter" in
    `assets/js/data/legal.js` and `assets/js/config.js`); a lawyer should review the legal pages.
 3. Owner: real product and install photos, and the final hero video.
-4. Phone performance: scroll smoothness (fps) on mid-range phones was not worked on.
+4. Phone performance: check scrolling on a real mid-range phone; it was only measured in a lab.
 5. Watch Firestore usage weekly (Spark: 20 000 writes a day, shared by visit counters and
-   orders). If it gets close, set `stats: false` in `assets/js/config.js` or move to Blaze.
+   orders; estimated room for about 3 000 visits of 5 pages a day, not load-tested). Past the
+   limit, new orders are refused until the next day. If it gets close, set `stats: false` in `assets/js/config.js` or move to Blaze.
 
 ## Known issues
 

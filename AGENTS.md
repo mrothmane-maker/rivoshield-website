@@ -49,7 +49,7 @@ generated pages, take either side and rebuild.
   why, in one line.
 - Escape every value put into HTML with `esc()`; render with template strings.
 - Design tokens by name (`var(--surface)`), never raw hex in components. 45° chamfers via
-  clip-path; `border-radius` stays at zero.
+  clip-path; `border-radius` stays at zero, except the header's icon buttons, which are round (owner's choice).
 - Bronze marks exactly one thing per screen: the next action.
 - Animate `transform`, `opacity` and `clip-path` only, and give every motion a
   `prefers-reduced-motion` path.
