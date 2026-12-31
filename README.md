@@ -112,7 +112,10 @@ The current photos are freely licensed photos from Wikimedia Commons (background
 
 ## Hero background video
 
-`assets/video/clips/` holds 30 short off-road shots (pickups and 4x4s in the mountains, snow, cliffs, dunes, mud, rocks, desert, forest tracks, close-ups of tyres), each as `NN.mp4` (1280×720, no sound), `NN-sm.mp4` (640×360, for phones) and a first-frame poster `NN.jpg` / `NN-sm.jpg`. Every visit starts on a random shot (its poster shows while it loads) and then plays the rest in a new random order. The clips come from Mixkit (https://mixkit.co, Mixkit Free License: free for commercial use, no attribution required).
+`assets/video/clips/` holds 17 short shots (pickups and 4x4s, snow, green forests, high mountains, sand dunes, camping), each as `NN.mp4` (1280×720, no sound), `NN-sm.mp4` (640×360, for phones) and a first-frame poster `NN.jpg` / `NN-sm.jpg`. Every visit starts on a random shot (its poster shows while it loads) and then plays the rest in a new random order. Every clip is free for commercial use with no credit required; check this on the clip's page before adding one (on Mixkit, "Restricted" means personal use only).
+
+- Mixkit Free License (https://mixkit.co, clip number): 01 = 4122, 02 = 3317, 15 = 41384, 16 = 50849.
+- Coverr licence (https://coverr.co/license, clip name): 03 = 4x4-car-in-the-vineyards-3395, 04 = driving-in-the-desert-8925, 05 = curvy-road-in-a-snow-covered-forest-5595, 06 = snowy-mountains-1843, 07 = snow-covered-mountains-1511, 08 = snow-covered-forest-in-tierra-del-fuego-argentina-1704, 09 = road-through-the-forest-9785, 10 = golden-dunes-4546, 11 = couple-getting-out-of-a-land-rover-5064, 12 = land-rover-parked-at-the-beach-1675, 13 = campfire-5269, 14 = tent-on-a-mountain-top-8476, 17 = waterfall-in-a-rainforest-8763.
 
 To use your own footage instead, cut it with `ffmpeg` into short clips (1280×720 without sound, plus a 640×360 `-sm` copy), put them in `assets/video/clips/` numbered `01.mp4`, `01-sm.mp4`…, set `heroClips` in `assets/js/config.js` to the number of clips, run `node tools/build.mjs`, push. The clips play in a random order on each visit. To go back to the YouTube clip, set `heroClips: 0`.
 

@@ -27,11 +27,11 @@ export const CONFIG = {
   // Hero background.
   // 1) If `heroClips` is set, the clips /assets/video/clips/01.mp4 … NN.mp4 (NN-sm.mp4 on phones)
   //    play in a new random order on every visit, with a short crossfade between them.
-  //    They are cut from Mixkit stock footage (Mixkit Free License: free for commercial use,
-  //    no attribution needed). To add a clip: 1280x720 mp4 without sound + a 640x360 -sm copy,
+  //    They are cut from Coverr and Mixkit footage that is free for commercial use without credit
+  //    (sources in README.md; Mixkit clips marked "Restricted" are personal use only). To add a clip: 1280x720 mp4 without sound + a 640x360 -sm copy,
   //    numbered next in the folder, then raise heroClips.
   // 2) Otherwise the YouTube video below plays muted in the background.
-  heroClips: 30,
+  heroClips: 17,
   heroPoster: '/assets/img/shots/hero-poster.jpg',
   youtubeId: 'VuXT27Czr2M',
   youtubeStart: 0,            // seconds: start on the off-road part of the clip
