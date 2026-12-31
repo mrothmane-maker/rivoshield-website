@@ -10,8 +10,7 @@ orders, products and stats from one admin page, on free tools only.
 
 ## Done so far
 
-Everything below is live on `main` (rivoshield.com), except "Speed, products and header", which is
-on the branch `claude/practical-fermat-4souqg` and waits for the owner's yes.
+Everything below is live on `main` (rivoshield.com) and on the work branch.
 
 - **Redesign** ("Noir & bronze"): Synth display type, Readex Pro text, Reem Kufi Arabic
   headings, guided motion that leads to the next action, dark and light themes.
@@ -30,7 +29,7 @@ on the branch `claude/practical-fermat-4souqg` and waits for the owner's yes.
 - **Review fixes**: next-step hint never covers content, phone builder folds to the chosen
   truck, footer folds on phones, phone toasts at the top.
 
-- **Speed, products and header** (2026-12-31, not published yet):
+- **Speed, products and header** (published 2026-12-31):
   - Speed: scripts are preloaded after the styles, the background draws only what is visible at
     30 frames a second, off-screen animations pause, the hero loads one clip at a time.
   - Only the modular luggage rack can be ordered. Bumpers, canopy and accessories read "Coming
@@ -66,8 +65,8 @@ on the branch `claude/practical-fermat-4souqg` and waits for the owner's yes.
 
 ## Current step
 
-"Speed, products and header" is finished and tested on the work branch. It waits for the owner's
-yes before going to `main`. `firestore.rules` did not change, so nothing to publish in Firebase.
+"Speed, products and header" was published on 2026-12-31 with the owner's yes. Nothing is in
+progress. The work branch and `main` hold the same code. `firestore.rules` did not change, so nothing to publish in Firebase.
 
 ## Next steps
 
