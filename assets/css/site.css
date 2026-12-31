@@ -1170,7 +1170,7 @@ p, li, .section-intro { text-wrap: pretty; }
 .order-small { font-size: 14px; margin: var(--space-3) 0 0; }
 .order-side { display: grid; gap: var(--space-3); position: sticky; top: 96px; }
 .order-actions { display: grid; gap: var(--space-2); }
-.order-actions .rs-btn { width: 100%; justify-content: center; }
+.order-actions .rs-btn { width: 100%; justify-content: center; padding-inline: var(--space-4); }
 .order-facts { margin: 0; display: grid; gap: var(--space-3); }
 .order-facts dt { font: 600 11px/1.2 var(--font-tech); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
 .order-facts dd { margin: 0; line-height: 1.5; }
@@ -1179,28 +1179,31 @@ p, li, .section-intro { text-wrap: pretty; }
 @media (max-width: 900px) { .order-grid { grid-template-columns: minmax(0, 1fr); } .order-side { position: static; } .order-quote { flex-direction: column; align-items: stretch; } }
 @media (max-width: 520px) { .order-done { flex-direction: column; align-items: flex-start; } }
 
-/* phases: a cut line that fills in bronze up to the current step */
+/* phases: a cut line that fills in the logo blue up to the current step */
 .phases { --n: 5; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); position: relative; counter-reset: phase; }
-.phases::before, .phases::after { content: ""; position: absolute; top: 13px; inset-inline: calc(50% / var(--n)); height: 2px; background: var(--border); }
-.phases::after { background: var(--key); inset-inline-end: auto; width: calc((100% - 100% / var(--n)) * var(--at) / (var(--n) - 1)); transform-origin: left; animation: phaseFill 1s var(--ease-cut) both; }
+.phases::before, .phases::after { content: ""; position: absolute; top: 16px; inset-inline: calc(50% / var(--n)); height: 2px; background: var(--border); }
+.phases::after { background: var(--brand-blue); inset-inline-end: auto; width: calc((100% - 100% / var(--n)) * var(--at) / (var(--n) - 1)); transform-origin: left; animation: phaseFill 1s var(--ease-cut) both; }
 [dir="rtl"] .phases::after { transform-origin: right; }
 @keyframes phaseFill { from { transform: scaleX(0); } }
-.phase { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 0 4px; }
-.phase__dot { width: 28px; height: 28px; display: grid; place-items: center; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
-.phase__dot .ico { width: 15px; height: 15px; }
-.phase.is-done .phase__dot { background: var(--key); color: var(--on-key); box-shadow: none; }
-.phase.is-current .phase__dot { background: var(--key); box-shadow: none; }
-.phase.is-current .phase__dot::after { content: ""; width: 8px; height: 8px; background: var(--on-key); animation: phasePulse 1.6s ease-in-out infinite; }
-@keyframes phasePulse { 50% { transform: scale(.5); opacity: .5; } }
+.phase { position: relative; z-index: 1; display: grid; align-content: start; justify-items: center; text-align: center; gap: 6px; padding: 0 4px; }
+/* diamonds: grey outline to come, blue ring with a pulsing core now, solid blue with a tick done */
+.phase__dot { position: relative; width: 34px; height: 34px; display: grid; place-items: center; background: var(--border-strong); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.phase__dot::before, .phase.is-current .phase__dot::after { content: ""; position: absolute; clip-path: inherit; }
+.phase__dot::before { inset: 3px; background: var(--surface-raised); }
+.phase__dot .ico { position: relative; width: 15px; height: 15px; }
+.phase.is-done .phase__dot, .phase.is-current .phase__dot { background: var(--brand-blue); color: #fff; }
+.phase.is-done .phase__dot::before { content: none; }
+.phase.is-current .phase__dot::after { inset: 9px; background: var(--brand-blue); animation: phasePulse 1.6s ease-in-out infinite; }
+@keyframes phasePulse { 50% { transform: scale(.55); } }
 .phase__name { font: 600 12px/1.3 var(--font-tech); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .phase.is-done .phase__name, .phase.is-current .phase__name { color: var(--ink); }
 .phase__when { font-size: 12px; color: var(--ink-muted); }
 .phases--compact .phase__name { font-size: 10px; letter-spacing: .04em; }
 @media (max-width: 560px) {
   .phases { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .phases::before, .phases::after { top: 14px; bottom: 14px; inset-inline-start: 13px; width: 2px; height: auto; }
-  .phases::after { height: calc((100% - 28px) * var(--at) / (var(--n) - 1)); bottom: auto; transform-origin: top; animation-name: phaseFillV; }
-  .phase { grid-template-columns: 28px 1fr auto; justify-items: start; text-align: start; align-items: center; gap: 12px; }
+  .phases::before, .phases::after { top: 17px; bottom: 17px; inset-inline-start: 20px; width: 2px; height: auto; }
+  .phases::after { height: calc((100% - 34px) * var(--at) / (var(--n) - 1)); bottom: auto; transform-origin: top; animation-name: phaseFillV; }
+  .phase { grid-template-columns: 34px 1fr auto; justify-items: start; text-align: start; align-items: center; gap: 12px; }
 }
 @keyframes phaseFillV { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { .phases::after, .phase.is-current .phase__dot::after { animation: none; } }

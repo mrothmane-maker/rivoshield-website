@@ -184,7 +184,7 @@ export default {
     label: 'Commande', number: 'N° de commande', date: 'Date', status: 'Étape', items: 'Pièces', qty: 'Qté', unit: 'Prix unitaire', line: 'Total', total: 'Total', totalPending: 'Total après devis',
     onQuote: 'Sur devis', vehicle: 'Pick-up', color: 'Couleur', pay: 'Paiement', notes: 'Remarques', customer: 'Client', track: 'Suivi de la commande',
     doneT: 'Commande envoyée', doneP: 'Merci {name}. L’atelier a reçu votre commande {number}. Nous vous appelons sur le {phone} pour confirmer les cotes{quote}.', doneQuote: ' et vous envoyer le prix des pièces sur devis',
-    doneNext: 'Vous suivez ici chaque étape, de la découpe à la livraison.', ping: 'Prévenir l’atelier sur WhatsApp', pingMsg: 'Bonjour, je viens de passer la commande {number} sur rivoshield.com.',
+    doneNext: 'Vous suivez ici chaque étape, de la découpe à la livraison.', ping: 'Écrire sur WhatsApp', pingMsg: 'Bonjour, je viens de passer la commande {number} sur rivoshield.com.',
     pdf: 'Télécharger le devis (PDF)', pdfBusy: 'Préparation du PDF…', mine: 'Mes commandes', none: 'Aucune commande pour l’instant.', see: 'Voir la commande', all: 'Toutes mes commandes',
     quotedT: 'Votre devis est prêt', quotedP: 'L’atelier a fixé le prix. Acceptez-le pour lancer la fabrication.', accept: 'Accepter le devis', accepted: 'Devis accepté. Merci !',
     pendingP: 'Le prix des pièces sur devis sera fixé par l’atelier après vérification des cotes.', cancel: 'Annuler la commande', cancelQ: 'Annuler cette commande ?', cancelledToast: 'Commande annulée.',

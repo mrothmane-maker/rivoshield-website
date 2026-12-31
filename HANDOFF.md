@@ -43,6 +43,8 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
 
 - **Mega menu** (2026-12-31, on the work branch, not published): the bar and the panel are solid
   while the menu is open (`is-menu-open`), so its text is readable over the video.
+- **Order tracking** (2026-12-31, same branch, not published): steps are diamonds in the logo blue
+  (owner's choice, the one use of blue in the UI); shorter WhatsApp button text that fits.
 - **Hero clips, in progress**: the owner wants only attractive off-road pickups and 4x4s (no
   ordinary cars, small tyres, quads or motorcycles). Check each clip's licence on its Mixkit page
   before committing it: "Restricted" means personal use only (9880 is). The clips already live

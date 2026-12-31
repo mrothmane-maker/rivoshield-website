@@ -184,7 +184,7 @@ export default {
     label: 'Order', number: 'Order no.', date: 'Date', status: 'Step', items: 'Parts', qty: 'Qty', unit: 'Unit price', line: 'Total', total: 'Total', totalPending: 'Total after quote',
     onQuote: 'On quote', vehicle: 'Pickup', color: 'Colour', pay: 'Payment', notes: 'Notes', customer: 'Customer', track: 'Order tracking',
     doneT: 'Order sent', doneP: 'Thank you {name}. The workshop has your order {number}. We will call you on {phone} to confirm the measurements{quote}.', doneQuote: ' and send the price of the quoted parts',
-    doneNext: 'Follow every step here, from laser cutting to delivery.', ping: 'Tell the workshop on WhatsApp', pingMsg: 'Hello, I just placed order {number} on rivoshield.com.',
+    doneNext: 'Follow every step here, from laser cutting to delivery.', ping: 'Message us on WhatsApp', pingMsg: 'Hello, I just placed order {number} on rivoshield.com.',
     pdf: 'Download the quote (PDF)', pdfBusy: 'Preparing the PDF…', mine: 'My orders', none: 'No orders yet.', see: 'See the order', all: 'All my orders',
     quotedT: 'Your quote is ready', quotedP: 'The workshop has set the price. Accept it to start production.', accept: 'Accept the quote', accepted: 'Quote accepted. Thank you!',
     pendingP: 'The workshop will set the price of the quoted parts after checking the measurements.', cancel: 'Cancel the order', cancelQ: 'Cancel this order?', cancelledToast: 'Order cancelled.',

@@ -89,7 +89,7 @@ attention to actions without looking cheap. Contrast is measured, not assumed
 | Line / strong | `#26292E` / `#5F646C` (3.2:1) | `#D6D4CE` / `#8E8B84` (3.0:1) |
 | Bronze accent (key action fill, guide line) | `#C9A46A`, label `#0B0C0E` (8.4:1) | `#A8834C`, label `#0B0C0E` (5.6:1) |
 | Bronze text | `#D2AF78` (9.5:1) | `#775A2D` (5.7:1) |
-| Logo plus | `#0070BB`, in the logo files only | same |
+| Brand blue | `#0070BB`: the logo plus and, by the owner's choice, the order tracking diamonds | same |
 
 Bronze marks exactly one thing per screen: the next action. Everything else is ink on ground.
 No gradients except the photo veil, no glow, no border-radius (one exception, asked by the owner: the header's icon buttons are round).

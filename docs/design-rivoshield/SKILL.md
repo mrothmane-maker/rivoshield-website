@@ -37,7 +37,7 @@ The RIVOSHIELD design system: pickup truck accessories (bumpers, hard-top canopi
   - The **key action** (`rs-btn--blue`, fill `--key`, dark label `--on-key`) is bronze, **one per screen**: Choose my pickup, See parts for my pickup, Request a quote, the next-step bar.
   - Other buttons are the ink plate (`--accent-ui`) or outline.
   - Bronze text uses `accent-text` (#D2AF78 dark, #775A2D light).
-  - Logo blue #0070BB lives **only inside the logo files**. No blue in the UI.
+  - Logo blue #0070BB lives inside the logo files. In the UI it marks one thing only: the order tracking diamonds (owner's choice).
 - **Shape:** no `border-radius`. Buttons, cards, inputs, chips and images have all four corners cut at 45° (`--chamfer-sm/md/lg`).
 - **Fasteners:** the four dots (`rs-fasteners`) appear **only on the key action**. Other plates keep the chamfer and no dots (`components.css` enforces this).
 - **Fonts:**

@@ -36,7 +36,7 @@ This design system is for the RIVOSHIELD **websites**. Read this file first, the
 | Bronze text | `accent-text` | #D2AF78 (9.5:1) / #775A2D (5.7:1) | Labels, links, prices |
 | Key action | `key` + `on-key` | #C9A46A + #0B0C0E (8.4:1) / #A8834C + #0B0C0E (5.6:1) | The ONE next action per screen |
 | Ink plate | `accent-ui` + `on-accent-ui` | #F4F3F0 + #0B0C0E / #0E0F11 + #FFFFFF | Normal buttons |
-| Logo blue | `brand-blue` | #0070BB | Inside the logo files only |
+| Logo blue | `brand-blue` | #0070BB | Inside the logo files, and on the order tracking diamonds (owner's choice) |
 
 Why: black and white palettes read as unique and authentic in luxury advertising, and a single metallic accent kept near 10% of the surface guides attention to actions (CXL, Atlantis Press). Bronze marks exactly one thing per screen: the next action. No glow, no border-radius (except the round header icons), no gradient except the photo veil.
 
