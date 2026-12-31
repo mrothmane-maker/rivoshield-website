@@ -41,6 +41,13 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
   - Header: round icon buttons, even spacing, no overflow from 320 px up in the three languages.
   - Traffic: the live-visitor signal is sent at most once per 4 minutes per visit.
 
+- **Mega menu** (2026-12-31, on the work branch, not published): the bar and the panel are solid
+  while the menu is open (`is-menu-open`), so its text is readable over the video.
+- **Hero clips, in progress**: the owner wants only attractive off-road pickups and 4x4s (no
+  ordinary cars, small tyres, quads or motorcycles). Check each clip's licence on its Mixkit page
+  before committing it: "Restricted" means personal use only (9880 is). The clips already live
+  need the same check.
+
 ## Decisions (and why)
 
 - **A product is orderable unless its status is `soon`** (`canOrder` in `data/products.js`): one

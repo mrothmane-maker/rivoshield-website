@@ -33,8 +33,9 @@ export class HeaderView {
       this.mega.hidden = false;
       triggers.forEach((x) => x.setAttribute('aria-expanded', String(x === trigger)));
       this.selectTab(tab);
+      this.refreshBar?.();
     };
-    const close = () => { this.mega.hidden = true; triggers.forEach((x) => x.setAttribute('aria-expanded', 'false')); };
+    const close = () => { this.mega.hidden = true; triggers.forEach((x) => x.setAttribute('aria-expanded', 'false')); this.refreshBar?.(); };
     this.closeMega = close;
     triggers.forEach((a) => {
       on(a, 'mouseenter', () => { if (matchMedia('(hover: hover)').matches) open(a.dataset.megaOpen, a); });
@@ -84,10 +85,12 @@ export class HeaderView {
       const y = window.scrollY;
       if (y === seen && !force) return;
       seen = y;
-      const overHero = !!hero && y < heroH - hh;
+      const menu = !!this.mega && !this.mega.hidden; // an open menu needs the solid bar, even on the video
+      const overHero = !!hero && y < heroH - hh && !menu;
+      h.classList.toggle('is-menu-open', menu);
       const busy = h.querySelector('[aria-expanded="true"]');
       h.classList.toggle('is-over-hero', overHero);
-      h.classList.toggle('is-solid', !overHero && y > 8);
+      h.classList.toggle('is-solid', menu || (!overHero && y > 8));
       if (y > hh * 3 && y > last + 4 && !busy) h.classList.add('is-hidden');
       else if (y < last - 4 || y <= hh * 3) h.classList.remove('is-hidden');
       last = y;
@@ -95,6 +98,7 @@ export class HeaderView {
     // read on the shared clock (no scroll listener of its own); idle frames cost one comparison
     clock.add(() => set());
     window.addEventListener('resize', () => { heroH = hero?.offsetHeight || 0; hh = h.offsetHeight; set(true); });
+    this.refreshBar = () => set(true);
     set(true);
   }
 
