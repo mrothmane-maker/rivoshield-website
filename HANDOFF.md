@@ -32,7 +32,8 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
 - **Speed, products and header** (published 2026-12-31):
   - Speed: scripts are preloaded after the styles, the background draws only what is visible at
     30 frames a second, off-screen animations pause, the hero loads one clip at a time.
-  - Only the modular luggage rack can be ordered. Bumpers, canopy and accessories read "Coming
+  - Only the modular luggage rack and "Custom order" (still `request`, in the order form but not
+    in the configurator steps; the owner was asked whether to keep it) can be ordered. Bumpers, canopy and accessories read "Coming
     soon" and are left out of the configurator and the order form.
   - Admin: every photo of a product is shown, with put first, remove and add; every product can be
     deleted, and built-in ones restored from "Deleted products". An incoming order no longer wipes
