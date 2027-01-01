@@ -45,11 +45,10 @@ Everything below is live on `main` (rivoshield.com) and on the work branch.
   while the menu is open (`is-menu-open`), so its text is readable over the video.
 - **Order tracking** (published 2026-12-31): steps are diamonds in the logo blue
   (owner's choice, the one use of blue in the UI); shorter WhatsApp button text that fits.
-- **Hero clips** (new set of 17 on the work branch, waiting for the owner's yes): the owner wants
+- **Hero clips** (new set of 17, published 2027-01-01): the owner wants
   snow, green nature, high mountains, sand dunes and camping with off-road trucks. No dry rocky
   places, ordinary cars, small tyres, quads or motorcycles. Sources and licences are in README.
-  At least three of the 30 clips on `main` are "Mixkit Restricted" (personal use only: 14822,
-  49336, 14801), so publish the new set soon. YouTube videos cannot be reused without the
+  Never bring back the old clips: several were "Mixkit Restricted", personal use only. YouTube videos cannot be reused without the
   author's permission; Pexels and Pixabay block this environment, the owner can send clips.
 
 ## Decisions (and why)
